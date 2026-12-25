@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Eşini Bul</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png"><meta name="theme-color" content="#3b1645"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game De Kadas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap"><link rel="stylesheet" href="../ortak.css"><style>
+body{background:#e9a466 url(../resim/col.webp) center bottom/cover}
+#masa{position:fixed;left:env(safe-area-inset-left);right:env(safe-area-inset-right);top:calc(60px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));display:grid;place-content:center;gap:8px}
+.k{padding:0;min-height:0;width:var(--w);height:var(--h);background:none;border-radius:14px;perspective:700px}
+.k:active{transform:none}
+.k span{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .32s}
+.k.ac span,.k.buldu span{transform:rotateY(180deg)}
+.k i{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 #3b164566}
+.k .arka{background:var(--pink) radial-gradient(circle at 50% 50%,#ff9d1c 0 9%,#d3266f 10% 22%,#ffd05a 23% 27%,#d3266f 28%);border:4px solid #ffd05a}
+.k .on{background:#ffe9bd;transform:rotateY(180deg);flex-direction:column;font:800 13px/1 Nunito,sans-serif;color:#33113d}
+.k .on img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:center bottom}
+.k .on em{font-style:normal;padding:5px 2px;width:100%;text-align:center;background:#fff;white-space:nowrap}
+.k.buldu .on{background:#9fe0c0;outline:4px solid #0f8f8a;outline-offset:-4px}
+.k.buldu{animation:zip .45s}@keyframes zip{40%{transform:scale(1.12) rotate(3deg)}}
+@media(prefers-reduced-motion:reduce){.k span{transition:none}.k.buldu{animation:none}}
+</style></head><body><main id="masa"></main>
+<script src="../ortak.js"></script>
+<script>
+(async()=>{
+const K=[['yuz-efe','Efe Mert'],['yuz-yagmur','Yağmur'],['yuz-dobbie','Dobbie'],['yuz-sofie','Sofie'],['yuz-gustavo','Gustavo'],['yuz-vali','Ölüm Valisi'],['burrito','Burrito'],['taco','Taco'],['avokado','Avokado'],['misir','Mısır']];
+await O.resimler(K.map(k=>k[0]));
+const m=document.getElementById('masa');let n=12,acik=[],hamle=0,bulunan=0,kilit=false,son=0;window.oyun=()=>({n,hamle,bulunan,acik:acik.length});
+function yerles(){const W=m.clientWidth-12,H=m.clientHeight-4;let en={w:0};for(let c=2;c<=n/2;c++){if(n%c)continue;const r=n/c,w=Math.min((W-(c-1)*8)/c,(H-(r-1)*8)/r/1.16,170);if(w>en.w)en={w,c}}m.style.setProperty('--w',en.w+'px');m.style.setProperty('--h',en.w*1.16+'px');m.style.gridTemplateColumns=`repeat(${en.c},var(--w))`}
+const yaz=()=>O.bilgi(`<span><b>${bulunan}</b>/${n/2} eş</span><span>${hamle} hamle</span>`);
+function kur(adet){n=adet;acik=[];hamle=bulunan=0;kilit=false;const d=K.slice(0,n/2).flatMap((k,i)=>[i,i]);for(let i=d.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+ m.innerHTML='';d.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='k';b.dataset.k=k;b.setAttribute('aria-label','Kapalı kart '+(i+1));b.innerHTML=`<span><i class="arka"></i><i class="on"><img src="../resim/${K[k][0]}.webp" alt="" draggable="false"><em>${K[k][1]}</em></i></span>`;b.onclick=()=>sec(b,i);m.append(b)});yerles();yaz()}
+function sec(b,i){if(b.classList.contains('buldu')||acik.includes(b))return;if(kilit){kapat()}O.S.cevir();b.classList.add('ac');b.setAttribute('aria-label',K[b.dataset.k][1]);acik.push(b);if(acik.length<2)return;hamle++;
+ if(acik[0].dataset.k==acik[1].dataset.k){const a=acik;acik=[];bulunan++;setTimeout(()=>{a.forEach(q=>q.classList.add('buldu'));O.S.al(bulunan)},260);if(bulunan==n/2)setTimeout(bitir,1100)}else{kilit=true;son=setTimeout(kapat,850)}yaz()}
+function kapat(){clearTimeout(son);acik.forEach(q=>{q.classList.remove('ac');q.setAttribute('aria-label','Kapalı kart')});acik=[];kilit=false}
+const SEC=[['Kolay (12 kart)',()=>kur(12)],['Zor (20 kart)',()=>kur(20)]];
+function bitir(){O.S.bitti();O.bilgi('');const e=O.enIyi('esini'+n,hamle,true);O.kart(`<div class="res"><img src="../resim/yuz-efe.webp" alt=""><img src="../resim/yuz-yagmur.webp" alt=""></div><h1>Hepsini buldun!</h1><div class="puan">${hamle}</div><p>hamlede bitirdin. ${e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en+' hamle'}</p>`,[...SEC,['Diğer oyunlar','../']])}
+addEventListener('resize',()=>m.children.length&&yerles());
+O.kart(`<div class="res"><img src="../resim/yuz-yagmur.webp" alt=""><img src="../resim/yuz-gustavo.webp" alt=""><img src="../resim/yuz-sofie.webp" alt=""></div><h1>Eşini Bul</h1><p>Kartlara dokun, aynı olan iki kartı bul. Ne kadar az hamle, o kadar iyi.</p>`,SEC);
+})();
+</script></body></html>
