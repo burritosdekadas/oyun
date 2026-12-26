@@ -35,7 +35,7 @@ button:active,.dugme:active{transform:translateY(2px)}
 .ligl .m1 i{background:#ffc93a;color:#33113d}.ligl .m2 i{background:#dfe5ea;color:#33113d}.ligl .m3 i{background:#d98a4e;color:#33113d}
 .ligl em{font-style:normal;font-size:18px;margin-right:7px;vertical-align:-1px}
 .ligl span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ligl b{font-variant-numeric:tabular-nums;white-space:nowrap}
-.ligl .ben{background:#0f6f6b;border-radius:10px}.ligl .ara{box-shadow:0 -2px 0 #8d5a9a}.ligl .bos{color:#b995c4}
+.ligl .ben{background:#0f6f6b;border-radius:10px;outline:2px solid #ffd05a;outline-offset:-2px}.ligl .ben span{font-size:18px;font-weight:800;color:#ffd05a}.ligl .ben b{font-size:17px}.ligl .ara{box-shadow:0 -2px 0 #8d5a9a}.ligl .bos{color:#b995c4}
 #kart .iki{display:flex;gap:8px}#kart .iki>*{flex:1 1 auto;padding:0 8px;font-size:15px}
 @media(max-height:700px){#kart.bit .res{display:none}}
 #kart .ikinci{background:#6b3a78;color:var(--bone)}
