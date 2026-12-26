@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Menü Ustası</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png"><meta name="theme-color" content="#3b1645"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game De Kadas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap"><link rel="stylesheet" href="../ortak.css"><style>
+body{background:#e9a466 url(../resim/col.webp) center bottom/cover}
+#yar{position:fixed;left:env(safe-area-inset-left);right:env(safe-area-inset-right);top:calc(60px + env(safe-area-inset-top));bottom:env(safe-area-inset-bottom);overflow:auto;padding:8px 14px 16px;display:flex}
+#yar>div{margin:auto;width:min(560px,100%);display:grid;gap:12px}
+#sor{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center}
+#sor img{width:92px;height:92px;border-radius:50%;background:#ffe9bd;border:4px solid #ffd05a;object-fit:cover}
+#bal{position:relative;background:#fff3dc;color:#33113d;border-radius:18px;padding:14px 16px;min-height:104px;display:flex;flex-direction:column;justify-content:center}
+#bal::before{content:'';position:absolute;left:-11px;top:50%;margin-top:-10px;border:10px solid transparent;border-left:0;border-right:12px solid #fff3dc}
+#bal b{font:800 21px/1.2 'Baloo 2',Nunito,sans-serif;text-wrap:balance}
+#bal span{margin-top:6px;font-weight:800;color:#a3174f;text-wrap:pretty}
+#sure{height:12px;border-radius:6px;background:var(--plum);overflow:hidden;padding:2px}
+#sure i{display:block;height:100%;border-radius:4px;background:#ffd05a;transform-origin:0 50%}
+#sure.az i{background:#ff5b7d}
+#sik{display:grid;gap:9px}
+#sik button{min-height:56px;padding:8px 14px;background:var(--plum);color:var(--bone);font-size:17px;line-height:1.2;justify-content:flex-start;text-align:left;gap:12px}
+#sik em{flex:none;width:32px;height:32px;border-radius:50%;background:#6b3a78;color:#ffd05a;font:800 16px/32px Nunito,sans-serif;text-align:center}
+#sik .dog{background:#0f6f6b;outline:3px solid #fff;outline-offset:-3px}#sik .dog em{background:#fff;color:#0f6f6b}
+#sik .yan{background:#a81e3a}#sik .yan em{background:#fff;color:#a81e3a}
+#sik .sol{opacity:.55}
+#acik{min-height:76px;background:var(--koyu);border-radius:14px;padding:10px 14px;font-size:15px;visibility:hidden;cursor:pointer}
+#acik.var{visibility:visible}#acik b{display:block;color:#ffd05a;font-size:17px}
+body:has(#perde) #yar{visibility:hidden}
+@media(max-height:500px){#yar{top:calc(54px + env(safe-area-inset-top));padding:4px 14px 8px}#yar>div{width:min(860px,100%);grid-template-columns:1fr 1.1fr;gap:8px 16px;grid-template-rows:auto auto 1fr}#sure{grid-column:1/-1}#sor{grid-column:1;grid-template-columns:64px 1fr}#sor img{width:64px;height:64px}#bal{min-height:84px;padding:10px 12px}#bal b{font-size:18px}#sik{grid-column:2;grid-row:2/4;gap:6px;align-content:start}#sik button{min-height:48px;font-size:15px}#acik{grid-column:1;min-height:0;align-self:start;font-size:14px}}
+</style></head><body><main id="yar" hidden><div><div id="sure" aria-hidden="true"><i></i></div><div id="sor"><img src="../resim/yuz-marti.webp" alt=""><div id="bal" aria-live="polite"><b></b><span></span></div></div><div id="sik"></div><div id="acik" role="status"></div></div></main>
+<script src="../ortak.js"></script>
+<script>
+(async()=>{
+// Tarifler QR menüden (bdk-site/menu, 26.12.2026). Menü değişince burayı da güncelle. Fiyat, gramaj ve mutfak sırrı YOK.
+const B=[
+ ['Beefyorker',['füme kaburga eti','sote kapya biber','triple cheddar','rende patates','salsa picada'],['Ultimo sos','barbekü sos']],
+ ['Kada',['sote mantar','sote biber','cheddar','mozzarella','rende patates','salsa picada'],['Kada sos']],
+ ['Ultimatom',['karamelize soğan','sote biber','cheddar','mozzarella','rende patates','salsa picada'],['Ultimo sos']],
+ ['Turko',['közlenmiş patlıcan','sote kapya biber','mozzarella','rende patates','salsa picada'],['Kada sos']],
+ ['California',['guacamole','double cheddar','mozzarella','rende patates','salsa picada'],['Kada sos']],
+ ['Gustavo Fring',['acılı Meksika pilavı','Meksika fasulyesi','ekşi krema','cheddar','mozzarella','salsa picada'],['Kada sos']],
+ ['Basil Mary',['istiridye mantarı','köz domates','mozzarella','parmesan','rende patates'],['Kada sos','parmesanlı fesleğen sos']],
+ ['Triple Cheese',['parmesan','mozzarella','mısır','rende patates','salsa picada'],['Ultimo sos','cheddar sos']],
+ ['Mantartika',['istiridye mantarı','kültür mantarı','dana jambon','kıtır soğan','mozzarella','cheddar','rende patates'],['Ultimo sos','acılı mayonez']]];
+const T=[
+ ['Spicy Beef',['dana füme','istiridye mantarı','mozzarella','parmesan','salsa picada'],['acılı mayonez','sweet chili sos']],
+ ['Paprika',['acılı paprika sos','kapya biber','cheddar','salsa picada'],['Ultimo sos']],
+ ['Smokey',['hindi füme','double cheddar','karamelize soğan'],['Ultimo sos','barbekü sos']],
+ ['Cheese',['kremalı cheddar sos','mozzarella','salsa picada'],['Ultimo sos']],
+ ['Avocado',['guacamole','cheddar','salsa picada'],['Kada sos']],
+ ['Mushroom',['sote mantar','mozzarella','salsa picada'],['Kada sos']]];
+// benzer malzemeler aynı kümede: tarifte biri varsa öbürü yanlış şık olarak çıkmaz
+const KUME={mantar:/mantar/,biber:/biber|paprika|salsa/,cheddar:/cheddar/,parmesan:/parmesan/,domates:/domates|salsa/,sogan:/soğan|guacamole/,et:/füme|jambon/,aci:/acılı|chili/};
+const kume=m=>{const k=Object.keys(KUME).filter(q=>KUME[q].test(m));return k.length?k:[m]};
+const kar=l=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l},ilk=s=>s[0].toLocaleUpperCase('tr')+s.slice(1);
+const BAZ=['rende patates','salsa picada'],S=[];
+for(const [L,tur] of [[B,'burrito'],[T,'taco']]){const hep=[...new Set(L.flatMap(q=>[...q[1],...q[2]]))];
+ for(const [ad,ic,sos] of L){const tum=[...ic,...sos],kk=new Set(tum.flatMap(kume)),yok=hep.filter(m=>!tum.includes(m)&&!kume(m).some(k=>kk.has(k))&&!(tur=='taco'&&m=='rende patates')),bil=`${ad} ${tur}su: ${tum.join(', ')}.`,oz=ic.filter(m=>!BAZ.includes(m)),ek=sos.length>1?sos.slice(1):[];
+  S.push({z:1,id:'var-'+tur+ad,s:`Hangisi ${ad} ${tur}sunun tarifinde var?`,bil,kur:()=>[kar([...oz,...ek])[0],...kar(yok).slice(0,3)]});
+  S.push({z:2,id:'yok-'+tur+ad,s:`Hangisi ${ad} ${tur}sunun tarifinde yok?`,bil,kur:()=>[kar(yok)[0],...kar(tum).slice(0,3)]});
+  S.push({z:2,id:'hangi-'+tur+ad,s:`Bu malzemeler hangi ${tur}da?`,alt:[...oz,...ek].join(', '),bil,kur:()=>[ad,...kar(L.map(q=>q[0]).filter(q=>q!=ad)).slice(0,3)]});
+  const et=q=>q.join(' + ').replace(/ sos(?= \+)/g,'');const sl=[...new Set(L.map(q=>et(q[2])))];
+  if(sl.length>3)S.push({z:3,id:'sos-'+tur+ad,s:`${ad} ${tur}su hangi sosla hazırlanır?`,bil,kur:()=>[et(sos),...kar(sl.filter(q=>q!=et(sos))).slice(0,3)]});
+ }}
+// elle yazılan sorular: [zorluk, soru, doğru, yanlışlar, açıklama]
+const E=[
+ [1,'Guacamole hangi malzemeden yapılır?','Avokado',['Bezelye','Salatalık','Ispanak'],'Guacamole: taze avokado püresi, kırmızı soğan ve paprika biber.'],
+ [2,'Salsa picada’nın içinde hangisi yok?','Mısır',['Domates','Maydanoz','Kişniş'],'Salsa picada: domates, maydanoz, acısız çarliston biber ve kişniş.'],
+ [2,'Kaç tane imza sosumuz var?','5',['2','3','8'],'İmza soslarımız: Kada, Ultimo, paprika, cheddar ve fesleğen.'],
+ [2,'Hangisi imza soslarımızdan değil?','Barbekü sos',['Kada sos','Ultimo sos','Fesleğen sos'],'İmza soslarımız: Kada, Ultimo, paprika, cheddar ve fesleğen.'],
+ [3,'Hangi imza sosumuz yalnız tariflerin içinde olur, ayrı satılmaz?','Paprika sos',['Kada sos','Ultimo sos','De Kadas cheddar sos'],'Paprika ve fesleğen sos yalnız tariflerimizin içinde.'],
+ [1,'Burritolarımızın boyları hangisi?','Small, Medium, Large',['Tek boy','Küçük ve Büyük','2’li, 3’lü, Mega'],'2’li, 3’lü ve Mega ise tacoların boyları.'],
+ [1,'Tacolarımızın en büyük boyunun adı ne?','Mega',['Large','Dev','King'],'Tacolar 2’li, 3’lü ve Mega boyda.'],
+ [2,'Turkish Solo menüsünde hangi burrito var?','Turko',['Kada','California','Gustavo Fring'],'Turkish Solo: çıtır tavuklu Turko ve ayran.'],
+ [1,'Turkish Solo menüsü hangi içecekle gelir?','Ayran',['Limonata','Soda','Çay'],'Turkish Solo: çıtır tavuklu Turko ve ayran.'],
+ [2,'Mexican Solo menüsünde hangi burrito var?','Gustavo Fring',['Turko','Ultimatom','Basil Mary'],'Mexican Solo: dana kıymalı Gustavo Fring ve kutu içecek.'],
+ [2,'American Solo menüsünde hangi burrito var?','California',['Turko','Gustavo Fring','Kada'],'American Solo: dana etli California ve kutu içecek.'],
+ [2,'İtalyan Solo burritosunda hangisi var?','Pepperoni',['Füme kaburga eti','Meksika fasulyesi','Guacamole'],'İtalyan Solo: pepperoni, dana jambon, hindi füme, mozzarella ve parmesan.'],
+ [3,'Twins Chicken’daki iki burrito hangisi?','Ultimatom ve Kada',['Turko ve California','Kada ve Turko','Ultimatom ve Basil Mary'],'Twins Chicken: çıtır Ultimatom, çıtır Kada, patates, çıtır soğan, çıtır tavuk ve 1 litre içecek.'],
+ [3,'Twins Beef’teki iki burrito hangisi?','Turko ve Ultimatom',['Kada ve Turko','California ve Kada','Beefyorker ve Turko'],'Twins Beef: dana etli Turko, dana etli Ultimatom, patates, çıtır soğan, çıtır tavuk ve 1 litre içecek.'],
+ [1,'Twins menüler kaç kişilik?','2',['1','4','6'],'Twins Chicken ve Twins Beef iki kişilik.'],
+ [1,'High Five Taco Plate’te kaç taco var?','5',['3','4','7'],'High Five: Paprika, Mushroom, Cheese, Avocado ve Smokey bir tabakta.'],
+ [3,'High Five Taco Plate’te hangi taco yok?','Spicy Beef',['Paprika','Smokey','Mushroom'],'High Five: Paprika, Mushroom, Cheese, Avocado ve Smokey bir tabakta.'],
+ [1,'Hangi burritomuz soğuk servis edilir?','Summer Time',['Turko','English Breakfast','Mantartika'],'Summer Time: füme etler, avokado, ekşi krema ve sebzelerle soğuk burrito.'],
+ [2,'English Breakfast Burrito’nun içinde hangisi var?','Çift yumurtalı omlet',['Haşlanmış yumurta','Bal ve kaymak','Mısır gevreği'],'English Breakfast: omlet, füme kaburga, piliç sosis, sote mantar, domates ve triple cheddar.'],
+ [2,'Veggie Breakfast Burrito’da hangisi var?','Guacamole',['Füme kaburga','Dana jambon','Piliç sosis'],'Veggie Breakfast: omlet, guacamole, istiridye mantarı, mozzarella, parmesan ve sote domates.'],
+ [1,'Hangi tatlımız 4 adet gelir, yanında 2 çikolata sos olur?','Churros',['Churroffle 1','Churroffle 2','Nachos'],'Churros: 4 adet, 2 çikolata sosla.'],
+ [2,'Churroffle’da hangi çikolatayı kullanıyoruz?','Callebaut',['Milka','Nutella','Godiva'],'Churroffle’lar bol bol Callebaut beyaz ve sütlü çikolatayla.'],
+ [3,'Toz Antep fıstığı hangi tatlımızda var?','Churroffle 1',['Churroffle 2','Churros','Hiçbirinde'],'Churroffle 1: çilek, yaban mersini, böğürtlen ve toz Antep fıstığı.'],
+ [3,'Muz ve damla çikolata hangi tatlımızda var?','Churroffle 2',['Churroffle 1','Churros','Hiçbirinde'],'Churroffle 2: çilek, böğürtlen, muz ve damla çikolata.'],
+ [1,'Baharatlı Nachos hangi sosla gelir?','Cheddar sos',['Kada sos','Barbekü sos','Çikolata sos'],'Nachos çeşitlerimizin hepsi cheddar soslu.'],
+ [2,'Vejetaryen Nachos’ta hangisi var?','Meksika fasulyesi',['Dana kıyma','Sote tavuk','Dana eti'],'Vejetaryen Nachos: sote mantar, Meksika fasulyesi, salsa picada ve cheddar sos.'],
+ [2,'Crispy Mix’te hangisi yok?','Taco',['Çıtır tavuk','Ev yapımı çıtır soğan','Jalapeño'],'Crispy Mix: çıtır tavuk, çıtır soğan, baharatlı patates, 3 sos ve jalapeño.'],
+ [1,'Çıtır tavuğumuzun yanında kaç sos gelir?','3',['1','2','6'],'De Kadas Çıtır Tavuk 3 sosla gelir.'],
+ [2,'Veggie tacolarda et yerine ne var?','Rende patates',['Makarna','Bulgur','Haşlanmış yumurta'],'Veggie tacolar etsiz, rende patatesli.'],
+ [3,'Dana etimiz kaç saat pişer?','3 saat',['Yarım saat','1 saat','10 saat'],'Dana etimiz 3 saat pişer, sonra tiftiklenir.'],
+ [2,'Hangi burrito her zaman acılı hazırlanır?','Gustavo Fring',['Turko','California','Kada'],'Gustavo Fring acısını Meksika pilavından alır.'],
+ [3,'Hangi burritonun veggie çeşidi yok?','Beefyorker',['Turko','Basil Mary','Triple Cheese'],'Beefyorker füme kaburga etli olduğu için veggie çeşidi yok.'],
+ [1,'Hangisi bizim imza içeceğimiz?','De Kadas Acı Ayran',['Vişne suyu','Ice tea','Filtre kahve'],'İmza içeceklerimiz: De Kadas Limonata ve De Kadas Acı Ayran.'],
+ [2,'Relax Tea nasıl servis edilir?','Demlikte',['Kutuda','Buzlu bardakta','Cam şişede'],'Relax Tea, Green Power ve Redbomb Tea demlikte gelir, 2 ve daha çok kişilik.']];
+E.forEach(([z,s,d,y,bil],i)=>S.push({z,id:'e'+i,s,bil,kur:()=>[d,...y]}));
+
+const $=i=>document.getElementById(i),SF=[['yuz-marti','Martı Şef'],['yuz-nazli','Nazlı Şef'],['yuz-yigit','Garson Yiğit']],IYI=['Aynen öyle!','Süpersin!','Menüyü ezberlemişsin!','Doğru bildin!','Helal olsun!'];
+await O.resimler([...SF.map(q=>q[0]),'burrito','taco']);
+let can=0,puan=0,dogru=0,n=0,kul=new Set(),q=null,sik=[],sure=0,top=0,hal='',bek=0,seri=0,son=performance.now();
+window.oyun=()=>({can,puan,dogru,n,hal,sure,top,id:q?.id,dog:sik.findIndex(x=>x.d),toplam:S.length});window.sorular=S;
+const yaz=()=>O.bilgi(`${O.can(can)}<span><b>${puan}</b> puan</span>`);
+function sonraki(){n++;const zor=n<=5?[1]:n<=12?[1,2]:n<=20?[2]:[2,3];let l=S.filter(x=>zor.includes(x.z)&&!kul.has(x.id));if(!l.length)l=S.filter(x=>!kul.has(x.id));if(!l.length){kul=new Set(q?[q.id]:[]);l=S.filter(x=>!kul.has(x.id))}
+ // elle yazılanlar da tarif soruları kadar gelsin
+ const el=l.filter(x=>x.id[0]=='e'),ta=l.filter(x=>x.id[0]!='e');l=el.length&&ta.length?(Math.random()<.5?el:ta):l;
+ q=l[Math.random()*l.length|0];kul.add(q.id);sik=kar(q.kur().map((t,i)=>({t:ilk(t),d:!i})));const f=SF[(n-1)%3],r=$('sor').querySelector('img');r.src=`../resim/${f[0]}.webp`;r.alt=f[1];
+ const [b,s]=$('bal').children;b.textContent=q.s;s.textContent=q.alt?ilk(q.alt):'';s.hidden=!q.alt;$('acik').className='';$('acik').innerHTML='';
+ $('sik').innerHTML='';sik.forEach((x,i)=>{const d=document.createElement('button'),e=document.createElement('em'),y=document.createElement('span');d.type='button';e.textContent='ABCD'[i];y.textContent=x.t;d.append(e,y);d.onclick=()=>hal=='sor'?cevap(i):hal=='goster'&&gec();$('sik').append(d)});
+ $('yar').scrollTop=0;top=sure=Math.max(7,20-Math.floor((n-1)/3));hal='sor';ciz()}
+const ciz=()=>{$('sure').firstChild.style.transform=`scaleX(${Math.max(0,sure/top)})`;$('sure').classList.toggle('az',sure<5)};
+function cevap(i){const ok=i>=0&&sik[i].d;hal='goster';cevT=performance.now();let k=0;if(ok){dogru++;seri++;k=10+Math.ceil(sure);puan+=k;O.S.al(Math.min(seri,10))}else{seri=0;can--;O.S.aci()}
+ [...$('sik').children].forEach((b,j)=>{const e=b.firstChild;if(sik[j].d){b.className='dog';e.textContent='✓';b.setAttribute('aria-label',sik[j].t+', doğru cevap')}else if(j==i){b.className='yan';e.textContent='✗';b.setAttribute('aria-label',sik[j].t+', yanlış')}else b.className='sol'});
+ $('acik').innerHTML='<b></b><span></span>';const [b,s]=$('acik').children;b.textContent=ok?`${IYI[Math.random()*IYI.length|0]} +${k} puan`:i<0?'Süre bitti!':'Olmadı!';s.textContent=q.bil;$('acik').className='var';bek=ok?2:4.5;yaz()}
+// cevaptan hemen sonraki yanlışlıkla ikinci dokunuş açıklamayı kapatmasın
+let cevT=0;const gec=()=>{if(performance.now()-cevT<500)return;hal='';can>0?sonraki():bitir()};
+$('acik').onclick=()=>hal=='goster'&&gec();
+setInterval(()=>{const t=performance.now(),dt=Math.min(.5,(t-son)/1000);son=t;if(O.durdu()||document.hidden||document.getElementById('perde'))return;
+ if(hal=='sor'){sure-=dt;ciz();if(sure<=0){sure=0;cevap(-1)}}else if(hal=='goster'&&(bek-=dt)<=0)gec()},100);
+addEventListener('keydown',e=>{const i='1234'.indexOf(e.key);if(i>=0&&e.key&&!e.repeat&&hal=='sor'&&!O.durdu()&&!document.getElementById('perde'))cevap(i)});
+function basla(){can=3;puan=dogru=n=seri=0;kul=new Set();q=null;$('yar').hidden=false;yaz();sonraki()}
+function bitir(){hal='';$('yar').hidden=true;O.S.bitti();O.bilgi('');const u=dogru>=25?'Sen bir Menü Ustasısın!':dogru>=15?'Menüyü çok iyi biliyorsun!':dogru>=7?'Fena değil!':'Menüye bir daha bak!',e=puan?O.enIyi('bilgi',puan):null;
+ O.kart(`<div class="res"><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/yuz-nazli.webp" alt=""><img src="../resim/yuz-yigit.webp" alt=""></div><h1>${u}</h1><div class="puan">${puan}</div><p>${dogru} doğru cevap. ${!e?'Bir daha dene!':e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en}</p>`,[['Yeniden oyna',basla],['Ana menüye dön','../']])}
+O.kart(`<div class="res"><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/yuz-nazli.webp" alt=""><img src="../resim/yuz-yigit.webp" alt=""></div><h1>Menü Ustası</h1><p>Menümüzü ne kadar biliyorsun? Şeflerimiz tarifleri ve malzemeleri soruyor. Hızlı cevap daha çok puan, 3 yanlışta oyun biter.</p>`,[['Başla',basla],['Ana menüye dön','../']]);
+})();
+</script></body></html>
