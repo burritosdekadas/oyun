@@ -7,7 +7,7 @@ const O=(()=>{
  const uyan=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!='running')ac.resume()}catch{}};
  addEventListener('pointerup',uyan);addEventListener('keydown',uyan);
  const SV=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`,HOP='<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/>';
- const ust=document.createElement('div');ust.id='ust';ust.innerHTML=`<a class="dugme" href="../">${SV('<path d="M15 5l-7 7 7 7"/>')}Ana menü</a><div id="bilgi" hidden></div><button type="button" id="ses"></button>`;document.body.append(ust);
+ const ust=document.createElement('div');ust.id='ust';ust.innerHTML=`<a class="dugme" href="../">${SV('<path d="M15 5l-7 7 7 7"/>')}<span class="uz">Ana menü</span><span class="ks">Menü</span></a><div id="bilgi" hidden></div><button type="button" id="ses"></button>`;document.body.append(ust);
  const sb=ust.querySelector('#ses'),sg=()=>{sb.innerHTML=SV(HOP+(sessiz?'<path d="M16 9.500l5 5M21 9.500l-5 5"/>':'<path d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/>'));sb.setAttribute('aria-label',sessiz?'Sesi aç':'Sesi kapat')};sg();sb.onclick=()=>{sessiz=!sessiz;yaz('sessiz',sessiz?1:0);sg();sb.blur()};
  const bilgi=ust.querySelector('#bilgi'),KALP='<path d="M12 20S3.500 14.800 3.500 9A4.600 4.600 0 0112 6.700 4.600 4.600 0 0120.500 9C20.500 14.800 12 20 12 20z"';
  const can=(n,t=3)=>`<span class="can" role="img" aria-label="${n} can">${Array.from({length:t},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'':'yok'}">${KALP} fill="#ff5b7d"/></svg>`).join('')}</span>`;

@@ -11,6 +11,9 @@ button:active,.dugme:active{transform:translateY(2px)}
 #ust .dugme,#ust button{min-height:44px;background:var(--plum);color:var(--bone);font-size:15px;padding:0 14px}
 #bilgi{background:var(--plum);border-radius:14px;min-height:44px;padding:0 14px;display:flex;gap:14px;align-items:center;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 #bilgi b{color:#ffd05a}
+/* oyun sirasinda dar ekranda kisa yazi: tek satirda kalir */
+#ust .dugme{white-space:nowrap}#ust .ks{display:none}
+@media(max-width:480px){#ust:has(#bilgi:not([hidden])) .uz{display:none}#ust:has(#bilgi:not([hidden])) .ks{display:inline}}
 #ust svg,.can svg{width:20px;height:20px;display:block}
 .can{display:flex;gap:2px}.can .yok{opacity:.25}
 #perde{position:fixed;inset:0;z-index:5;display:flex;overflow:auto;padding:16px;background:#250b2eb3}
