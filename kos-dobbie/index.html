@@ -2,8 +2,11 @@
 <script src="../ortak.js"></script>
 <script>
 (async()=>{
-const R=await O.resimler(['dobbie','kaktus-1','kaktus-2','kaktus-3','taco','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon']);
-const yeni=()=>({oyun:false,yol:0,hiz:290,p:[],pat:0,y:0,vy:0,zip:0,can:3,kor:0,taco:0,en:[],ta:[],son:760,dev:1,toz:[],kare:0});let D=yeni(),s=1,VW=520,VH=400,yer=320;window.oyun=()=>D;
+const R=await O.resimler(['dobbie','kaktus-1','kaktus-2','kaktus-3','taco','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon','kurukafa','yuz-dobbie']);
+const yeni=()=>({oyun:false,yol:0,hiz:290,p:[],pat:0,y:0,vy:0,zip:0,can:3,kor:0,taco:0,en:[],ta:[],son:760,dev:1,toz:[],kare:0,var:0,ek:0});let D=yeni(),s=1,VW=520,VH=400,yer=320;window.oyun=()=>D;
+// kaleye koşu (Efe Mert, 27.12.2026): her 500 metrede yeni bir zorluk, 3000 metrede kale
+const KALE=3000,SON=KALE*50,DUYURU={500:'Çalılar yuvarlanıyor!',1000:'Büyük kaktüsler! İki kez zıpla!',1500:'Kurukafalar! Altlarından koş!',2000:'Büyük kaktüsler! İki kez zıpla!',2500:'Kale göründü, dayan!',2750:'Az kaldı!'};
+const CALI=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=192;x.translate(96,96);x.lineCap='round';x.fillStyle='#8a4a1e';x.beginPath();x.arc(0,0,74,0,7);x.fill();for(const[r,w,n]of[['#4a2410',9,13],['#b06a2c',6,17],['#e8a856',3.5,15]]){x.strokeStyle=r;x.lineWidth=w;for(let i=0;i<n;i++){const a=i*2.4+w,R=26+(i*37%50);x.beginPath();x.ellipse(Math.cos(a)*(82-R)*.8,Math.sin(a)*(82-R)*.8,R,R*(.45+(i%4)*.15),a*1.7,i,i+4.4);x.stroke()}}x.strokeStyle='#4a2410';x.lineWidth=5;for(let i=0;i<18;i++){const a=i*.349+.1;x.beginPath();x.moveTo(Math.cos(a)*72,Math.sin(a)*72);x.lineTo(Math.cos(a+.16)*92,Math.sin(a+.16)*92);x.stroke()}return c})();
 const YC=9800/3.6;// zıplama: 0,72 sn havada
 // taco parası: koyu çerçeve, altın halka, beyaz zemin
 const PARA=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=192;const y=(r,f)=>{x.fillStyle=f;x.beginPath();x.arc(96,96,r,0,7);x.fill()};y(94,'#3b1645');const g=x.createLinearGradient(0,0,0,192);g.addColorStop(0,'#ffe680');g.addColorStop(1,'#ff9d1c');y(88,g);y(74,'#d3266f');y(69,'#fffdf2');x.drawImage(R.taco,28,28,136,136);x.strokeStyle='#ffffffcc';x.lineWidth=7;x.lineCap='round';x.beginPath();x.arc(96,96,81,3.5,4.4);x.stroke();return c})();
@@ -14,10 +17,10 @@ const dose=(x,i,kay,y,h)=>{const w=h*i.width/i.height;for(let X=-(((kay%w)+w)%w)
 let Z=null;const hazir=(w,h,ciz)=>{const o=T.c.width/T.W*s,c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*o));c.height=Math.max(1,Math.round(h*o));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(c.width/w,c.height/h);ciz(x,w,h);return c};
 const hazirla=(ky,kn)=>{const pus=(x,w,h,a)=>{x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ffd99a18');g.addColorStop(1,'#ffd99a'+a);x.fillStyle=g;x.fillRect(0,0,w,h)},serit=(i,h,a)=>hazir(h*i.width/i.height,h,(x,w)=>{x.drawImage(i,0,0,w,h);pus(x,w,h,a)}),ka=ky*1.45;
  Z={an:T.c.width+'x'+T.c.height,gok:hazir(VW,VH,(x,w,h)=>O.kapla(x,R.col,w,h)),kn:serit(R.kanyon,kn,'c8'),ky:serit(R.koy,ky,'60'),kale:hazir(ka,ka,(x,w)=>{x.drawImage(R.kale,0,0,w,w);pus(x,w,w,'70')}),kum:hazir(VW,VH-yer+12,(x,w,h)=>{const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#f7bb70');g.addColorStop(.16,'#e58e44');g.addColorStop(1,'#b35528');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#ffe0a5aa';x.fillRect(0,0,w,4)}),para:hazir(66,66,x=>x.drawImage(PARA,0,0,66,66)),parlak:hazir(110,110,x=>x.drawImage(PARLAK,0,0,110,110)),bulut:hazir(150,72,x=>bulut(x,47,44,1))};
- for(const n of['agave','kadife','tas'])Z[n]=hazir(100,100,x=>x.drawImage(R[n],0,0,100,100));Z.balon=hazir(120,120,x=>x.drawImage(R.balon,0,0,120,120));for(const n of[1,2,3])Z['kaktus-'+n]=hazir(70,100,x=>x.drawImage(R['kaktus-'+n],0,0,70,100));for(const n of[1,2,3])Z['dev-'+n]=hazir(DEV*.7,DEV,(x,w,h)=>x.drawImage(R['kaktus-'+n],0,0,w,h))};
+ Z.cali=hazir(84,84,x=>x.drawImage(CALI,0,0,84,84));Z.kafa=hazir(62,94,x=>x.drawImage(R.kurukafa,0,0,62,94));Z.KB=Math.min(VH*.9,VW*1.25);Z.KALE=hazir(Z.KB,Z.KB,(x,w)=>{x.drawImage(R.kale,0,0,w,w);x.globalCompositeOperation='destination-out';x.scale(w/640,w/640);x.beginPath();for(const[a,b]of[[493,640],[493,562],[540,529],[583,498],[640,480],[640,640]])x.lineTo(a,b);x.fill()});for(const n of['agave','kadife','tas'])Z[n]=hazir(100,100,x=>x.drawImage(R[n],0,0,100,100));Z.balon=hazir(120,120,x=>x.drawImage(R.balon,0,0,120,120));for(const n of[1,2,3])Z['kaktus-'+n]=hazir(70,100,x=>x.drawImage(R['kaktus-'+n],0,0,70,100));for(const n of[1,2,3])Z['dev-'+n]=hazir(DEV*.7,DEV,(x,w,h)=>x.drawImage(R['kaktus-'+n],0,0,w,h))};
 const bulut=(x,X,Y,k)=>{x.fillStyle='#fff6e6';x.beginPath();for(const[a,b,r]of[[0,0,26],[28,-12,30],[58,-2,24],[-26,5,18],[84,6,15]]){x.moveTo(X+a*k+r*k,Y+b*k);x.arc(X+a*k,Y+b*k,r*k,0,7)}x.rect(X-26*k,Y+2*k,110*k,19*k);x.fill()};
 // ilk 500 metre ısınma; sonra her 500 metrede bir basamak hızlanır. DEV: her 1000 metrede çıkan büyük kaktüs, iki kez zıplamak gerekir
-const DEV=230,hedef=m=>m<500?290+m*.55:Math.min(900,565+45*(m/500|0));
+const DEV=230,hedef=m=>m<500?290+m*.55:565+50*(m/500|0);
 const mod=(a,g)=>(a%g+g)%g;
 const T=O.tuval((dt,t)=>{if(!T)return;const{x,W,H}=T;s=Math.min(W/500,H/490);VW=W/s;VH=H/s;yer=VH-Math.max(64,VH*(W>H?.15:.2));// kamera sabit: iki kez zıplayış (300) yatay ekrana sığar
  if(D.oyun)adim(dt);const dik=VH>VW*1.2,gez=D.yol+(D.oyun?0:t*40),ky=Math.max(150,Math.min(290,VH*.27)),kn=Math.max(190,Math.min(430,VH*.4));
@@ -29,11 +32,14 @@ const T=O.tuval((dt,t)=>{if(!T)return;const{x,W,H}=T;s=Math.min(W/500,H/490);VW=
  x.strokeStyle='#5a2a4a';x.lineWidth=2.4;x.lineCap='round';for(let i=0;i<5;i++){const X=mod(VW*.4+i*31+t*22,VW+200)-100,Y=yer*.3+(i*47%60),k=Math.sin(t*9+i)*5;x.beginPath();x.moveTo(X-9,Y-k);x.quadraticCurveTo(X-3,Y-4,X,Y);x.quadraticCurveTo(X+3,Y-4,X+9,Y-k);x.stroke()}
  // kanyon, kale, köy: yakın olan daha hızlı kayar
  dose(x,Z.kn,gez*.1,yer,kn);
- const ka=ky*1.45;x.drawImage(Z.kale,VW+60-mod(gez*.2+VW*.5,VW+ka+700),yer-ka*.93,ka,ka);
+ const ka=ky*1.45;const yk=Math.min(1,D.yol/SON),kb=ka*(.5+.55*yk);x.globalAlpha=Math.max(0,Math.min(1,(SON-D.yol-VW*.9)/500));if(x.globalAlpha>0)x.drawImage(Z.kale,VW*.6-kb*.2,yer-ky*.42-kb*.93+kb*.36*yk,kb,kb);x.globalAlpha=1;
  dose(x,Z.ky,gez*.36,yer-3,ky);
  x.drawImage(Z.kum,0,yer-10,VW,VH-yer+12);
  x.fillStyle='#8f3d1f55';for(let i=0;i<16;i++){const X=mod(i*(VW+80)/16+(i*53)%40-gez,VW+80)-40;x.beginPath();x.ellipse(X,yer+20+(i*29)%Math.max(30,VH-yer-20),9+(i*7)%12,3,0,0,7);x.fill()}
- for(const k of D.en){const X=k.x-D.yol;x.fillStyle='#3b164544';x.beginPath();x.ellipse(X,yer+2,k.h*.34,6,0,0,7);x.fill();x.drawImage(Z[(k.dev?'dev-':'kaktus-')+k.n],X-k.h*.35,yer-k.h*.96,k.h*.7,k.h)}
+ {const X=SON-D.yol+VW*.2-Z.KB*.405;if(X<VW+20)x.drawImage(Z.KALE,X,yer+4-Z.KB*.855,Z.KB,Z.KB)}
+ for(const k of D.en){const X=k.x-D.yol;if(k.cali){const Y=yer-31-Math.abs(Math.sin(k.x/95))*20;x.fillStyle='#3b164544';x.beginPath();x.ellipse(X,yer+2,26,6,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(k.x/34);x.drawImage(Z.cali,-40,-40,80,80);x.restore();continue}
+  if(k.kafa){const Y=yer-222+Math.sin(t*4+k.x)*6;x.fillStyle='#3b164533';x.beginPath();x.ellipse(X,yer+2,20,5,0,0,7);x.fill();x.save();x.translate(X,Y);x.rotate(Math.sin(t*3+k.x)*.14);x.drawImage(Z.kafa,-31,-47,62,94);x.restore();continue}
+  x.fillStyle='#3b164544';x.beginPath();x.ellipse(X,yer+2,k.h*.34,6,0,0,7);x.fill();x.drawImage(Z[(k.dev?'dev-':'kaktus-')+k.n],X-k.h*.35,yer-k.h*.96,k.h*.7,k.h)}
  for(const a of D.ta){const X=a.x-D.yol;if(X<-60||X>VW+60)continue;const Y=yer-a.y+Math.sin(t*5+a.x)*4,b=62*(1+.05*Math.sin(t*7+a.x)),p=b*1.75;x.save();x.translate(X,Y);x.rotate(t*.9);x.drawImage(Z.parlak,-p/2,-p/2,p,p);x.restore();x.drawImage(Z.para,X-b/2,Y-b/2,b,b)}
  for(const z of D.toz){z.t+=dt;x.globalAlpha=Math.max(0,.6-z.t);x.fillStyle='#ffe8c4';x.beginPath();x.arc(z.x-D.yol,yer-4-z.t*26,5+z.t*18,0,7);x.fill()}x.globalAlpha=1;D.toz=D.toz.filter(z=>z.t<.6);
  // Dobbie: 24 karelik dört nal; havadayken uzanmış karelerde akar
@@ -42,28 +48,37 @@ const T=O.tuval((dt,t)=>{if(!T)return;const{x,W,H}=T;s=Math.min(W/500,H/490);VW=
  else{const o=D.kare;D.kare=mod(D.kare+dt*(D.oyun?1.35+D.hiz/430:1.5),1);if(D.oyun&&(o<.2&&D.kare>=.2||o<.7&&D.kare>=.7))D.toz.push({x:D.yol+DX+(D.kare<.5?-34:30),t:.12})}
  const f=Math.floor(D.kare*24)%24;x.fillStyle='#3b164550';x.beginPath();x.ellipse(DX,yer+2,w*.3*(1-Math.min(.5,D.y/320)),6,0,0,7);x.fill();
  x.save();x.scale(1/s,1/s);O.bayrak(x,R.bayrak,W,H<430?0:52);x.restore();// süs bayrakları Dobbie'nin arkasında
- if(!(D.kor>0&&Math.floor(t*14)%2)){x.save();x.translate(DX,yer-D.y);if(hava)x.rotate(-Math.max(-.2,Math.min(.2,D.vy/2900)));x.drawImage(R.dobbie,f%6*360,(f/6|0)*280,360,280,-w/2,-h*.8,w,h);x.restore()}
+ if(!(D.kor>0&&Math.floor(t*14)%2)){x.save();const g=Math.min(1,D.var/1.1);x.translate(DX,yer-D.y-g*6);x.scale(1-g*.55,1-g*.55);x.globalAlpha=Math.max(0,Math.min(1,(1.15-D.var)*4));if(hava)x.rotate(-Math.max(-.2,Math.min(.2,D.vy/2900)));x.drawImage(R.dobbie,f%6*360,(f/6|0)*280,360,280,-w/2,-h*.8,w,h);x.restore()}
  // ön plan: yolun önündeki çiçek, taş ve agaveler
- const on=VH-yer;for(let i=0;i<14;i++){const d=(i*5%14)/13,k=30+d*Math.min(74,on*.55),tur=d>.45?['agave','kadife','tas','kadife'][i%4]:['tas','kadife'][i%2],g=VW+220,X=mod(i*g/14+(i*67)%50-gez*(1+d*.3),g)-110;x.drawImage(Z[tur],X-k/2,yer+20+d*(on-24)-k*.72,k,k)}
+ const on=VH-yer;for(let i=0;i<14;i++){const d=(i*5%14)/13,k=30+d*Math.min(74,on*.55),tur=d>.45?['agave','kadife','tas','kadife'][i%4]:['tas','kadife'][i%2],g=VW+220,X=mod(i*g/14+(i*67)%50-gez*(1+d*.3+(i*7%11)*.017),g)-110;x.drawImage(Z[tur],X-k/2,yer+20+d*(on-24)-k*.72,k,k)}
  for(const q of D.p){q.t+=dt;const a=Math.max(0,1-q.t/.9);x.globalAlpha=a;if(q.y0){x.fillStyle='#fff6b0';for(let i=0;i<8;i++){const c=i*.785,r=20+q.t*90;x.beginPath();x.arc(q.x+Math.cos(c)*r,q.y0+Math.sin(c)*r,5*a,0,7);x.fill()}}O.yazi(x,q.s,q.x,q.y-q.t*50,q.b||22,q.r)}x.globalAlpha=1;D.p=D.p.filter(q=>q.t<.9);
+ // konfeti ve yol çizgisi
+ if(D.var)for(let i=0;i<46;i++){const v=D.var*(170+(i*53)%150)-(i*71%260);if(v<0)continue;x.save();x.translate(mod(i*97+Math.sin(t*3+i)*18,VW),v);x.rotate(t*4+i);x.fillStyle=['#ffd05a','#ff5b7d','#2fd08a','#3fb4ff','#fff'][i%5];x.fillRect(-6,-4,12,8);x.restore()}
+ if(D.oyun){const a=VW*.14,b=VW*.86,Y=VH-24,X=a+(b-a)*Math.min(1,D.yol/SON);x.lineCap='round';x.strokeStyle='#3b1645cc';x.lineWidth=13;x.beginPath();x.moveTo(a,Y);x.lineTo(b,Y);x.stroke();x.strokeStyle='#ffd05a';x.lineWidth=7;x.beginPath();x.moveTo(a,Y);x.lineTo(X,Y);x.stroke();x.drawImage(R.kale,b-14,Y-32,48,48);x.drawImage(R['yuz-dobbie'],X-18,Y-20,36,36)}
  if(D.oyun&&D.yol<700)O.yazi(x,'Zıplamak için dokun',VW/2,VH*.36,28);
  x.restore()});
-const puan=()=>(D.yol/50|0)+D.taco*10;
-function adim(dt){const DX=VW*.2,ox=D.yol;D.hiz+=(hedef(D.yol/50)-D.hiz)*Math.min(1,dt*2.5);D.yol+=D.hiz*dt;D.kor-=dt;
+const puan=()=>(D.yol/50|0)+D.taco*10+D.ek;
+function adim(dt){const DX=VW*.2,ox=D.yol;D.kor-=dt;
+ // kale kapısı: Dobbie içeri girer, oyun kazanılır
+ if(D.yol>=SON){if(!D.var){D.kor=0;D.ek=500+D.can*100;O.S.bonus();D.p.push({s:'Kaleye ulaştın!',x:VW/2,y:VH*.3,t:-1.2,r:'#ffe27a',b:40})}D.var+=dt;D.hiz=200}else{D.hiz+=(Math.min(hedef(D.yol/50),SON-D.yol<600?430:1e3)-D.hiz)*Math.min(1,dt*2.5);D.yol=Math.min(SON,D.yol+D.hiz*dt)}
+ for(const k of D.en)if(k.cali)k.x=k.x0+(k.x0-D.yol-DX)*.35;// çalı Dobbie'ye doğru yuvarlanır, tam x0'da karşılaşırlar
  if(D.y>0||D.vy>0){D.y+=D.vy*dt;D.vy-=YC*dt;if(D.y<=0){D.y=0;D.vy=0;D.zip=0;D.toz.push({x:D.yol+DX-20,t:0},{x:D.yol+DX+24,t:.1})}}
- while(D.son<D.yol+VW+400){const bas=D.dev*50000+DX+D.hiz*2.4;
-  if(D.son>=bas-D.hiz*1.7){D.son=Math.max(D.son,bas);for(let i=0;i<Math.min(3,D.dev+1);i++){D.en.push({x:D.son,h:DEV,n:1+(Math.random()*3|0),dev:1});for(let j=-1;j<2;j++)D.ta.push({x:D.son+j*72,y:262-Math.abs(j)*24});D.son+=D.hiz*1.9}D.dev++;continue}const h=64+Math.random()*Math.min(36,12+D.yol/900),X=D.son;D.en.push({x:X,h,n:1+(Math.random()*3|0)});if(D.yol>9000&&Math.random()<.3)D.en.push({x:X+h*.55,h:h*.85,n:1+(Math.random()*3|0)});
-  const ar=D.hiz*(1.15+Math.random()*.95)+90;if(Math.random()<.55)for(let i=-1;i<2;i++)D.ta.push({x:X+i*66,y:150-Math.abs(i)*22});else for(let i=0;i<3;i++)D.ta.push({x:X+ar*.5+(i-1)*68,y:42});D.son+=ar}
+ while(D.son<D.yol+VW+400){const m=(D.son-DX)/50,X0=D.son;
+  if(D.son>SON+DX-1100){for(let i=0;i<9;i++)D.ta.push({x:SON+DX-900+i*74,y:42+Math.abs(Math.sin(i*.785))*90});D.son=1e9;break}
+  // son 500 metre fırtına gibi: aralar kısalır, tehlikeler sıklaşır
+  const sik=m>2500?.55:.95-.08*(m/500|0),sec=Math.random(),pc=m>520?(m>2500?.3:.24):0,pk=m>1520?(m>2500?.26:.2):0;const bas=D.dev*50000+DX+D.hiz*2.4;
+  if(D.son>=bas-D.hiz*1.7){D.son=Math.max(D.son,bas);for(let i=0;i<Math.min(3,D.dev+1);i++){D.en.push({x:D.son,h:DEV,n:1+(Math.random()*3|0),dev:1});for(let j=-1;j<2;j++)D.ta.push({x:D.son+j*72,y:262-Math.abs(j)*24});D.son+=D.hiz*1.9}D.dev++;continue}if(sec<pc+pk){if(sec<pc){D.en.push({cali:1,x0:X0,x:X0*1.35-(D.yol+DX)*.35,h:62});if(Math.random()<.6)for(let i=-1;i<2;i++)D.ta.push({x:X0+i*66,y:150-Math.abs(i)*22})}else{D.en.push({kafa:1,x:X0,h:94});for(let i=-1;i<2;i++)D.ta.push({x:X0+i*68,y:42})}D.son+=D.hiz*(1.2+Math.random()*sik)+90;continue}const h=64+Math.random()*Math.min(36,12+D.yol/900),X=D.son;D.en.push({x:X,h,n:1+(Math.random()*3|0)});if(D.yol>9000&&Math.random()<.3)D.en.push({x:X+h*.55,h:h*.85,n:1+(Math.random()*3|0)});
+  const ar=D.hiz*(1.15+Math.random()*sik)+90;if(Math.random()<.55)for(let i=-1;i<2;i++)D.ta.push({x:X+i*66,y:150-Math.abs(i)*22});else for(let i=0;i<3;i++)D.ta.push({x:X+ar*.5+(i-1)*68,y:42});D.son+=ar}
  const bx=D.yol+DX;
- for(const k of D.en)if(!k.v&&D.kor<=0&&Math.abs(k.x-bx)<k.h*.14+34&&D.y<k.h*.74){k.v=1;D.can--;D.kor=1.6;O.S.aci();D.p.push({s:'Ay!',x:DX+30,y:yer-130,t:0,r:'#ff9a8a',b:32});try{navigator.vibrate&&navigator.vibrate(60)}catch{}}
+ for(const k of D.en)if(!k.v&&D.kor<=0&&!D.var&&(k.kafa?Math.abs(k.x-bx)<46&&D.y>84&&D.y<230:k.cali?Math.abs(k.x-bx)<48&&D.y<44:Math.abs(k.x-bx)<k.h*.14+34&&D.y<k.h*.74)){k.v=1;D.can--;D.kor=1.6;O.S.aci();D.p.push({s:'Ay!',x:DX+30,y:yer-130,t:0,r:'#ff9a8a',b:32});try{navigator.vibrate&&navigator.vibrate(60)}catch{}}
  for(const a of D.ta)if(!a.v&&Math.abs(a.x-bx)<56&&Math.abs(a.y-(D.y+48))<60){a.v=1;D.taco++;O.S.al(D.taco%8);D.p.push({s:'+10',x:a.x-D.yol,y:yer-a.y-24,y0:yer-a.y,t:0,r:'#ffe27a',b:28})}
  D.ta=D.ta.filter(a=>!a.v&&a.x>D.yol-60);D.en=D.en.filter(k=>k.x>D.yol-k.h);
- if((D.yol/50/250|0)>(ox/50/250|0)){O.S.bonus();const m=(D.yol/12500|0)*250,not=m%1000==0?'Büyük kaktüsler! İki kez zıpla!':m%500==0?'Dobbie hızlandı!':'';D.p.push({s:m+' metre!',x:VW/2,y:VH*.3,t:-1,r:'#fff',b:36});if(not)D.p.push({s:not,x:VW/2,y:VH*.3+36,t:-1.2,r:'#ffe27a',b:25})}
- O.bilgi(`<span><b>${puan()}</b> puan</span>${O.can(D.can)}`);if(D.can<=0)bitir()}
-function zipla(){if(!D.oyun)return;if(D.zip<2){D.vy=D.zip?820:980;D.zip++;if(D.y<=0)D.y=.01;O.S.zipla();D.toz.push({x:D.yol+VW*.2-10,t:0})}}
+ if((D.yol/50/250|0)>(ox/50/250|0)){O.S.bonus();const m=(D.yol/12500|0)*250,not=DUYURU[m]||'';if(m<KALE)D.p.push({s:m+' metre!',x:VW/2,y:VH*.3,t:-1,r:'#fff',b:36});if(not)D.p.push({s:not,x:VW/2,y:VH*.3+36,t:-1.2,r:'#ffe27a',b:25})}
+ O.bilgi(`<span><b>${puan()}</b> puan</span>${O.can(D.can)}`);if(D.can<=0)bitir();else if(D.var>2.3)bitir(true)}
+function zipla(){if(!D.oyun||D.var)return;if(D.zip<2){D.vy=D.zip?820:980;D.zip++;if(D.y<=0)D.y=.01;O.S.zipla();D.toz.push({x:D.yol+VW*.2-10,t:0})}}
 function basla(){D=yeni();D.oyun=true;D.son=Math.max(900,VW+200)}
-function bitir(){D.oyun=false;O.S.bitti();O.bilgi('');const p=puan(),e=O.enIyi('dobbie',p);O.kart(`<div class="res"><img src="../resim/yuz-dobbie.webp" alt=""></div><h1>Dobbie yoruldu!</h1><div class="puan">${p}</div><p>${D.yol/50|0} metre koştun, ${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
+function bitir(kazandi){D.oyun=false;O.S.bitti();O.bilgi('');const kala=KALE-(D.yol/50|0);const p=puan(),e=O.enIyi('dobbie',p);O.kart(`<div class="res"><img src="../resim/yuz-dobbie.webp" alt="">${kazandi?'<img src="../resim/kale.webp" alt="">':''}</div><h1>${kazandi?'Kaleye ulaştın!':'Dobbie yoruldu!'}</h1><div class="puan">${p}</div><p>${kazandi?`Kale ödülü 500, kalan ${D.can} can için ${D.can*100} puan aldın.`:`${D.yol/50|0} metre koştun, kaleye ${kala} metre kalmıştı.`} ${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
 T.c.addEventListener('pointerdown',zipla);addEventListener('keydown',e=>{if((e.key==' '||e.key=='ArrowUp')&&!e.repeat&&D.oyun){e.preventDefault();zipla()}});
-O.kart(`<div class="res"><img src="../resim/kaktus-1.webp" alt=""><img src="../resim/yuz-dobbie.webp" alt=""><img src="../resim/taco.webp" alt=""></div><h1>Koş Dobbie</h1><p>Dokun, Dobbie kaktüsün üstünden atlasın. Havadayken bir daha dokunursan yeniden zıplar. 500 metrede bir hızlanır, 1000 metrede bir büyük kaktüsler çıkar!</p>`,[['Başla',basla]]);
+O.kart(`<div class="res"><img src="../resim/kaktus-1.webp" alt=""><img src="../resim/yuz-dobbie.webp" alt=""><img src="../resim/taco.webp" alt=""></div><h1>Koş Dobbie</h1><p>Dobbie’yi 3000 metre ötedeki kaleye ulaştır!</p><p>Dokun, zıplasın. Büyük kaktüsler için havadayken bir daha dokun. Kurukafaların altından zıplamadan geç.</p><p>Yol uzadıkça zorlaşır. 3 canın var, her taco 10 puan.</p>`,[['Başla',basla]]);
 })();
 </script></body></html>
