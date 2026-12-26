@@ -7,8 +7,14 @@ const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(poin
  const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
  if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
  return{app:olur&&app,kur,sec}})();
+// uygulamadan çıkış (Efe Mert, 26.12.2026): Android sayfanın uygulamayı kapatmasına yalnız geri geçmişi boşsa izin verir. Simgeden açılınca sayfalar geçmiş biriktirmeden değişir; telefonun geri tuşu oyundan menüye döndürür, menüde uygulamayı kapatır
+window.GIT=u=>{location.href=u};
+(()=>{const m=document.querySelector('link[rel=manifest]'),uyg=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;if(!m||!uyg||!window.CloseWatcher||!matchMedia('(pointer:coarse)').matches)return;
+ const kok=new URL('./',m.href).href;window.GIT=u=>location.replace(u);
+ addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
+ if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-23',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-24',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;

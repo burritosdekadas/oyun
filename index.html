@@ -47,7 +47,7 @@ h2.ara{margin:26px 0 12px;color:#ffd05a}
 a:active{transform:translateY(2px)}
 /* çıkış */
 .cik{background:var(--plum);color:var(--bone)}.cik svg{width:20px;height:20px;flex:none}#giris .cik{right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 14px;font-size:15px}.cev,main .cik{display:flex;width:100%;max-width:420px;margin:22px auto 0;background:#6b3a78;color:var(--bone)}.cev+.cik,.cev:not([hidden])+.cev{margin-top:10px}
-#surum{margin:14px 0 0;text-align:center;font-size:14px;color:#b995c4}#veda{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:var(--koyu)}#veda>div{width:min(380px,100%);text-align:center}#veda img{width:150px;height:150px;border-radius:50%;background:#ffe9bd;object-fit:contain}#veda h2{margin:14px 0 6px;font-size:38px;color:#ffd05a}#veda p{margin:0 0 20px;font-size:18px;text-wrap:balance}#veda button{width:100%}
+#surum{margin:14px 0 0;text-align:center;font-size:14px;color:#b995c4}#veda{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:var(--koyu)}#veda>div{width:min(380px,100%);text-align:center}#veda img{width:min(300px,82%);height:auto;display:block;margin:0 auto}#veda h2{margin:26px 0 6px;font-size:38px;color:#ffd05a}#veda p{margin:0 0 20px;font-size:18px;text-wrap:balance}#veda button{width:100%}#veda button[hidden]{display:none}#veda .geri{margin-top:10px;background:#6b3a78;color:var(--bone)}
 @media(min-width:701px){#buyuk{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;align-items:center}#afis{grid-row:1/4;width:calc(100% + 18px);margin:-18px 0 -18px -18px}#buyuk h2{align-self:end}#buyuk .iki{align-self:start}#buyuk p{margin-bottom:0}}@media(max-height:430px){#logo{top:20px;width:300px}#giris{height:310px}}@media(max-width:960px){#kolay{grid-template-columns:1fr 1fr}#kolay a:first-child{grid-column:1/-1}#kolay a{flex-direction:row}#kolay .res{width:min(42%,190px);height:auto;min-height:126px;flex:none}#kolay .yazi{padding:12px 14px;align-self:center}.kr{height:78px;width:64px}}@media(max-width:700px){#kolay{grid-template-columns:1fr}h2{font-size:22px}.kr{height:78px;width:64px}}
 @media(prefers-reduced-motion:reduce){.kos,#giris .kay,#logo *{animation:none!important}}
 </style></head><body>
@@ -72,9 +72,9 @@ a:active{transform:translateY(2px)}
 </section>
 <button type="button" class="cev" id="simgeAlt" hidden></button><button type="button" class="cev" id="yonBtn" hidden></button>
 <button type="button" class="cik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
-<p id="surum">Sürüm 23</p>
+<p id="surum">Sürüm 24</p>
 </main>
-<div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/yuz-dobbie.webp" alt=""><h2 id="vedaB">Görüşürüz!</h2><p></p><button type="button">Oyunlara geri dön</button></div></div>
+<div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2 id="vedaB">Görüşürüz!</h2><p></p><button type="button">Ana ekrana dön</button><button type="button" class="geri">Oyunlara geri dön</button></div></div>
 <script>// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
 const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
  let is='';try{is=localStorage.getItem('dk-yon')||''}catch(e){}
@@ -84,8 +84,14 @@ const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(poin
  const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
  if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
  return{app:olur&&app,kur,sec}})();
+// uygulamadan çıkış (Efe Mert, 26.12.2026): Android sayfanın uygulamayı kapatmasına yalnız geri geçmişi boşsa izin verir. Simgeden açılınca sayfalar geçmiş biriktirmeden değişir; telefonun geri tuşu oyundan menüye döndürür, menüde uygulamayı kapatır
+window.GIT=u=>{location.href=u};
+(()=>{const m=document.querySelector('link[rel=manifest]'),uyg=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;if(!m||!uyg||!window.CloseWatcher||!matchMedia('(pointer:coarse)').matches)return;
+ const kok=new URL('./',m.href).href;window.GIT=u=>location.replace(u);
+ addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
+ if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-23',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-24',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -96,11 +102,12 @@ const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(poin
  bak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',e=>{if(e.persisted){son=0;bak()}});addEventListener('online',bak)})();
 </script>
 <script>document.getElementById(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)?'tel':'pc')?.classList.add('uygun');const devamYaz=()=>{try{document.querySelector('#tel small').textContent=localStorage.getItem('dekadas-masa-an')?'Kaldığın yerden devam et':'Parmakla, dikey ya da yatay'}catch{}};devamYaz();addEventListener('pageshow',devamYaz)</script>
-<script>// çıkış: tarayıcı izin verirse uygulama kapanır, vermezse veda ekranı nasıl kapatılacağını söyler
-{const v=document.getElementById('veda'),ac=a=>{v.hidden=!a;document.documentElement.style.overflow=a?'hidden':'';document.querySelectorAll('header,main').forEach(e=>e.inert=a)};let son;
-document.querySelectorAll('.cik').forEach(b=>b.onclick=async()=>{son=b;const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!document.fullscreenElement||navigator.standalone,tel=matchMedia('(pointer:coarse)').matches;
-v.querySelector('p').textContent=app?(tel?'Kapatmak için telefonunun ana ekranına dön.':'Bu pencereyi kapatabilirsin.'):'Bu sekmeyi kapatabilirsin.';try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}ac(true);v.querySelector('button').focus({preventScroll:true});window.close()});
-const don=()=>{ac(false);son?.focus({preventScroll:true})};v.querySelector('button').onclick=don;addEventListener('keydown',e=>{if(e.key=='Escape'&&!v.hidden)don()});addEventListener('pageshow',e=>{if(e.persisted)ac(false)})}</script>
+<script>// çıkış ekranı: "Ana ekrana dön" uygulamayı kapatır (bkz. cikis.js). Telefon izin vermezse nasıl çıkılacağını söyler
+{const v=document.getElementById('veda'),[cik,geri]=v.querySelectorAll('button'),yazi=v.querySelector('p'),ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,ac=a=>{v.hidden=!a;document.documentElement.style.overflow=a?'hidden':'';document.querySelectorAll('header,main').forEach(e=>e.inert=a)};let son;
+const uyg=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!document.fullscreenElement||navigator.standalone||YON.app,yol=()=>!uyg()?'Bu sekmeyi tarayıcından kapatabilirsin.':!matchMedia('(pointer:coarse)').matches?'Bu pencereyi kapatabilirsin.':'Çıkmak için ekranın en altından yukarı kaydır ya da ana ekran tuşuna bas.';
+document.querySelectorAll('.cik').forEach(b=>b.onclick=()=>{son=b;cik.hidden=ios;cik.textContent=uyg()?'Ana ekrana dön':'Sekmeyi kapat';yazi.textContent=ios?yol():'Yine bekleriz.';ac(true);(ios?geri:cik).focus({preventScroll:true})});
+cik.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}window.close();setTimeout(()=>{if(!document.hidden){cik.hidden=true;yazi.textContent=yol();geri.focus({preventScroll:true})}},700)};
+const don=()=>{ac(false);son?.focus({preventScroll:true})};geri.onclick=don;addEventListener('keydown',e=>{if(e.key=='Escape'&&!v.hidden)don()});addEventListener('pageshow',e=>{if(e.persisted)ac(false)})}</script>
 <script>{const b=document.getElementById('yonBtn'),yaz=()=>b.textContent=innerHeight>innerWidth?'Ekranı yatay yap':'Ekranı dikey yap';if(YON.app){b.hidden=false;yaz();addEventListener('resize',yaz);b.onclick=()=>YON.sec(innerHeight>innerWidth?'landscape':'portrait')}}</script>
 <script>// ana ekrana simge: Android'de tek dokunuş, iPhone'da resimli tarif (Apple sayfanın kendiliğinden eklemesine izin vermez). Simgeden açılınca düğme çıkmaz
 (()=>{const b=document.getElementById('simgeBtn'),kutu=document.getElementById('indir');if(!b)return;const kurulu=matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,ic=/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);let sor=null;
