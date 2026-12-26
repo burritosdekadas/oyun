@@ -1,9 +1,9 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Gizli Eşyalar</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png"><meta name="theme-color" content="#3b1645"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game De Kadas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap"><link rel="stylesheet" href="../ortak.css"><style>
-body{background:var(--koyu)}
+body{background:#6b3517}#perde{background:#4a2410b8}
 #oda{position:fixed;left:0;right:0;top:0;bottom:var(--lb);overflow:hidden;touch-action:none;cursor:grab;--lb:calc(164px + env(safe-area-inset-bottom))}
 #ic{position:absolute;left:0;top:0;width:2400px;height:1350px;transform-origin:0 0;will-change:transform}
 #ic>img{display:block;width:100%;height:100%;pointer-events:none}
-#liste{position:fixed;left:0;right:0;bottom:0;height:calc(164px + env(safe-area-inset-bottom));padding:8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));background:var(--plum);display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;list-style:none}
+#liste{position:fixed;left:0;right:0;bottom:0;height:calc(164px + env(safe-area-inset-bottom));padding:8px calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));background:linear-gradient(#c0702f,#8a4519);border-top:4px solid #e9a466;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0;list-style:none}
 #liste li{position:relative;background:#ffe9bd;color:#33113d;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;font:800 12px/1.05 Nunito,sans-serif;text-align:center;padding:2px 2px 5px}
 #liste i{flex:1;min-height:0;aspect-ratio:1;background:url(../resim/gizli-simge.webp) 0 0/600% 500%}
 #liste li.tm{background:#0f8f8a;color:#fff}#liste li.tm i{opacity:.35}
@@ -16,11 +16,11 @@ body{background:var(--koyu)}
 @keyframes cik{from{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
 @keyframes nab{from{transform:translate(-50%,-50%) scale(1.5);opacity:1}to{transform:translate(-50%,-50%);opacity:1}}
 @keyframes uc{to{transform:translate(-50%,-130%);opacity:0}}
-#perde.dur{background:var(--koyu)}/* dururken eşya aranmasın */
+#perde.dur{background:#6b3517}/* dururken eşya aranmasın */
 #kart .yer{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
 #kart .yer button{padding:0 0 9px;flex-direction:column;overflow:hidden;font-size:15px;gap:7px}
 #kart .yer img{width:100%;height:78px;object-fit:cover;display:block}
-@media(orientation:landscape) and (max-height:560px){#oda{bottom:0;right:calc(196px + env(safe-area-inset-right))}#liste{left:auto;top:0;height:auto;width:calc(196px + env(safe-area-inset-right));grid-template-columns:1fr 1fr;padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) 6px;gap:5px}#ust{right:calc(204px + env(safe-area-inset-right))}#ipucu{right:calc(206px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom))}#kart .yer img{height:62px}}
+@media(orientation:landscape) and (max-height:560px){#oda{bottom:0;right:calc(196px + env(safe-area-inset-right))}#liste{border-top:0;border-left:4px solid #e9a466;left:auto;top:0;height:auto;width:calc(196px + env(safe-area-inset-right));grid-template-columns:1fr 1fr;padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) 6px;gap:5px}#ust{right:calc(204px + env(safe-area-inset-right))}#ipucu{right:calc(206px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom))}#kart .yer img{height:62px}}
 @media(prefers-reduced-motion:reduce){.hal,.yok{animation-duration:.01s}.hal.ip{opacity:1}}
 </style></head><body><div id="oda"><div id="ic"></div></div><ul id="liste" hidden></ul><button type="button" id="ipucu" hidden></button>
 <script src="../ortak.js"></script>
