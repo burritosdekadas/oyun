@@ -1329,9 +1329,18 @@ addEventListener('pointerup',()=>{if(ac&&ac.state!='running'&&!document.hidden)a
 // yetenekler kapalı başlar, düğmeyle açılıp kapanır
 {const b=document.createElement('button');b.id='yetBtn';b.textContent='Yetenekler';b.setAttribute('aria-expanded',false);b.onclick=()=>b.setAttribute('aria-expanded',$('hud').classList.toggle('yet'));$('hud').append(b);$('birak').textContent='Bırak'}
 // tam ekran: izin veren telefonlarda oyuna girerken açılır, duraklat menüsünden açılıp kapanır
-// ekran yönü: telefon nasıl tutulursa öyle; dönme kilidi açık olan duraklatma ekranındaki düğmeyle çevirir
-let yonIs='';const yonKur=()=>{const o=screen.orientation;try{if(yonIs)return o.lock(yonIs);o&&o.unlock&&o.unlock()}catch(e){}return Promise.resolve()},yonAd=()=>{const b=$('yonBtn');if(b)b.textContent=dkm()?'Ekranı yatay yap':'Ekranı dikey yap'};
-if(phone&&screen.orientation&&screen.orientation.lock){const b=document.createElement('button');b.id='yonBtn';$('ayar').prepend(b);yonAd();b.onclick=()=>{yonIs=dkm()?'landscape':'portrait';const e=document.documentElement;(tamEl()?Promise.resolve():Promise.resolve(e.requestFullscreen&&e.requestFullscreen())).then(yonKur).catch(()=>{yonIs='';b.textContent='Telefonu çevirmen yeterli'})}}yonKur();
+// ekran yönü: yon.js; duraklatma ekranındaki düğme çevirir
+// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
+const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
+ let is='';try{is=localStorage.getItem('dk-yon')||''}catch(e){}
+ const kur=async()=>{if(!olur)return false;const h=is||(app?'portrait':'');try{if(h)await o.lock(h);else o.unlock();return true}catch(e){return false}};
+ // telefon kilidi yalnız tam ekranda kabul ediyorsa ilk dokunuşta tam ekrana geçilir
+ const tam=async()=>{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)try{await e.requestFullscreen()}catch(x){}return kur()};
+ const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
+ if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
+ return{app:olur&&app,kur,sec}})();
+const yonKur=()=>YON.kur(),yonAd=()=>{const b=$('yonBtn');if(b)b.textContent=dkm()?'Ekranı yatay yap':'Ekranı dikey yap'};
+if(phone&&screen.orientation&&screen.orientation.lock){const b=document.createElement('button');b.id='yonBtn';$('ayar').prepend(b);yonAd();b.onclick=()=>YON.sec(dkm()?'landscape':'portrait').then(k=>{if(!k)b.textContent='Telefonu çevirmen yeterli'})}
 const tamEl=()=>document.fullscreenElement||document.webkitFullscreenElement,tamVar=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 let tamHata='';
 function tamEkran(yalnizAc){const d=document,e=d.documentElement,hata=x=>{tamHata=(x&&x.name)||'izin yok';const b=$('tamAc');if(b)b.textContent='Tam ekran açılamadı ('+tamHata+'). Yeniden dene';if(!yalnizAc)say('Haberci','Bu tarayıcı tam ekrana izin vermedi.')};
