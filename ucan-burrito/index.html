@@ -53,7 +53,7 @@ const tuy=(n,g)=>{for(let i=0;i<n;i++)D.tuy.push({x:bx()-14+rs(-6,6),y:D.y+rs(-6
 function carp(){D.durum='dus';D.bek=1;D.vy=-230;D.sars=.35;O.S.aci();tuy(14,190);try{navigator.vibrate&&navigator.vibrate(70)}catch{}}
 function cirp(){if(D.durum=='bekle'){D.durum='uc';D.son=D.yol+Math.max(VW+90,430);D.oy=D.y}if(D.durum!='uc')return;D.vy=-365;D.kan=1;O.S.zipla();tuy(2,70)}
 function basla(){const y=D.yol;D=yeni();D.yol=y;D.durum='bekle'}
-function bitir(){D.durum='bitti';O.S.bitti();const p=D.puan,e=O.enIyi('ucan',p);D.y=yer-16;O.kart(`<div class="res"><img src="../resim/ucan-tek.webp" alt=""></div><h1>Burrito yere indi!</h1><div class="puan">${p}</div><p>${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar uç',basla],['Diğer oyunlar','../']])}
+function bitir(){D.durum='bitti';O.S.bitti();const p=D.puan,e=O.enIyi('ucan',p);D.y=yer-16;O.kart(`<div class="res"><img src="../resim/ucan-tek.webp" alt=""></div><h1>Burrito yere indi!</h1><div class="puan">${p}</div><p>${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar uç',basla],['Ana menüye dön','../']])}
 window.oyun=()=>D;Object.assign(oyun,{adim,cirp,basla,bx});
 T.c.addEventListener('pointerdown',cirp);addEventListener('keydown',e=>{if((e.key==' '||e.key=='ArrowUp')&&!e.repeat&&(D.durum=='bekle'||D.durum=='uc')){e.preventDefault();cirp()}});
 O.kart(`<div class="res"><img src="../resim/biber.webp" alt=""><img src="../resim/ucan-tek.webp" alt="" style="max-width:46%"><img src="../resim/taco.webp" alt=""></div><h1>Uçan Burrito</h1><p>Her dokunuşta burrito kanat çırpar. Kaktüslerle biberlerin arasından geç, tacoları kap!</p>`,[['Başla',basla]]);
