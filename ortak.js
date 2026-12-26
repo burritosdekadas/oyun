@@ -8,7 +8,7 @@ const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(poin
  if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
  return{app:olur&&app,kur,sec}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-21',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-22',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
