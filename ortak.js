@@ -22,3 +22,60 @@ const O=(()=>{
   bayrak(x,i,W,ust){const w=Math.max(W,620),h=w*i.height/i.width;x.drawImage(i,(W-w)/2,ust,w,h)},
   yazi(x,s,X,Y,b,r='#fff'){x.font=`800 ${b}px 'Baloo 2',Nunito,sans-serif`;x.textAlign='center';x.lineJoin='round';x.lineWidth=b*.22;x.strokeStyle='#3b1645';x.strokeText(s,X,Y);x.fillStyle=r;x.fillText(s,X,Y)}}
 })();
+// Büyük De Kadas Ligi: bütün oyuncuların ortak sıralaması (Google Firestore, yalnız fetch). yap.ps1 bunu ortak.js'nin sonuna ekler
+// PROJE ve ANAHTAR boşsa lig görünmez; deneme sayfasında DENEME=true olur ve örnek oyuncularla yalnız bu telefonda çalışır
+const L=(()=>{
+ const PROJE='game-de-kadas',ANAHTAR='AIzaSyAe6c2fjTVy7f4jXItfHIMHcWFE3HY2HlY',DENEME=false;
+ const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan'},{k:'yagmur',ad:'Yakala Sofie',b:'puan'},{k:'dobbie',ad:'Koş Dobbie',b:'puan'},
+  {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
+ const ALAN=OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k);
+ // kabul edilen aralık; firestore.rules ile aynı olmalı
+ const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
+ const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
+ // her oyun en çok 1000 lig puanı
+ const iyi=(v,o)=>v?Math.floor(1000*v/(v+o)):0,es=(v,c)=>v?Math.min(c,Math.floor(c*1.6*({600:6,800:10,1000:14})[c]/v)):0,gz=v=>v?Math.floor(333*60/(60+v)):0;
+ const lp=r=>({ucan:iyi(r.ucan,25),yagmur:iyi(r.yagmur,800),dobbie:iyi(r.dobbie,300),gizli:gz(r.gizli0)+gz(r.gizli1)+gz(r.gizli2),esini:Math.max(es(r.esini12,600),es(r.esini20,800),es(r.esini28,1000))});
+ const top=r=>Object.values(lp(r)).reduce((a,b)=>a+b,0);
+ const goster=(k,v)=>/^gizli/.test(k)?(v>59?(v/60|0)+' dk '+v%60+' sn':v+' sn'):/^esini/.test(k)?v+' hamle':v+'';
+ // ülke: telefonun kendi bayrak simgeleri; Windows bayrak yerine iki harf gösterir
+ const UK='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
+ const dn=(()=>{try{return new Intl.DisplayNames(['tr'],{type:'region'})}catch{return null}})(),uad=k=>k=='TR'?'Türkiye':dn?.of(k)||k,ulkeler=()=>['TR',...UK.sort((a,b)=>uad(a).localeCompare(uad(b),'tr'))].map(k=>[k,uad(k)]);
+ const bayrak=k=>/^[A-Z]{2}$/.test(k||'')?String.fromCodePoint(...[...k].map(c=>127397+c.charCodeAt(0))):'';
+ const ulke=()=>O.oku('lig-ulke')||'TR';
+ // takma ad
+ const duz=a=>a.toLocaleLowerCase('tr').replace(/[çğışöüâî]/g,h=>'cgisouai'['çğışöüâî'.indexOf(h)]),adk=a=>duz(a).replace(/[^a-z0-9]/g,'');
+ const KOTU=['amk','amina','aminak','orospu','siktir','sikis','sikerim','sikeyim','yarrak','yarak','gavat','pezevenk','ibne','kahpe','serefsiz','picin','gotver','fuck','shit','bitch','nigger','hitler'],TEK=['sik','am','got','pic','oc','mal','aq'];
+ const adHata=a=>{if(a.length<2||a.length>16)return'Takma ad 2 ile 16 harf arasında olsun.';if(!/^[\p{L}\p{N} ._-]+$/u.test(a)||adk(a).length<2)return'Yalnız harf, rakam, boşluk, nokta ve çizgi kullan.';if(/\d{7}/.test(a.replace(/\D/g,'')))return'Telefon numaranı yazma, bu adı herkes görür.';if(KOTU.some(q=>adk(a).includes(q))||duz(a).split(/[^a-z0-9]+/).some(q=>TEK.includes(q)))return'Bu ad olmaz, başka bir ad seç.';return''};
+ // --- internet
+ const hata=(m,k)=>Object.assign(new Error(m),{kod:k});
+ const ist=async(u,s)=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);let r;try{r=await fetch(u,{...s,signal:c.signal})}catch{throw hata('Lige bağlanılamadı. İnternetini kontrol et.','ag')}finally{clearTimeout(z)}const j=await r.json().catch(()=>null);if(!r.ok)throw hata(r.status==429?'Lig bugün çok kalabalık, yarın yeniden dene.':'Lig şu an cevap vermiyor, biraz sonra yeniden dene.',r.status);return j};
+ let jt=null,uid=O.oku('lig-uid');
+ const jeton=async()=>{if(jt&&jt.b>Date.now())return jt.t;const y=O.oku('lig-yenile');let j=null;
+  if(y)try{const q=await ist('https://securetoken.googleapis.com/v1/token?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(y)});j={t:q.id_token,y:q.refresh_token,u:q.user_id,s:q.expires_in}}catch(e){if(e.kod!=400)throw e}
+  if(!j){const q=await ist('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});j={t:q.idToken,y:q.refreshToken,u:q.localId,s:q.expiresIn}}
+  O.yaz('lig-yenile',j.y);O.yaz('lig-uid',uid=j.u);jt={t:j.t,b:Date.now()+(+j.s-120)*1000};return j.t};
+ const KOK=`projects/${PROJE}/databases/(default)/documents`,FS='https://firestore.googleapis.com/v1/'+KOK;
+ const gon=async(yol,g,kim)=>ist(FS+yol+'?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/json',...(kim?{authorization:'Bearer '+await jeton()}:{})},body:JSON.stringify(g)});
+ const al=f=>({ad:f.ad?.stringValue||'?',u:f.u?.stringValue,top:+(f.toplam?.integerValue||0),r:Object.fromEntries(Object.entries(f.r?.mapValue?.fields||{}).map(([k,v])=>[k,+v.integerValue]))});
+ const NET={
+  async liste(alan){const q=await gon(':runQuery',{structuredQuery:{from:[{collectionId:'lig'}],orderBy:[{field:{fieldPath:alan?'r.'+alan:'toplam'},direction:alan&&YON(alan)?'ASCENDING':'DESCENDING'}],limit:50}});return q.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)}))},
+  async sira(p){const q=await gon(':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'lig'}],where:{fieldFilter:{field:{fieldPath:'toplam'},op:'GREATER_THAN',value:{integerValue:''+p}}}},aggregations:[{alias:'n',count:{}}]}});return +q[0].result.aggregateFields.n.integerValue+1},
+  async bos(a){const q=await gon(':runQuery',{structuredQuery:{from:[{collectionId:'lig'}],where:{fieldFilter:{field:{fieldPath:'adk'},op:'EQUAL',value:{stringValue:a}}},limit:2}});return!q.some(x=>x.document&&x.document.name.split('/').pop()!=uid)},
+  async yaz(ad,r,u){await jeton();const f={ad:{stringValue:ad},u:{stringValue:u},adk:{stringValue:adk(ad)},toplam:{integerValue:''+top(r)},r:{mapValue:{fields:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{integerValue:''+v}]))}}};await gon(':commit',{writes:[{update:{name:KOK+'/lig/'+uid,fields:f},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},1)},
+  async sil(){const t=await jeton();await ist(FS+'/lig/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}})}};
+ // --- deneme: örnek oyuncular, yalnız bu telefonda
+ const ORN=[['Örnek Taco',{ucan:31,yagmur:1480,dobbie:410,gizli0:41,gizli1:55,gizli2:48,esini28:27}],['Örnek Biber',{ucan:18,yagmur:1910,dobbie:260,esini20:15}],['Örnek Avokado',{ucan:44,dobbie:520,gizli0:62,esini12:8}],['Örnek Mısır',{yagmur:730,dobbie:190,gizli0:88,gizli1:97}],['Örnek Kaktüs',{ucan:9,yagmur:420,esini12:11}],['Örnek Domates',{ucan:4,dobbie:85}]].map(([ad,r],i)=>({id:'o'+i,ad,u:['MX','TR','DE','IT','US','ES'][i],r,top:top(r)}));
+ const dl=()=>{const b=O.oku('lig-deneme');return b?[...ORN,JSON.parse(b)]:ORN};
+ const YEREL={async liste(a){const l=dl().filter(q=>!a||q.r[a]);return l.sort((x,y)=>a?(YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]):y.top-x.top)},async sira(p){return dl().filter(q=>q.top>p).length+1},async bos(a){return!ORN.some(q=>adk(q.ad)==a)},async yaz(ad,r,u){O.yaz('lig-uid',uid='ben');O.yaz('lig-deneme',JSON.stringify({id:'ben',ad,u,r,top:top(r)}))},async sil(){O.yaz('lig-deneme','')}};
+ const acik=DENEME||!!(PROJE&&ANAHTAR),N=DENEME?YEREL:NET,ad=()=>O.oku('lig-ad')||'';
+ const imza=()=>JSON.stringify([ad(),kay(),ulke()]);
+ // değişen rekoru gönderir; internet yoksa bir sonraki açılışta yeniden dener
+ const gonder=async()=>{if(!acik||!ad())return;const i=imza();if(O.oku('lig-giden')==i)return;await N.yaz(ad(),kay(),ulke());O.yaz('lig-giden',i)};
+ const katil=async(a,u)=>{if(!/^[A-Z]{2}$/.test(u))u='TR';a=a.trim().replace(/\s+/g,' ');const h=adHata(a);if(h)throw hata(h);if(a!=ad()&&!await N.bos(adk(a)))throw hata('Bu takma ad alınmış, başka bir ad seç.');await N.yaz(a,kay(),u);O.yaz('lig-ad',a);O.yaz('lig-ulke',u);O.yaz('lig-giden',imza())};
+ const ayril=async()=>{await N.sil();O.yaz('lig-ad','');O.yaz('lig-giden','')};
+ // --- oyun sonu kartına lig satırı
+ if(acik){let bit=false;const e0=O.enIyi,k0=O.kart;O.enIyi=(...a)=>{bit=true;return e0(...a)};
+  O.kart=(...a)=>{k0(...a);if(!bit)return;bit=false;const t=document.querySelector('#kart .tus'),p=document.createElement('p'),b=document.createElement('a');p.className='ligs';p.setAttribute('role','status');b.className='dugme ikinci';b.href='../lig/';b.textContent=ad()?'Sıralamaya bak':'Lige katıl';t.before(p);t.lastChild.before(b);
+   if(!ad()){p.textContent='Rekorun bu telefonda saklandı. Takma ad seç, ligde sıralan!';return}
+   p.textContent='Lig sıran hesaplanıyor…';gonder().then(()=>N.sira(top(kay()))).then(s=>{p.innerHTML=`Lig puanın <b>${top(kay())}</b>, <b>${s}.</b> sıradasın.`}).catch(()=>{p.textContent='Lige bağlanılamadı. Rekorun saklandı, sonra kendiliğinden gönderilecek.'})}}
+ return{acik,DENEME,OY,kay,lp,top,goster,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,liste:a=>N.liste(a),sira:p=>N.sira(p),ben:()=>uid}})();

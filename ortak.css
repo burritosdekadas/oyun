@@ -22,5 +22,6 @@ button:active,.dugme:active{transform:translateY(2px)}
 #kart .res img[src*=yuz]{border-radius:50%;background:#ffe9bd;aspect-ratio:1}
 #kart .puan{font:800 60px/1 'Baloo 2',Nunito,sans-serif;color:#fff;margin:4px 0;font-variant-numeric:tabular-nums}
 #kart .tus{display:flex;flex-direction:column;gap:8px}
+#kart .ligs{margin:-4px 0 12px;font-size:15px;color:#ffe9bd}#kart .ligs b{color:#ffd05a}
 #kart .ikinci{background:#6b3a78;color:var(--bone)}
 @media(max-height:430px){#perde{padding:8px}#kart{width:min(620px,100%);padding:12px 18px}#kart .res{height:70px;margin-bottom:4px}#kart h1{font-size:25px}#kart p{margin-bottom:8px;font-size:15px}#kart .puan{font-size:40px}#kart .tus{flex-direction:row}#kart .tus>*{flex:1;min-height:44px}}
