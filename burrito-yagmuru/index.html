@@ -2,9 +2,9 @@
 <script src="../ortak.js"></script>
 <script>
 (async()=>{
-const IY=['domates','avokado','misir','peynir','marul'],SURE=60;
+const IY=['domates','avokado','misir','peynir','marul'],FINAL=90,SALDIRI=20;// saniye: biber saldırısı ne zaman gelir, ne kadar sürer
 const R=await O.resimler([...IY,'biber','burrito','sepet','sofie','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon']);
-let D={oyun:false,x:0,hx:0,yon:1,kos:0,l:[],p:[],sure:SURE,puan:0,can:3,seri:0,son:0,bon:9,sars:0,tut:0};window.oyun=()=>D;
+const yeni=(oyun,x)=>({oyun,x,hx:x,yon:1,kos:0,l:[],p:[],gec:0,fin:0,ft:0,kor:0,bos:.5,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0,kon:[]});let D=yeni(false,0);window.oyun=()=>D;
 const tus={};let A=0,sol=0,s=1;
 // manzara ve parlak malzemeler ekran boyuna göre bir kez hazırlanır
 let Z=null;const hazir=(w,h,ciz)=>{const o=T.c.width/T.W,c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*o));c.height=Math.max(1,Math.round(h*o));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(c.width/w,c.height/h);ciz(x,w,h);return c};
@@ -29,29 +29,43 @@ const T=O.tuval((dt,t)=>{const{x,W,H}=T||{};if(!x)return;
  for(let i=0;i<2;i++){const b=(W>H?66:92)*s*(1-i*.25);x.drawImage(Z.balon,mod(i*W*.62+W*.12+t*9,W+200)-110,(.17+i*.11)*H+Math.sin(t*.8+i*2)*8,b,b)}
  x.strokeStyle='#5a2a4a';x.lineWidth=2;x.lineCap='round';for(let i=0;i<5;i++){const X=mod(W*.5+i*26-t*24,W+160)-80,Y=H*.27+(i*47%50),k=Math.sin(t*9+i)*4;x.beginPath();x.moveTo(X-8,Y-k);x.quadraticCurveTo(X-3,Y-4,X,Y);x.quadraticCurveTo(X+3,Y-4,X+8,Y-k);x.stroke()}
  x.drawImage(Z.yer,0,0,W,H);O.bayrak(x,R.bayrak,W,H<430?0:52);
+ if(D.fin==1||D.fin==2){x.globalAlpha=D.fin==1?.16+.14*Math.sin(t*9):.24;x.fillStyle='#c4101c';x.fillRect(-20,0,W+40,H);x.globalAlpha=1}
  for(const n of D.l){const bb=n.t=='burrito',kt=n.t=='biber',b=(bb?122:kt?98:102)*s,p=b*(bb?1.55:1.3)*(1+.06*Math.sin(t*(kt?14:6)+n.f));x.save();x.translate(n.x,n.y);x.save();x.rotate(kt?0:t*.9+n.f);x.drawImage(Z[bb?'altin':kt?'tehlike':'isik'],-p/2,-p/2,p,p);x.restore();x.rotate(Math.sin(t*2+n.f)*.3);x.drawImage(Z[n.t],-b/2,-b/2,b,b);x.restore()}
  // Sofie ve sırtındaki tortilla
  const yer=H-Math.max(14,H*.035),h=128*s,sh=h*280/260,w=sh*360/280,k=D.oyun&&D.kos>.02?Math.floor(t*48)%24:20,X=D.hx||W/2;x.fillStyle='#3b164540';x.beginPath();x.ellipse(X,yer,w*.3,7*s,0,0,7);x.fill();
- x.save();x.translate(X,yer);x.scale(D.yon,1);x.drawImage(R.sofie,k%6*360,(k/6|0)*280,360,280,-w/2,-sh*.8,w,sh);x.restore();const sw=108*s*(1+D.tut*.12);D.tut=Math.max(0,D.tut-dt*6);x.drawImage(R.sepet,X-sw/2,yer-h*.5-sw*.6,sw,sw);
+ x.globalAlpha=D.kor>0&&D.oyun&&Math.sin(t*38)>0?.35:1;x.save();x.translate(X,yer);x.scale(D.yon,1);x.drawImage(R.sofie,k%6*360,(k/6|0)*280,360,280,-w/2,-sh*.8,w,sh);x.restore();const sw=108*s*(1+D.tut*.12);D.tut=Math.max(0,D.tut-dt*6);x.drawImage(R.sepet,X-sw/2,yer-h*.5-sw*.6,sw,sw);x.globalAlpha=1;
+ for(const q of D.kon){q.y+=q.v*dt;q.x+=Math.sin(t*3+q.f)*40*dt;x.save();x.translate(q.x,q.y);x.rotate(t*3+q.f);x.fillStyle=q.r;x.fillRect(-5*s,-3*s,10*s,6*s);x.restore()}
+ if(D.fin==1){O.yazi(x,'Biber saldırısı!',W/2,H*.4,46*s*(1+.05*Math.sin(t*12)),'#ffd05a');O.yazi(x,'Aradaki boşluktan geç, hepsinden kaç!',W/2,H*.4+38*s,19*s)}
+ if(D.fin==3)O.yazi(x,'Kurtuldun!',W/2,H*.42,56*s,'#ffe27a');
  for(const q of D.p){q.t+=dt;const a=Math.max(0,1-q.t/.9);x.globalAlpha=a;if(q.y0){x.fillStyle=q.k?'#ff5a3c':'#fff6b0';for(let i=0;i<9;i++){const c=i*.698,r=(18+q.t*100)*s;x.beginPath();x.arc(q.x+Math.cos(c)*r,q.y0+Math.sin(c)*r*.8,5*a*s,0,7);x.fill()}}O.yazi(x,q.s,q.x,q.y-q.t*60*s,(q.b||24)*s,q.r)}x.globalAlpha=1;D.p=D.p.filter(q=>q.t<.9);
  x.restore()});
-function adim(dt){const{W,H}=T,g=(SURE-D.sure)/SURE;
+function adim(dt){const{W,H}=T,g=D.gec/FINAL;
  if(tus.ArrowLeft||tus.a)D.x-=A*1.3*dt;if(tus.ArrowRight||tus.d)D.x+=A*1.3*dt;D.x=Math.max(sol+44*s,Math.min(sol+A-44*s,D.x));
  const f=D.x-D.hx,m=A*2.6*dt,v=Math.abs(f)<m?f:Math.sign(f)*m;D.hx+=v;D.kos=Math.abs(f)>2?.15:Math.max(0,D.kos-dt);if(Math.abs(f)>3)D.yon=Math.sign(f);
- D.sure-=dt;D.son-=dt;D.bon-=dt;
- if(D.son<=0){D.son=.95-.42*g;let c;if(D.bon<=0){c='burrito';D.bon=11}else c=D.sure<SURE-4&&Math.random()<.2+.14*g?'biber':IY[Math.random()*5|0];let X;do{X=sol+A*(.1+Math.random()*.8)}while(Math.abs(X-(D.ox??-999))<A*.12);D.ox=X;D.l.push({t:c,x:X,y:-50*s,v:H*(.34+.26*g)*(c=='burrito'?1.15:.92+Math.random()*.16),f:Math.random()*6})}
- const agiz=H-Math.max(14,H*.035)-128*s*.5-108*s*.12;
- for(const n of D.l){const o=n.y;n.y+=n.v*dt;if(!n.b&&o<=agiz+6*s&&n.y>=agiz-12*s&&Math.abs(n.x-D.hx)<(n.t=='biber'?44:62)*s){n.b=1;D.tut=1;
-   if(n.t=='biber'){D.can--;D.seri=0;D.sars=.35;O.S.aci();D.p.push({s:'Çok acı!',y0:agiz,k:1,x:n.x,y:agiz-30*s,t:0,r:'#ff8a6a',b:32})}
+ D.son-=dt;D.kor-=dt;
+ if(D.fin==3){D.ft+=dt;if(D.ft>2.4)bitir(true);return}
+ if(!D.fin){D.gec+=dt;D.bon-=dt;
+  if(D.gec>=FINAL){D.fin=1;D.ft=0;if(D.can<3)D.can++;for(let i=0;i<3;i++)setTimeout(O.S.aci,i*420)}
+  else if(D.son<=0){D.son=.95-.5*g;let c;if(D.bon<=0){c='burrito';D.bon=11}else c=D.gec>4&&Math.random()<.2+.14*g?'biber':IY[Math.random()*5|0];let X;do{X=sol+A*(.1+Math.random()*.8)}while(Math.abs(X-(D.ox??-999))<A*.12);D.ox=X;D.l.push({t:c,x:X,y:-50*s,v:H*(.34+.44*g)*(c=='burrito'?1.15:.92+Math.random()*.16),f:Math.random()*6})}}
+ else{D.ft+=dt;if(D.fin==1){if(D.ft>2.8){D.fin=2;D.ft=0;D.son=0;D.bos=.5}}else saldir(H)} const agiz=H-Math.max(14,H*.035)-128*s*.5-108*s*.12;
+ for(const n of D.l){const o=n.y;n.y+=n.v*dt;if(!n.b&&o<=agiz+6*s&&n.y>=agiz-12*s&&Math.abs(n.x-D.hx)<(n.t=='biber'?44:62)*s){if(n.t=='biber'&&D.kor>0)continue;n.b=1;D.tut=1;
+   if(n.t=='biber'){D.can--;D.kor=1;D.seri=0;D.sars=.35;O.S.aci();D.p.push({s:'Çok acı!',y0:agiz,k:1,x:n.x,y:agiz-30*s,t:0,r:'#ff8a6a',b:32})}
    else{D.seri++;const kat=Math.min(5,1+(D.seri/5|0)),e=(n.t=='burrito'?50:10)*kat;D.puan+=e;n.t=='burrito'?O.S.bonus():O.S.al(Math.min(8,D.seri%9));D.p.push({s:'+'+e,y0:agiz,x:n.x,y:agiz-24*s,t:0,r:'#ffe27a',b:n.t=='burrito'?38:26});if(D.seri%5==0&&kat>1&&D.seri<=20)D.p.push({s:kat+' kat puan!',x:T.W/2,y:H*.4,t:-.3,r:'#fff',b:34})}}
   else if(!n.b&&n.y>agiz+30*s&&!n.k){n.k=1;if(n.t!='biber')D.seri=0}}
  D.l=D.l.filter(n=>!n.b&&n.y<H+60*s);
- O.bilgi(`<span><b>${D.puan}</b> puan</span><span>${Math.max(0,Math.ceil(D.sure))} sn</span>${O.can(D.can)}`);
- if(D.can<=0||D.sure<=0)bitir()}
-function basla(){D={oyun:true,x:T.W/2,hx:T.W/2,yon:1,kos:0,l:[],p:[],sure:SURE,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0}}
-function bitir(){D.oyun=false;D.l=[];O.S.bitti();O.bilgi('');const e=O.enIyi('yagmur',D.puan);O.kart(`<div class="res"><img src="../resim/burrito.webp" alt=""></div><h1>${D.can>0?'Burriton hazır!':'Çok acı oldu!'}</h1><div class="puan">${D.puan}</div><p>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Diğer oyunlar','../']])}
+ O.bilgi(`<span><b>${D.puan}</b> puan</span><span>${D.fin==2?Math.max(0,Math.ceil(SALDIRI-D.ft))+' sn':D.fin?'Final':'Hız '+(1+(D.gec/10|0))}</span>${O.can(D.can)}`);
+ if(D.can<=0)bitir(false);
+ else if(D.fin==2&&D.ft>=SALDIRI&&!D.l.length){D.fin=3;D.ft=0;D.puan+=500+D.can*100;O.S.bitti();const r=['#d3266f','#0f8f8a','#ff9d1c','#ffd05a','#fff3dc'];for(let i=0;i<90;i++)D.kon.push({x:Math.random()*W,y:-Math.random()*H*.8,v:H*(.3+Math.random()*.35),f:Math.random()*6,r:r[i%5]})}}
+// final: önce içinden geçilecek boşluğu olan biber sıraları, ortada Sofie'yi kovalayan yağmur, sonda daha hızlı sıralar
+function saldir(H){const q=D.ft/SALDIRI,at=(x,v)=>D.l.push({t:'biber',x,y:-50*s,v,f:Math.random()*6});if(D.son>0||q>=1)return;
+ if(q>.36&&q<.64){D.son=.62;at(Math.max(sol+40*s,Math.min(sol+A-40*s,D.hx+(Math.random()-.5)*50*s)),H*.7);return}
+ D.son=q<.5?1.25:1.02;const k=70*s/A;let b;do{b=k+Math.random()*(1-2*k)}while(Math.abs(b-D.bos)<.16||Math.abs(b-D.bos)>.55);D.bos=b;const c=sol+b*A;
+ for(let X=c-86*s;X>sol;X-=74*s)at(X,H*(q<.5?.62:.74));for(let X=c+86*s;X<sol+A;X+=74*s)at(X,H*(q<.5?.62:.74))}
+function basla(){D=yeni(true,T.W/2)}
+function bitir(kazandi){const son=D.fin;D.oyun=false;D.fin=0;D.l=[];if(!kazandi)O.S.bitti();O.bilgi('');const e=O.enIyi('yagmur',D.puan);O.kart(`<div class="res"><img src="../resim/${kazandi?'yuz-sofie':'biber'}.webp" alt=""><img src="../resim/burrito.webp" alt=""></div><h1>${kazandi?'Kazandın!':'Çok acı oldu!'}</h1><div class="puan">${D.puan}</div><p>${kazandi?'Biber saldırısından kurtuldun, burriton hazır! ':son?'Biber saldırısına kadar geldin, az kaldı! ':''}${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Diğer oyunlar','../']])}
 const it=e=>{if(D.oyun)D.x=e.clientX};T.c.addEventListener('pointerdown',it);T.c.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.buttons||e.pressure)it(e)});
 addEventListener('keydown',e=>{tus[e.key]=1});addEventListener('keyup',e=>{tus[e.key]=0});addEventListener('blur',()=>{for(const k in tus)tus[k]=0});
-O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Kırmızı acı biberden kaç!</p>`,[['Başla',basla]]);
+O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Kırmızı acı biberden kaç, sondaki biber saldırısından kurtulan kazanır!</p>`,[['Başla',basla]]);
+window.oyun.adim=adim;window.oyun.kur=v=>Object.assign(D,v);
 })();
 </script></body></html>
