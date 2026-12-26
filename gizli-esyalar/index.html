@@ -54,8 +54,8 @@ oda.addEventListener('wheel',e=>{e.preventDefault();yak(e.clientX,e.clientY,Math
 addEventListener('resize',sigdir);
 setInterval(()=>{const t=performance.now(),d=Math.min(1,(t-once)/1000);once=t;if(oynuyor&&!document.hidden){const o=sure|0;sure+=d;if((sure|0)!=o)yaz()}},250);
 function sec(){const b=$('#kart .tus'),d=document.createElement('div');d.className='yer';YER.forEach((n,i)=>{const t=document.createElement('button');t.type='button';t.innerHTML=`<img src="../resim/gizli-${i+1}.webp" alt="">${n}`;t.onclick=()=>{$('#perde').remove();kur(i)};d.append(t)});b.before(d);b.lastChild.classList.add('ikinci');d.children[no].focus({preventScroll:true})}
-function bitir(){O.S.bitti();O.bilgi('');li.hidden=ip.hidden=true;const s=Math.max(1,sure|0),e=O.enIyi('gizli'+no,s,true),n=(no+1)%3;O.kart(`<h1>Hepsini buldun!</h1><div class="puan">${sn(s)}</div><p>${e.rekor?'Yeni rekorun bu!':'En iyin: '+sn(e.en)}</p>`,[['Sıradaki: '+YER[n],()=>kur(n)],['Diğer oyunlar','../']])}
+function bitir(){O.S.bitti();O.bilgi('');li.hidden=ip.hidden=true;const s=Math.max(1,sure|0),e=O.enIyi('gizli'+no,s,true),n=(no+1)%3;O.kart(`<h1>Hepsini buldun!</h1><div class="puan">${sn(s)}</div><p>${e.rekor?'Yeni rekorun bu!':'En iyin: '+sn(e.en)}</p>`,[['Sıradaki: '+YER[n],()=>kur(n)],['Ana menüye dön','../']])}
 ic.innerHTML='<img src="../resim/gizli-1.webp" alt="">';enk=0;k=0;sigdir();
-O.kart(`<h1>Gizli Eşyalar</h1><p>Listedeki 8 eşyayı bul ve dokun. Resmi parmağınla kaydır, iki parmakla yaklaştır. Yanlış dokunuş 3 saniye ekler.</p>`,[['Diğer oyunlar','../']]);sec();
+O.kart(`<h1>Gizli Eşyalar</h1><p>Listedeki 8 eşyayı bul ve dokun. Resmi parmağınla kaydır, iki parmakla yaklaştır. Yanlış dokunuş 3 saniye ekler.</p>`,[['Ana menüye dön','../']]);sec();
 })();
 </script></body></html>
