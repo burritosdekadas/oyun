@@ -166,8 +166,17 @@ html,body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highli
 #hud.kartli #toast{left:calc(300px + var(--sl))}
 @media(max-width:760px){#hud.kartli #toast{top:calc(116px + var(--st));left:calc(100px + var(--sl));right:calc(8px + var(--sr))}}
 @media(orientation:portrait){#hk{top:calc(132px + var(--st))}#hud.kartli #toast{left:8px;top:calc(214px + var(--st))}}
+</style><style>/* büyük oyun dikey ekranda: kahraman kartı ve yetenekler altta, savaş alanı üstte açık */
+@media(orientation:portrait){
+#hk{top:auto;bottom:calc(98px + var(--sb));width:min(284px,calc(100% - 78px - var(--sl) - var(--sr)))}
+#birak{left:auto;right:calc(6px + var(--sr));bottom:calc(98px + var(--sb));width:62px;padding:0}
+#toast,#hud.kartli #toast,#hud.tam #toast{top:calc(98px + var(--st));left:calc(8px + var(--sl));right:calc(8px + var(--sr))}
+#top{font-size:11.5px}#top #res{font-size:11.5px;letter-spacing:-.1px}
+#banner{top:30%}
+}
+@media(orientation:portrait) and (max-width:400px){#intro .who button{padding:6px}#intro .who button>span{gap:6px}#intro .who img{width:46px;height:54px}#intro .who b{font-size:15px}}
 </style></head><body>
-<div id="cevir" hidden><i></i><b>Telefonu yan çevir</b><span>Oyun yatay ekranda oynanır. Ekran dönmüyorsa telefonun dönme kilidini kapat.</span><button id="dikeyBtn">Dikey devam et</button></div>
+
 <canvas id="gl"></canvas><canvas id="ov"></canvas>
 <div id="hud" hidden>
  <div id="top"><div id="res"></div><div id="cap" title="Askerin ve en fazla alabileceğin asker"></div><div id="obj"></div><button id="go" hidden>Dalgayı başlat</button></div>
@@ -227,7 +236,7 @@ const W=122,H=32,FX=112,WZ=-38,GW=11,GZ=-80,CX=46,CZ=-21,VX=-48,KX=64,phone=true
 const ren=new T.WebGLRenderer({canvas:$('gl'),antialias:true});let pr=Math.min(devicePixelRatio||1,phone?2:1.75);
 ren.shadowMap.enabled=true;ren.shadowMap.type=T.PCFShadowMap;
 const scene=new T.Scene();scene.fog=new T.Fog(0xf3b27a,60,150);scene.background=new T.Color(0xf3b27a);
-const cam=new T.PerspectiveCamera(42,1,.5,260);
+const dkm=()=>innerHeight>innerWidth,yarim=()=>dkm()?28:21;/* dikeyde görüş açısı geniş */const cam=new T.PerspectiveCamera(42,1,.5,260);
 const hemi=new T.HemisphereLight(0xffe9cf,0x8a6472,.6),sun=new T.DirectionalLight(0xffe6c4,.78),rim=new T.DirectionalLight(0x9fc4ff,.2),flashL=new T.PointLight(0xffa040,0,26,2);rim.position.set(30,18,-40);scene.add(rim,flashL);
 scene.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 Object.assign(sun.shadow.camera,{left:-42,right:42,top:42,bottom:-42,near:1,far:140});sun.shadow.bias=-.0012;sun.shadow.normalBias=.035;sun.shadow.radius=1.6;const uT={value:0};
@@ -987,7 +996,7 @@ function act5(){save(5);phase=5;boss=null;valiM.visible=false;for(const s of [-1
  [['Gustavo','Kalemizi geri aldık, amigos! Şimdi mutfağı açma zamanı.'],['Aşçı','Burritos de Kadas açıldı! İlk aşçılar mutfağa giriyor. Kaleden yeni aşçı yetiştirip restorana yollayın, altın ve yemek kazanın.'],['Haberci','Ölüm Valisi yeniden dirildi! Daha büyük bir orduyla yola çıktı, 5 dakikaya burada! Kalenin önündeki "+" yerlerine okçu kuleleri dikin.'],[NM[me],'Orduyu yeniden güçlendirelim. Bu son savaş: kale düşerse her şeyi kaybederiz!']].forEach(([w,x],i)=>setTimeout(()=>{if(phase!=5||over)return;say(w,x);if(i==1){banner('Burritos de Kadas açıldı!',3.5);for(let q=0;q<4;q++){ring(KX+24,-173,5+q*3,[0xff6f5e,0xffd05a,0x17b5ae,0xffffff][q],1.3);burst(KX+18+q*4,-171,[0xff5c9d,0xffd05a,0x17b5ae,0xff7a1c][q],14,2.5)}chord(523,659,784,1047)}},i*5200+(i?0:200)))}
 function act6(){phase=6;nightT=1;field=1;holdT=60;bossDone=false;boss=null;qt=1.5;queue=[];const n=diff<1?180:diff>1?252:225;for(const u of U)if(u.team&&!u.b){u.gx=KX;u.gz=-194;u.wave=1}
  for(let i=0;i<n;i++){const r=i/14|0;queue.push({...(r<YK?{}:{w:1,y:(i-YK*14)%28==0?1:0}),t:r<3?(Math.abs(i%14-6.5)>4.6?'cav':'spear'):r<6?'archer':r<9?'spear':i%2?'cav':'archer',x:KX+(i%14-6.5)*3,z:-143+r*1.65})}for(let i=0;i<6;i++)queue.push({t:'trol',x:KX+(i-2.5)*6+(i<3?-3:3),z:-146.5});queue.push({t:'vali',x:KX,z:-146.5});/* her dalganın başında bir trol daha */for(let i=YK*14;i<n;i+=28)queue.push({w:1,t:'trol',x:KX+(i%56?-9:9),z:-143+(i/14|0)*1.65});queue.sort((a,b)=>a.z-b.z||(b.y||0)-(a.y||0));{const g={};for(const u of U)if(!u.team&&!u.b&&u.hp>0&&u.gz>-159&&u.gz<-110&&Math.abs(u.gx-KX)<36){u.force=true;u.tg=u.ord=null;if(u.key){u.gz=-156.5;u.fa=0}else(g[u.sq]=g[u.sq]||[]).push(u)}Object.values(g).sort((a,b)=>RK[a[0].type]-RK[b[0].type]).forEach((a,i)=>{i<10?form(a,KX+[0,-10.75,10.75,-21.25,21.25][i%5],-159-(i/5|0)*4.8,0):form(a,KX+((i-10)%6-2.5)*6.2,-169-((i-10)/6|0)*4.8,0);spot(a)})}
- cm.x=KX;cm.z=-149;cm.d=40;banner('Ölüm Valisi geliyor!',4);snd(60,2.2,.18,'sawtooth',38);say('Ölüm Valisi','Kaleniz benim olacak! Ya meydana çıkın ya da surlarınızla birlikte düşün!');setTimeout(()=>phase==6&&!over&&say('Yağmur','Kalkanını hiçbir silah delemez. Dördümüz yan yana gelip Aile Bağı\'nı kullanmalıyız!'),6000);setTimeout(()=>phase==6&&!over&&say('Haberci','Önlerinde dev iskelet troller yürüyor! Arkalarından yeni dalgalar da gelecek, hattı bozmayın.'),12000)}
+ cm.x=KX;cm.z=-149;cm.d=dkm()?58:40;banner('Ölüm Valisi geliyor!',4);snd(60,2.2,.18,'sawtooth',38);say('Ölüm Valisi','Kaleniz benim olacak! Ya meydana çıkın ya da surlarınızla birlikte düşün!');setTimeout(()=>phase==6&&!over&&say('Yağmur','Kalkanını hiçbir silah delemez. Dördümüz yan yana gelip Aile Bağı\'nı kullanmalıyız!'),6000);setTimeout(()=>phase==6&&!over&&say('Haberci','Önlerinde dev iskelet troller yürüyor! Arkalarından yeni dalgalar da gelecek, hattı bozmayın.'),12000)}
 function resume(){const s=saved();if(!s)return;diff=s.diff;me=s.me||'efe';start();unseen(255,s.act==5?-999:s.act==2?WZ:-124);for(const u of U)if(u.b&&(u!=gate||s.act>2))scene.remove(u.m);if(s.act>2)gate=null;cave=null;U=U.filter(u=>u.key||u==gate);rub[0].visible=rub[1].visible=true;kills=[];HK.forEach(here);svG=s.sv||null;HK.forEach(svVer);joined=true;for(const [i,lv] of s.pz||[]){const p=PL[i];if(!p||p.b)continue;p.b=building('pazar',p.x,p.z,700+250*(lv-1),p,{lv,nt:1});if(lv>1){scene.remove(p.b.m);p.b.m=pazarM(lv);p.b.m.position.set(p.x,0,p.z);scene.add(p.b.m)}}
  if(s.act==2){time=s.time;stat=s.stat;petals=s.petals;stg=3;HK.forEach((k,i)=>{const u=hero[k];u.x=u.gx=[-1.5,-3.5,1.5,3.5][i];u.z=u.gz=9});let i=0;for(const k in s.a)for(let n=s.a[k];n>0;n-=3,i++)squad(0,k,-12+(i%5)*6,14+(i/5|0)*5,Math.min(3,n)*2);for(let i=0;i<45;i++)kills.push(TY[i%3]);settle();return look(me)}
  phase=3;met=true;village(false);dominate();keep=building('keep',0,0,3500);level(1.3);if(s.act>3)level(1.15);time=s.time;stat=s.stat;petals=s.petals;const y=s.act==5?-166:-106,ox=s.act==5?KX:-28+VX;
@@ -1121,10 +1130,10 @@ function heroBtnNoCam(k){pick([hero[k]])}
 const pts=new Map;let drag=null,pinch=null,box=null;const gl=$('gl');
 gl.addEventListener('pointerdown',e=>{try{gl.setPointerCapture(e.pointerId)}catch(x){}if(e.isPrimary)pts.clear();pts.set(e.pointerId,e);if(pts.size==1)drag={x:e.clientX,y:e.clientY,m:false,b:e.button,t:e.pointerType},uzunBas(drag);else{drag=null;pinch=null;box=null;$('box').style.display='none'}});
 gl.addEventListener('pointermove',e=>{const o=pts.get(e.pointerId);if(!o)return;const dx=e.clientX-o.clientX,dy=e.clientY-o.clientY;pts.set(e.pointerId,e);sonP=e.pointerId;if(phase<1)return;
- if(pts.size==2){const [a,b]=[...pts.values()],d=hyp(a.clientX-b.clientX,a.clientY-b.clientY),r=Math.atan2(a.clientY-b.clientY,a.clientX-b.clientX);if(pinch){cm.d=cl(cm.d*pinch.d/d,16,64);let q=r-pinch.r;q=Math.atan2(Math.sin(q),Math.cos(q));cm.yaw+=q}pinch={d,r};return}
+ if(pts.size==2){const [a,b]=[...pts.values()],d=hyp(a.clientX-b.clientX,a.clientY-b.clientY),r=Math.atan2(a.clientY-b.clientY,a.clientX-b.clientX);if(pinch){cm.d=cl(cm.d*pinch.d/d,16,dkm()?86:64);let q=r-pinch.r;q=Math.atan2(Math.sin(q),Math.cos(q));cm.yaw+=q}pinch={d,r};return}
  if(!drag)return;if(!drag.m&&hyp(e.clientX-drag.x,e.clientY-drag.y)<(drag.b==2?16:12))return;drag.m=true;
  if(drag.kutu){box=[Math.min(drag.x,e.clientX),Math.min(drag.y,e.clientY),Math.max(drag.x,e.clientX),Math.max(drag.y,e.clientY)];Object.assign($('box').style,{display:'block',left:box[0]+'px',top:box[1]+'px',width:box[2]-box[0]+'px',height:box[3]-box[1]+'px'})}
- else if(drag.t=='mouse'&&drag.b==1)cm.yaw-=dx*.006;else{const k=cm.d*.768/innerHeight;move(-dx*k,-dy*k*1.2)}});
+ else if(drag.t=='mouse'&&drag.b==1)cm.yaw-=dx*.006;else{const k=cm.d*2*Math.tan(yarim()*PI/180)/innerHeight;move(-dx*k,-dy*k*1.2)}});
 function up(e){pts.delete(e.pointerId);if(drag&&drag.kutu&&!box)$('box').style.display='none';if(drag&&!drag.m&&e.type=='pointerup'){if(drag.b==2){const g=ground(e.clientX,e.clientY);tapR(e.clientX,e.clientY,g)}else if(drag.b==0)dokun(e.clientX,e.clientY)}
  if(box){const s=U.filter(u=>{if(u.team||u.b||u.nob||u.hp<=0)return false;const [x,y]=scr(u.x,1,u.z);return x>box[0]&&x<box[2]&&y>box[1]&&y<box[3]});if(s.length)pick(s);box=null;$('box').style.display='none'}drag=null;pinch=null}
 function tapR(x,y,g){if(phase<1||over)return;if(![...sel].some(u=>u.hp>0))return say('Haberci','Önce dokunup bir karakter ya da birlik seç.');const b=under(x,y,g);if(b&&b==gate&&st2=='hazir')say(NM[me],'Kapıyı kırıyoruz! Arkasındakilere hazır olun.');if(b)order(b.x,b.z,false,b);else if(g)order(g.x,g.z,'auto')}
@@ -1305,7 +1314,7 @@ function render(dt){if(flags.length)flutter();boyHal();const cnt=inst.map(o=>Obj
   const e=2*h/sun.shadow.mapSize.x,a=x*sR.x+z*sR.z,b=x*sU.x+z*sU.z,da=Math.round(a/e)*e-a,db=Math.round(b/e)*e-b,X=x+sR.x*da+sU.x*db,Y=sU.y*db,Z=z+sR.z*da+sU.z*db;sun.target.position.set(X,Y,Z);sun.position.set(X-28*1.3,Y+44*1.3,Z+24*1.3)}
  ren.render(scene,cam)}
 const sR=new T.Vector3(0,1,0).cross(new T.Vector3(-28,44,24)).normalize(),sU=new T.Vector3(-28,44,24).normalize().cross(sR);
-function size(){ptU.uS.value=innerHeight*pr*.5/Math.tan(21*PI/180);ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();const q=Math.min(2,devicePixelRatio||1);ov.width=innerWidth*q;ov.height=innerHeight*q;ox.setTransform(q,0,0,q,0,0)}
+function size(){ptU.uS.value=innerHeight*pr*.5/Math.tan(yarim()*PI/180);ren.setPixelRatio(pr);ren.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.fov=yarim()*2;cam.updateProjectionMatrix();const q=Math.min(2,devicePixelRatio||1);ov.width=innerWidth*q;ov.height=innerHeight*q;ox.setTransform(q,0,0,q,0,0)}
 // ---------- telefon: dokunma
 const canli=()=>[...sel].some(u=>u.hp>0);
 // seçim varken düşmana dokunmak saldırtır, yere dokunmak yürütür; kendi askerine dokunmak seçer
@@ -1320,10 +1329,13 @@ addEventListener('pointerup',()=>{if(ac&&ac.state!='running'&&!document.hidden)a
 // yetenekler kapalı başlar, düğmeyle açılıp kapanır
 {const b=document.createElement('button');b.id='yetBtn';b.textContent='Yetenekler';b.setAttribute('aria-expanded',false);b.onclick=()=>b.setAttribute('aria-expanded',$('hud').classList.toggle('yet'));$('hud').append(b);$('birak').textContent='Bırak'}
 // tam ekran: izin veren telefonlarda oyuna girerken açılır, duraklat menüsünden açılıp kapanır
+// ekran yönü: telefon nasıl tutulursa öyle; dönme kilidi açık olan duraklatma ekranındaki düğmeyle çevirir
+let yonIs='';const yonKur=()=>{const o=screen.orientation;try{if(yonIs)return o.lock(yonIs);o&&o.unlock&&o.unlock()}catch(e){}return Promise.resolve()},yonAd=()=>{const b=$('yonBtn');if(b)b.textContent=dkm()?'Ekranı yatay yap':'Ekranı dikey yap'};
+if(phone&&screen.orientation&&screen.orientation.lock){const b=document.createElement('button');b.id='yonBtn';$('ayar').prepend(b);yonAd();b.onclick=()=>{yonIs=dkm()?'landscape':'portrait';const e=document.documentElement;(tamEl()?Promise.resolve():Promise.resolve(e.requestFullscreen&&e.requestFullscreen())).then(yonKur).catch(()=>{yonIs='';b.textContent='Telefonu çevirmen yeterli'})}}yonKur();
 const tamEl=()=>document.fullscreenElement||document.webkitFullscreenElement,tamVar=()=>!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 let tamHata='';
 function tamEkran(yalnizAc){const d=document,e=d.documentElement,hata=x=>{tamHata=(x&&x.name)||'izin yok';const b=$('tamAc');if(b)b.textContent='Tam ekran açılamadı ('+tamHata+'). Yeniden dene';if(!yalnizAc)say('Haberci','Bu tarayıcı tam ekrana izin vermedi.')};
- try{if(tamEl()){if(!yalnizAc)(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}if(!tamVar())return;const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);p&&p.then&&p.then(()=>{tamHata='';if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>0)},hata)}catch(x){hata(x)}}
+ try{if(tamEl()){if(!yalnizAc)(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}if(!tamVar())return;const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);p&&p.then&&p.then(()=>{tamHata='';yonKur()},hata)}catch(x){hata(x)}}
 // giriş ekranında nereye dokunulursa dokunulsun, oyun kurulmadan önce tam ekran istenir
 if(phone&&tamVar()){const b=document.createElement('button');b.id='tamAc';b.textContent='Tam ekran aç';$('intro').querySelector('.card').prepend(b);$('intro').addEventListener('click',()=>{if(!tamEl())tamEkran(1)},true);
  const g=()=>{b.hidden=!!tamEl();size();if(typeof yon=='function')yon()};for(const q of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(q,g)}
@@ -1384,9 +1396,8 @@ function sureYaz(){const o=$('obj'),e=$('sure'),t=o.textContent,i=t.lastIndexOf(
 // basılan tuş kısa süre renk değiştirir
 $('hud').addEventListener('pointerdown',e=>{const b=e.target.closest('#heroes .t,#birak,#yetBtn,#skills button');if(!b)return;b.classList.add('bas');setTimeout(()=>b.classList.remove('bas'),b.dataset.k=='hat'?900:280)},true);
 // ---------- telefon: ekran yönü
-let dikey=false,dikeyOk=false;
-function yon(){dikey=!dikeyOk&&innerHeight>innerWidth;$('cevir').hidden=!dikey;if(!dikey)render(0)}
-$('dikeyBtn').onclick=()=>{dikeyOk=true;yon()};
+let dikey=false,yonS=null;
+function yon(){const q=dkm();if(yonS!==null&&yonS!=q&&phase)cm.d=cl(q?cm.d*1.35:cm.d/1.35,16,q?86:64);yonS=q;yonAd();render(0)}
 // ---------- telefon: her an kayıt. Oyunun o anki hali olduğu gibi saklanır
 const AN='dekadas-masa-an';
 function anVar(){try{const s=JSON.parse(localStorage.getItem(AN));if(!s||!s.us||!s.us.length)return null;if(s.v==1){if(s.phase>3)return null;const g=atob(s.g);s.g=btoa(g[0].repeat(EW/2*15)+g);for(const o of s.us)if(o.type=='gustavo'){o.key='gustavo';o.sq=0;o.r=.7}s.v=2}/* eski harita 30 birim kısaydı */if(s.v==2){if(s.phase>2||s.st2=='koy'||s.st2=='olu')return null;s.v=3}/* köy ve kale yer değiştirdi */return s.v==3?s:null}catch(e){return null}}
