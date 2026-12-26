@@ -1,0 +1,52 @@
+# Ayın son günü 23.58'de (Türkiye) lig bildirimini gönderir. GitHub geç başlatabildiği için erken uyanır ve bekler.
+name: liderler bildirimi
+on:
+  schedule:
+    - cron: '7 17 28-31 * *'
+    - cron: '37 18 28-31 * *'
+    - cron: '7 20 28-31 * *'
+  workflow_dispatch:
+    inputs:
+      kim:
+        description: 'Deneme: yalnız bu oyuncu numarasına hemen gönder'
+        required: true
+concurrency:
+  group: liderler
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: write
+jobs:
+  gonder:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: ay
+        run: echo "ay=$(TZ=Europe/Istanbul date -d '30 minutes ago' +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - id: once
+        uses: actions/cache/restore@v4
+        with:
+          path: gonderildi.txt
+          key: gonderildi-${{ steps.ay.outputs.ay }}
+      - id: gonder
+        run: node .github/bildirim.mjs
+        env:
+          BILDIRIM_ANAHTARI: ${{ secrets.BILDIRIM_ANAHTARI }}
+          GONDERILDI: ${{ steps.once.outputs.cache-hit }}
+          KIM: ${{ github.event.inputs.kim }}
+      - if: steps.gonder.outputs.bitti == '1'
+        run: date > gonderildi.txt
+      - if: steps.gonder.outputs.bitti == '1'
+        uses: actions/cache/save@v4
+        with:
+          path: gonderildi.txt
+          key: gonderildi-${{ steps.ay.outputs.ay }}
+      # GitHub 60 gün hareketsiz depoda zamanlamayı kapatır; bu adım açık tutar
+      - if: always()
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/liderler.yml/enable" || true
+        env:
+          GH_TOKEN: ${{ github.token }}
