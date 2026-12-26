@@ -1,5 +1,6 @@
 // kolay oyunların ortak parçaları: resim, ses, en iyi skor, başlangıç/bitiş kartı, tuval
 const O=(()=>{
+ try{screen.orientation?.unlock?.()}catch{}// savaş oyunundan yatay kilidi kalmasın: kolay oyunlar dikey de oynanır
  const oku=k=>{try{return localStorage.getItem('dk-'+k)}catch{return null}},yaz=(k,v)=>{try{localStorage.setItem('dk-'+k,v)}catch{}};
  let ac=null,sessiz=oku('sessiz')=='1';
  const cal=(f,s=.12,tip='triangle',g=.16,son=f,gec=0)=>{if(sessiz||!ac)return;const t=ac.currentTime+gec,o=ac.createOscillator(),v=ac.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(son,t+s);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+s);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+s)};
