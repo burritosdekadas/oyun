@@ -7,6 +7,16 @@ const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(poin
  const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
  if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
  return{app:olur&&app,kur,sec}})();
+// kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
+(()=>{const SURUM='dekadas-20',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+ addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
+ const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
+  const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
+  // yeni dosyalar henüz gelmediyse sürekli tazelemesin: aynı sürüm için dakikada bir
+  const e=(sessionStorage.getItem('dk-taze')||'').split('|');if(e[0]==y&&Date.now()-e[1]<60000)return;sessionStorage.setItem('dk-taze',y+'|'+Date.now());
+  await Promise.all([location.href.split('#')[0],kok+'ortak.js',kok+'ortak.css'].map(a=>fetch(a,{cache:'reload'}).catch(()=>0)));try{(await navigator.serviceWorker?.getRegistration())?.update()}catch(x){}
+  if(menu||!dokundu)location.reload()}catch(x){}};
+ bak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',e=>{if(e.persisted){son=0;bak()}});addEventListener('online',bak)})();
 // kolay oyunların ortak parçaları: resim, ses, en iyi skor, başlangıç/bitiş kartı, tuval
 const O=(()=>{
  const oku=k=>{try{return localStorage.getItem('dk-'+k)}catch{return null}},yaz=(k,v)=>{try{localStorage.setItem('dk-'+k,v)}catch{}};
