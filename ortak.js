@@ -14,7 +14,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-33',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-34',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -22,6 +22,8 @@ window.GIT=u=>{location.href=u};
   const e=(sessionStorage.getItem('dk-taze')||'').split('|');if(e[0]==y&&Date.now()-e[1]<60000)return;sessionStorage.setItem('dk-taze',y+'|'+Date.now());
   await Promise.all([location.href.split('#')[0],kok+'ortak.js',kok+'ortak.css'].map(a=>fetch(a,{cache:'reload'}).catch(()=>0)));try{(await navigator.serviceWorker?.getRegistration())?.update()}catch(x){}
   if(menu||!dokundu)location.reload()}catch(x){}};
+ // kurulumun ikinci aşaması: kalan dosyalar arkadan iner (sw-temel.js)
+ const sw=navigator.serviceWorker;if(sw){const de=()=>sw.getRegistration(kok).then(r=>r?.active?.postMessage('tamamla')).catch(()=>{});sw.addEventListener('controllerchange',de);addEventListener('load',()=>setTimeout(de,1500))}
  bak();document.addEventListener('visibilitychange',()=>{if(!document.hidden)bak()});addEventListener('pageshow',e=>{if(e.persisted){son=0;bak()}});addEventListener('online',bak)})();
 // kolay oyunların ortak parçaları: resim, ses, en iyi skor, başlangıç/bitiş kartı, tuval
 const O=(()=>{
@@ -142,7 +144,7 @@ const L=(()=>{
   async ac(){if(await Notification.requestPermission()!='granted')throw hata(Notification.permission=='denied'?'Telefon bildirime izin vermedi.':'İzin sorusu cevapsız kaldı. Tuşa yeniden bas, telefon sorunca İzin ver de.');let s;try{s=await abone(true)}catch{throw hata('Bildirim açılamadı. İnternetini kontrol edip yeniden dene.')}await bkaydet(s)},
   async kapat(){try{await(await abone(false))?.unsubscribe()}catch{}if(O.oku('bildirim'))await N.bsil();O.yaz('bildirim','')},
   // internete gitmeden, telefonun bildirimi gösterip göstermediğini dener
-  async dene(){const r=await navigator.serviceWorker.getRegistration('../');await r.showNotification('Bildirimler çalışıyor',{body:'Ayın son günü 23.58’de liderleri haber vereceğiz.',icon:'../ikon-192.png',tag:'deneme',renotify:true,data:'liderler/'})},
+  async dene(){const r=await navigator.serviceWorker.getRegistration('../')||await navigator.serviceWorker.register('../sw.js',{scope:'../'});for(let i=0;i<48&&!r.active;i++)await new Promise(z=>setTimeout(z,250));await r.showNotification('Bildirimler çalışıyor',{body:'Ayın son günü 23.58’de liderleri haber vereceğiz.',icon:'../ikon-192.png',tag:'deneme',renotify:true,data:'liderler/'})},
   // adres değişmişse yenisini kaydeder
   async tazele(){if(ad()&&O.oku('bildirim')&&Notification.permission=='granted')await bkaydet(await abone(true))}};
  if(acik&&!DENEME&&O.oku('bildirim'))setTimeout(()=>bild.tazele().catch(()=>{}),4000);
