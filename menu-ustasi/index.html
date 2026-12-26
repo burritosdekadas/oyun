@@ -53,8 +53,9 @@ for(const [L,tur] of [[B,'burrito'],[T,'taco']]){const hep=[...new Set(L.flatMap
   S.push({z:1,id:'var-'+tur+ad,s:`Hangisi ${ad} ${tur}sunun tarifinde var?`,bil,kur:()=>[kar([...oz,...ek])[0],...kar(yok).slice(0,3)]});
   S.push({z:2,id:'yok-'+tur+ad,s:`Hangisi ${ad} ${tur}sunun tarifinde yok?`,bil,kur:()=>[kar(yok)[0],...kar(tum).slice(0,3)]});
   S.push({z:2,id:'hangi-'+tur+ad,s:`Bu malzemeler hangi ${tur}da?`,alt:[...oz,...ek].join(', '),bil,kur:()=>[ad,...kar(L.map(q=>q[0]).filter(q=>q!=ad)).slice(0,3)]});
-  const et=q=>q.join(' + ').replace(/ sos(?= \+)/g,'');const sl=[...new Set(L.map(q=>et(q[2])))];
-  if(sl.length>3)S.push({z:3,id:'sos-'+tur+ad,s:`${ad} ${tur}su hangi sosla hazırlanır?`,bil,kur:()=>[et(sos),...kar(sl.filter(q=>q!=et(sos))).slice(0,3)]});
+  const et=q=>q.join(' + ').replace(/ sos(?= \+)/g,'');// tarifteki soslardan yalnız biri şık olamaz (Basil Mary'de tek başına Kada sos da yarı doğruydu)
+  const sl=[...L.map(q=>q[2]),['Kada sos','barbekü sos']].filter(q=>!q.every(m=>sos.includes(m))),sy=[...new Set(sl.map(et))];
+  if(!ic.some(m=>/ sos$/.test(m)))S.push({z:3,id:'sos-'+tur+ad,s:`${ad} ${tur}su hangi ${sos.length>1?'soslarla':'sosla'} hazırlanır?`,bil,kur:()=>[et(sos),...kar(sy).slice(0,3)]});
  }}
 // elle yazılan sorular: [zorluk, soru, doğru, yanlışlar, açıklama]
 const E=[
