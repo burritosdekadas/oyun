@@ -2,19 +2,33 @@
 <script src="../ortak.js"></script>
 <script>
 (async()=>{
-const IY=['domates','avokado','misir','peynir','marul'],FINAL=90,SALDIRI=20;// saniye: biber saldırısı ne zaman gelir, ne kadar sürer
-const R=await O.resimler([...IY,'biber','burrito','sepet','sofie','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon']);
-const yeni=(oyun,x)=>({oyun,x,hx:x,yon:1,kos:0,l:[],p:[],gec:0,fin:0,ft:0,kor:0,bos:.5,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0,kon:[]});let D=yeni(false,0);window.oyun=()=>D;
+const IY=['domates','avokado','misir','peynir','marul'],FINAL=90,SALDIRI=20,HIZLI=28,SOMB=18,KOSU=15,TAVAN=12000;// saniye: biber saldırısı ne zaman gelir, bölümler ne kadar sürer; TAVAN ligin kabul ettiği en yüksek puan
+// D.fin: 0 oyun, 1 biber uyarısı, 2 biber saldırısı, 4 daha hızlı ve bol biberli, 5 sombrero uyarısı, 6 yanan sombrero saldırısı, 7 kaleye koşu, 8 kaleye giriş
+const R=await O.resimler([...IY,'biber','burrito','sombrero','sepet','sofie','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon']);
+// kalenin resmindeki kaba gri gölge silinir (büyük çizilince görünüyor)
+{const c=document.createElement('canvas'),i=R.kale;c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const I=x.getImageData(0,0,c.width,c.height),d=I.data,w=c.width;for(let p=0;p<d.length;p+=4){const X=(p>>2)%w/w,Y=((p>>2)/w|0)/c.height;if(X>.7&&Y>.72&&(Y-.72)>(.93-X)*.9-.02&&Math.max(d[p],d[p+1],d[p+2])-Math.min(d[p],d[p+1],d[p+2])<24)d[p+3]=0}x.putImageData(I,0,0);R.kale=c}
+const yeni=(oyun,x)=>({oyun,x,hx:x,yon:1,kos:0,l:[],p:[],gec:0,fin:0,ft:0,kor:0,bos:.5,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0,kon:[],sm:[],at:[],sy:-1,sn:0});let D=yeni(false,0);window.oyun=()=>D;
 const tus={};let A=0,sol=0,s=1;
 // manzara ve parlak malzemeler ekran boyuna göre bir kez hazırlanır
 let Z=null;const hazir=(w,h,ciz)=>{const o=T.c.width/T.W,c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*o));c.height=Math.max(1,Math.round(h*o));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(c.width/w,c.height/h);ciz(x,w,h);return c};
 const zemin=()=>T.H-Math.max(14,T.H*.035)-46*s;
 const hazirla=()=>{const{W,H}=T,z=zemin(),ky=Math.max(105,Math.min(250,H*.23)),kn=Math.max(170,Math.min(420,H*.4)),ka=ky*1.45;
  const pus=(x,w,h,a,b)=>{x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ffd99a'+a);g.addColorStop(1,'#ffd99a'+b);x.fillStyle=g;x.fillRect(0,0,w,h)};
- const serit=(x,i,h,kay,a,b)=>{const w=h*i.width/i.height,c=hazir(w,h,q=>{q.drawImage(i,0,0,w,h);pus(q,w,h,a,b)});for(let X=-kay*w;X<W;X+=w)x.drawImage(c,X,z-h,w+.6,h)};
- Z={an:T.c.width+'x'+T.c.height,z,gok:hazir(W,H,x=>O.kapla(x,R.col,W,H)),yer:hazir(W,H,x=>{serit(x,R.kanyon,kn,.31,'18','c8');const k=hazir(ka,ka,q=>{q.drawImage(R.kale,0,0,ka,ka);pus(q,ka,ka,'10','70')});x.drawImage(k,W*(W>H?.68:.6),z-ka*.95,ka,ka);serit(x,R.koy,ky,W>H?.02:.3,'20','78');
+ const karo=(i,h,kay,a,b)=>{const w=h*i.width/i.height;return{w,h,kay,c:hazir(w,h,q=>{q.drawImage(i,0,0,w,h);pus(q,w,h,a,b)})}},K1=karo(R.kanyon,kn,.31,'18','c8'),K2=karo(R.koy,ky,W>H?.02:.3,'20','78'),K3=hazir(ka,ka,q=>{q.drawImage(R.kale,0,0,ka,ka);pus(q,ka,ka,'10','70')}),bh=64*s;
+ const bit=hazir(W,bh,x=>{const n=Math.max(5,Math.round(W/75)),t=['kadife','tas','kadife','agave'];for(let i=0;i<n;i++){const b=(26+(i*7%3)*8)*s;x.drawImage(R[t[i%4]],(i+.5)/n*W-b/2,bh-12*s-b*.52+(i%2)*6*s-4*s,b,b)}});
+ const kb=Math.min(W*.94,H*(W>H?.8:.6)),kx=W*(W>H?.68:.58)-kb/2,ky2=z+8*s-kb*.862;
+ // manzara: ft=0 durağan ekran; kaleye koşuda köy ve çiçekler geride kalır, uzaktaki kale büyüyüp yaklaşır
+ const katman=(x,ft)=>{const V=300*s,yol=t=>t<1.2?V*t*t/2.4:V*(t-.6),off=yol(ft),TOP=yol(KOSU),e=Math.pow(ft/KOSU,2.2);
+  const serit=(k,p,son)=>{for(let X=-k.kay*k.w;X-off*p<W&&(!son||!ft||X+k.w<=TOP*p);X+=k.w)if(X+k.w>off*p)x.drawImage(k.c,X-off*p,z-k.h,k.w+.6,k.h)};
+  serit(K1,.1);const kale=()=>{const m=(a,b)=>a+(b-a)*e,b=m(ka,kb),X=m(W*(W>H?.68:.6),kx),Y=m(z-ka*.95,ky2);if(ft)x.drawImage(R.kale,X,Y,b,b);x.globalAlpha=1-e;x.drawImage(K3,X,Y,b,b);x.globalAlpha=1};
+  kale();serit(K2,.45,1);
   const g=x.createLinearGradient(0,z-8,0,H);g.addColorStop(0,'#f7bb70');g.addColorStop(.3,'#e58e44');g.addColorStop(1,'#b35528');x.fillStyle=g;x.fillRect(0,z-8,W,H);x.fillStyle='#ffe0a5aa';x.fillRect(0,z-8,W,4);
-  const n=Math.max(5,Math.round(W/75)),t=['kadife','tas','kadife','agave'];for(let i=0;i<n;i++){const b=(26+(i*7%3)*8)*s;x.drawImage(R[t[i%4]],(i+.5)/n*W-b/2,z-8-b*.52+(i%2)*6*s,b,b)}}),
+  if(ft){x.fillStyle='#ffe9b866';for(let i=0;i<9;i++){const X=((i*W/7-off*1.25)%(W*1.3)+W*1.3)%(W*1.3)-W*.15;x.fillRect(X,z+(8+i*17%38)*s,(26+i%3*16)*s,3*s)}}
+  if(ft&&e>.3){x.save();x.beginPath();x.rect(0,z-10,W,H);x.clip();x.globalAlpha=Math.min(1,(e-.3)*3);const b=ka+(kb-ka)*e;x.drawImage(R.kale,W*(W>H?.68:.6)*(1-e)+kx*e,(z-ka*.95)*(1-e)+ky2*e,b,b);x.restore()}
+  for(let X=0;X-off<W&&(!ft||X+W<=TOP);X+=W)if(X+W>off)x.drawImage(bit,X-off,z-8-bh+12*s+4*s,W,bh);
+  };
+ Z={an:T.c.width+'x'+T.c.height,z,gok:hazir(W,H,x=>O.kapla(x,R.col,W,H)),katman,kapi:{x:kx+kb*.405,y:z+8*s,b:kb},yer:hazir(W,H,x=>katman(x,0)),
+  alev:hazir(60,90,x=>{for(const[r,k]of[['#ff3d0a',1],['#ff8a12',.76],['#ffd23a',.5],['#fff6c0',.26]]){x.fillStyle=r;x.beginPath();const y=88-(1-k)*6,w=27*k,h=84*k;x.moveTo(30,y-h);x.bezierCurveTo(30+w*.4,y-h*.6,30+w,y-h*.5,30+w,y-w*.95);x.arc(30,y-w*.95,w,0,Math.PI);x.bezierCurveTo(30-w,y-h*.45,30-w*.2,y-h*.5,30,y-h);x.fill()}}),
   balon:hazir(120,120,x=>x.drawImage(R.balon,0,0,120,120)),bulut:hazir(150,72,x=>{x.fillStyle='#fff6e6';for(const[a,b,r]of[[0,0,26],[28,-12,30],[58,-2,24],[-26,5,18],[84,6,15]]){x.beginPath();x.arc(47+a,44+b,r,0,7);x.fill()}x.fillRect(21,46,110,19)})};
  // malzemeler: beyaz çıkartma kenarı + ışık halkası; biberde kırmızı uyarı
  for(const n of[...IY,'burrito','biber']){const kt=n=='biber';Z[n]=hazir(100,100,x=>{const c=document.createElement('canvas');c.width=c.height=200;const y=c.getContext('2d');y.drawImage(R[n],0,0,200,200);y.globalCompositeOperation='source-in';y.fillStyle=kt?'#5a0612':'#fffdf2';y.fillRect(0,0,200,200);for(let i=0;i<24;i++)x.drawImage(c,15+Math.cos(i*.2618)*4.5,15+Math.sin(i*.2618)*4.5,70,70);x.drawImage(R[n],15,15,70,70)})}
@@ -28,44 +42,68 @@ const T=O.tuval((dt,t)=>{const{x,W,H}=T||{};if(!x)return;
  x.globalAlpha=.8;for(let i=0;i<4;i++){const k=(.6+(i*3%4)*.16)*s;x.drawImage(Z.bulut,mod(i*W*.37-t*7,W+200)-170,(.15+(i*37%30)/100)*H,150*k,72*k)}x.globalAlpha=1;
  for(let i=0;i<2;i++){const b=(W>H?66:92)*s*(1-i*.25);x.drawImage(Z.balon,mod(i*W*.62+W*.12+t*9,W+200)-110,(.17+i*.11)*H+Math.sin(t*.8+i*2)*8,b,b)}
  x.strokeStyle='#5a2a4a';x.lineWidth=2;x.lineCap='round';for(let i=0;i<5;i++){const X=mod(W*.5+i*26-t*24,W+160)-80,Y=H*.27+(i*47%50),k=Math.sin(t*9+i)*4;x.beginPath();x.moveTo(X-8,Y-k);x.quadraticCurveTo(X-3,Y-4,X,Y);x.quadraticCurveTo(X+3,Y-4,X+8,Y-k);x.stroke()}
- x.drawImage(Z.yer,0,0,W,H);O.bayrak(x,R.bayrak,W,H<430?0:52);
+ if(D.fin>=7)Z.katman(x,D.fin==7?Math.max(.001,Math.min(KOSU,D.ft)):KOSU);else x.drawImage(Z.yer,0,0,W,H);O.bayrak(x,R.bayrak,W,H<430?0:52);
  if(D.fin==1||D.fin==2){x.globalAlpha=D.fin==1?.16+.14*Math.sin(t*9):.24;x.fillStyle='#c4101c';x.fillRect(-20,0,W+40,H);x.globalAlpha=1}
+ if(D.fin==5||D.fin==6){x.globalAlpha=D.fin==5?.14+.12*Math.sin(t*9):.16;x.fillStyle='#ff5a0a';x.fillRect(-20,0,W+40,H);x.globalAlpha=1}
+ for(const n of D.sm){const Y=H-Math.max(14,H*.035),k=n.t/n.d;x.globalAlpha=.35+.45*k;x.strokeStyle='#e3170f';x.fillStyle='#e3170f66';x.lineWidth=3*s;x.beginPath();x.ellipse(n.tx,Y,(64-22*k)*s,(13-4*k)*s,0,0,7);x.fill();x.stroke();x.globalAlpha=1}
  for(const n of D.l){const bb=n.t=='burrito',kt=n.t=='biber',b=(bb?122:kt?98:102)*s,p=b*(bb?1.55:1.3)*(1+.06*Math.sin(t*(kt?14:6)+n.f));x.save();x.translate(n.x,n.y);x.save();x.rotate(kt?0:t*.9+n.f);x.drawImage(Z[bb?'altin':kt?'tehlike':'isik'],-p/2,-p/2,p,p);x.restore();x.rotate(Math.sin(t*2+n.f)*.3);x.drawImage(Z[n.t],-b/2,-b/2,b,b);x.restore()}
+ // yanan sombrerolar ve yerdeki ateş
+ const alev=(X,Y,b,h,f,e=0)=>{x.save();x.translate(X,Y);x.rotate(e);const q=h*(.86+.2*Math.sin(t*19+f)+.1*Math.sin(t*31+f*2));x.drawImage(Z.alev,-b/2,-q,b,q);x.restore()};
+ for(const n of D.at){const Y=H-Math.max(14,H*.035)+6*s,k=Math.min(1,n.t*8,(n.o-n.t)*5);for(let i=-2;i<3;i++)alev(n.x+i*17*s,Y,34*s*k,(74-Math.abs(i)*16)*s*k,i*2+n.f)}
+ for(const n of D.sm){const b=112*s,e=Math.atan2(n.tx-n.x0,H)*-.5;for(let i=-3;i<4;i++)alev(n.x+i*14*s,n.y+8*s,38*s,(104-Math.abs(i)*17)*s,i*1.7+n.f,e+i*.09);x.save();x.translate(n.x,n.y);x.rotate(Math.sin(t*9+n.f)*.28);x.drawImage(R.sombrero,-b/2,-b/2,b,b);x.restore();for(const i of[-1,1])alev(n.x+i*36*s,n.y+16*s,24*s,42*s,i+n.f,i*.3)}
  // Sofie ve sırtındaki tortilla
- const yer=H-Math.max(14,H*.035),h=128*s,sh=h*280/260,w=sh*360/280,k=D.oyun&&D.kos>.02?Math.floor(t*48)%24:20,X=D.hx||W/2;x.fillStyle='#3b164540';x.beginPath();x.ellipse(X,yer,w*.3,7*s,0,0,7);x.fill();
- x.globalAlpha=D.kor>0&&D.oyun&&Math.sin(t*38)>0?.35:1;x.save();x.translate(X,yer);x.scale(D.yon,1);x.drawImage(R.sofie,k%6*360,(k/6|0)*280,360,280,-w/2,-sh*.8,w,sh);x.restore();const sw=108*s*(1+D.tut*.12);D.tut=Math.max(0,D.tut-dt*6);x.drawImage(R.sepet,X-sw/2,yer-h*.5-sw*.6,sw,sw);x.globalAlpha=1;
+ const gi=D.fin==8?Math.min(1,D.ft/2.1):0,ge=gi*gi*(3-2*gi),kc=1-.62*ge,yer0=H-Math.max(14,H*.035),yer=yer0+(Z.kapi.y-yer0)*ge,sof=D.fin==8?Math.max(0,Math.min(1,(2.5-D.ft)*2.6)):1,h=128*s*kc,sh=h*280/260,w=sh*360/280,k=D.oyun&&D.kos>.02?Math.floor(t*48)%24:20,X=D.fin==8?D.hx+(Z.kapi.x-D.hx)*ge:D.hx||W/2;x.globalAlpha=sof;x.fillStyle='#3b164540';x.beginPath();x.ellipse(X,yer,w*.3,7*s*kc,0,0,7);x.fill();
+ x.globalAlpha=D.kor>0&&D.oyun&&Math.sin(t*38)>0?.35:sof;x.save();x.translate(X,yer);x.scale(D.yon,1);x.drawImage(R.sofie,k%6*360,(k/6|0)*280,360,280,-w/2,-sh*.8,w,sh);x.restore();const sw=108*s*kc*(1+D.tut*.12);D.tut=Math.max(0,D.tut-dt*6);x.drawImage(R.sepet,X-sw/2,yer-h*.5-sw*.6,sw,sw);x.globalAlpha=1;
  for(const q of D.kon){q.y+=q.v*dt;q.x+=Math.sin(t*3+q.f)*40*dt;x.save();x.translate(q.x,q.y);x.rotate(t*3+q.f);x.fillStyle=q.r;x.fillRect(-5*s,-3*s,10*s,6*s);x.restore()}
  if(D.fin==1){O.yazi(x,'Biber saldırısı!',W/2,H*.4,46*s*(1+.05*Math.sin(t*12)),'#ffd05a');O.yazi(x,'Aradaki boşluktan geç, hepsinden kaç!',W/2,H*.4+38*s,19*s)}
- if(D.fin==3)O.yazi(x,'Kurtuldun!',W/2,H*.42,56*s,'#ffe27a');
+ if(D.fin==4&&D.ft<2.6){O.yazi(x,'Kurtuldun!',W/2,H*.38,50*s,'#ffe27a');O.yazi(x,'Şimdi daha hızlı, biberler çoğaldı!',W/2,H*.38+36*s,19*s)}
+ if(D.fin==5){O.yazi(x,'Yanan sombrerolar!',W/2,H*.4,40*s*(1+.05*Math.sin(t*12)),'#ffb02e');O.yazi(x,'Yerdeki kırmızı halkalardan kaç!',W/2,H*.4+36*s,19*s)}
+ if(D.fin==7&&D.ft<2.8){O.yazi(x,'Kaleye koş!',W/2,H*.38,52*s,'#ffe27a');O.yazi(x,'Tehlike bitti, hepsini topla!',W/2,H*.38+36*s,19*s)}
+ if(D.fin==8)O.yazi(x,'Kaleye ulaştın!',W/2,Math.max(118*s,H*.2),44*s,'#ffe27a');
  for(const q of D.p){q.t+=dt;const a=Math.max(0,1-q.t/.9);x.globalAlpha=a;if(q.y0){x.fillStyle=q.k?'#ff5a3c':'#fff6b0';for(let i=0;i<9;i++){const c=i*.698,r=(18+q.t*100)*s;x.beginPath();x.arc(q.x+Math.cos(c)*r,q.y0+Math.sin(c)*r*.8,5*a*s,0,7);x.fill()}}O.yazi(x,q.s,q.x,q.y-q.t*60*s,(q.b||24)*s,q.r)}x.globalAlpha=1;D.p=D.p.filter(q=>q.t<.9);
  x.restore()});
 function adim(dt){const{W,H}=T,g=D.gec/FINAL;
  if(tus.ArrowLeft||tus.a)D.x-=A*1.3*dt;if(tus.ArrowRight||tus.d)D.x+=A*1.3*dt;D.x=Math.max(sol+44*s,Math.min(sol+A-44*s,D.x));
- const f=D.x-D.hx,m=A*2.6*dt,v=Math.abs(f)<m?f:Math.sign(f)*m;D.hx+=v;D.kos=Math.abs(f)>2?.15:Math.max(0,D.kos-dt);if(Math.abs(f)>3)D.yon=Math.sign(f);
+ if(D.fin==7)D.kos=.15;const f=D.x-D.hx,m=A*2.6*dt,v=Math.abs(f)<m?f:Math.sign(f)*m;D.hx+=v;D.kos=Math.abs(f)>2?.15:Math.max(0,D.kos-dt);if(D.fin==7){D.yon=1;D.kos=.15}else if(Math.abs(f)>3)D.yon=Math.sign(f);
  D.son-=dt;D.kor-=dt;
- if(D.fin==3){D.ft+=dt;if(D.ft>2.4)bitir(true);return}
+ if(D.fin==8){D.ft+=dt;D.kos=.15;D.yon=Z.kapi.x>=D.hx?1:-1;D.l=[];if(D.ft>3.4)bitir(true);return}
  if(!D.fin){D.gec+=dt;D.bon-=dt;
   if(D.gec>=FINAL){D.fin=1;D.ft=0;if(D.can<3)D.can++;for(let i=0;i<3;i++)setTimeout(O.S.aci,i*420)}
   else if(D.son<=0){D.son=.95-.5*g;let c;if(D.bon<=0){c='burrito';D.bon=11}else c=D.gec>4&&Math.random()<.2+.14*g?'biber':IY[Math.random()*5|0];let X;do{X=sol+A*(.1+Math.random()*.8)}while(Math.abs(X-(D.ox??-999))<A*.12);D.ox=X;D.l.push({t:c,x:X,y:-50*s,v:H*(.34+.44*g)*(c=='burrito'?1.15:.92+Math.random()*.16),f:Math.random()*6})}}
- else{D.ft+=dt;if(D.fin==1){if(D.ft>2.8){D.fin=2;D.ft=0;D.son=0;D.bos=.5}}else saldir(H)} const agiz=H-Math.max(14,H*.035)-128*s*.5-108*s*.12;
- for(const n of D.l){const o=n.y;n.y+=n.v*dt;if(!n.b&&o<=agiz+6*s&&n.y>=agiz-12*s&&Math.abs(n.x-D.hx)<(n.t=='biber'?44:62)*s){if(n.t=='biber'&&D.kor>0)continue;n.b=1;D.tut=1;
+ else{D.ft+=dt;if(D.fin==1){if(D.ft>2.8){D.fin=2;D.ft=0;D.son=0;D.bos=.5}}else if(D.fin==2)saldir(H);else if(D.fin==4)hizli(H);else if(D.fin==5){if(D.ft>2.8)bolum(6)}else if(D.fin==6)sombrero(dt,H);else if(D.fin==7)kos(H)}
+ for(const n of D.at){n.t+=dt;if(D.kor<=0&&n.t<n.o-.12&&Math.abs(n.x-D.hx)<42*s)yan()}D.at=D.at.filter(n=>n.t<n.o);const agiz=H-Math.max(14,H*.035)-128*s*.5-108*s*.12;
+ for(const n of D.l){const o=n.y;n.y+=n.v*dt;n.x+=(n.vx||0)*dt;if(!n.b&&o<=agiz+6*s&&n.y>=agiz-12*s&&Math.abs(n.x-D.hx)<(n.t=='biber'?44:62)*s){if(n.t=='biber'&&D.kor>0)continue;n.b=1;D.tut=1;
    if(n.t=='biber'){D.can--;D.kor=1;D.seri=0;D.sars=.35;O.S.aci();D.p.push({s:'Çok acı!',y0:agiz,k:1,x:n.x,y:agiz-30*s,t:0,r:'#ff8a6a',b:32})}
    else{D.seri++;const kat=Math.min(5,1+(D.seri/5|0)),e=(n.t=='burrito'?50:10)*kat;D.puan+=e;n.t=='burrito'?O.S.bonus():O.S.al(Math.min(8,D.seri%9));D.p.push({s:'+'+e,y0:agiz,x:n.x,y:agiz-24*s,t:0,r:'#ffe27a',b:n.t=='burrito'?38:26});if(D.seri%5==0&&kat>1&&D.seri<=20)D.p.push({s:kat+' kat puan!',x:T.W/2,y:H*.4,t:-.3,r:'#fff',b:34})}}
   else if(!n.b&&n.y>agiz+30*s&&!n.k){n.k=1;if(n.t!='biber')D.seri=0}}
  D.l=D.l.filter(n=>!n.b&&n.y<H+60*s);
- O.bilgi(`<span><b>${D.puan}</b> puan</span><span>${D.fin==2?Math.max(0,Math.ceil(SALDIRI-D.ft))+' sn':D.fin?'Final':'Hız '+(1+(D.gec/10|0))}</span>${O.can(D.can)}`);
- if(D.can<=0)bitir(false);
- else if(D.fin==2&&D.ft>=SALDIRI&&!D.l.length){D.fin=3;D.ft=0;D.puan+=500+D.can*100;O.S.bitti();const r=['#d3266f','#0f8f8a','#ff9d1c','#ffd05a','#fff3dc'];for(let i=0;i<90;i++)D.kon.push({x:Math.random()*W,y:-Math.random()*H*.8,v:H*(.3+Math.random()*.35),f:Math.random()*6,r:r[i%5]})}}
+ O.bilgi(`<span><b>${D.puan}</b> puan</span><span>${D.fin==2?Math.max(0,Math.ceil(SALDIRI-D.ft))+' sn':D.fin==4?'Hız '+(11+(D.ft/6|0)):D.fin==6?Math.max(0,Math.ceil(SOMB-D.ft))+' sn':D.fin==7?Math.max(0,Math.ceil((KOSU-D.ft)*10))+' m':D.fin==8?'0 m':D.fin?'Dikkat!':'Hız '+(1+(D.gec/10|0))}</span>${O.can(D.can)}`);
+ D.puan=Math.min(TAVAN,D.puan);if(D.can<=0)bitir(false);
+ else if(D.fin==2&&D.ft>=SALDIRI&&!D.l.length){bolum(4);D.ox=-999;O.S.bitti()}
+ else if(D.fin==4&&D.ft>=HIZLI&&!D.l.length){bolum(5);if(D.can<3)D.can++;for(let i=0;i<3;i++)setTimeout(O.S.aci,i*420)}
+ else if(D.fin==6&&D.ft>=SOMB&&!D.sm.length&&!D.at.length){bolum(7);O.S.bitti()}
+ else if(D.fin==7&&D.ft>=KOSU){bolum(8);D.puan=Math.min(TAVAN,D.puan+500+D.can*100);D.p.push({s:'+'+(500+D.can*100),x:W/2,y:H*.42,t:-.8,r:'#ffe27a',b:38});O.S.bitti();const r=['#d3266f','#0f8f8a','#ff9d1c','#ffd05a','#fff3dc'];for(let i=0;i<90;i++)D.kon.push({x:Math.random()*W,y:-Math.random()*H*.8,v:H*(.3+Math.random()*.35),f:Math.random()*6,r:r[i%5]})}}
 // final: önce içinden geçilecek boşluğu olan biber sıraları, ortada Sofie'yi kovalayan yağmur, sonda daha hızlı sıralar
 function saldir(H){const q=D.ft/SALDIRI,at=(x,v)=>D.l.push({t:'biber',x,y:-50*s,v,f:Math.random()*6});if(D.son>0||q>=1)return;
  if(q>.36&&q<.64){D.son=.62;at(Math.max(sol+40*s,Math.min(sol+A-40*s,D.hx+(Math.random()-.5)*50*s)),H*.7);return}
  D.son=q<.5?1.25:1.02;const k=70*s/A;let b;do{b=k+Math.random()*(1-2*k)}while(Math.abs(b-D.bos)<.16||Math.abs(b-D.bos)>.55);D.bos=b;const c=sol+b*A;
  for(let X=c-86*s;X>sol;X-=74*s)at(X,H*(q<.5?.62:.74));for(let X=c+86*s;X<sol+A;X+=74*s)at(X,H*(q<.5?.62:.74))}
+function bolum(n){D.fin=n;D.ft=0;D.son=n==4?1.1:.2;D.sn=0}
+// biber saldırısından sonra: eskisinden hızlı, neredeyse yarısı biber
+function hizli(H){if(D.son>0||D.ft>=HIZLI)return;const q=D.ft/HIZLI;D.son=.42-.1*q;const c=D.bon<=0?'burrito':Math.random()<.42+.1*q?'biber':IY[Math.random()*5|0];D.bon=c=='burrito'?9:D.bon-D.son;let X;do{X=sol+A*(.1+Math.random()*.8)}while(Math.abs(X-(D.ox??-999))<A*.14);D.ox=X;D.l.push({t:c,x:X,y:-50*s,v:H*(.82+.22*q)*(.95+Math.random()*.1),f:Math.random()*6})}
+// yanan sombrerolar kırmızı halkanın olduğu yere düşer: tek tek, sonra boydan boya sıra (bir yeri boş), sonra sık sık
+function yan(){D.can--;D.kor=1.3;D.sars=.35;D.seri=0;O.S.aci();D.p.push({s:'Yandın!',y0:T.H*.8,k:1,x:D.hx,y:T.H*.72,t:0,r:'#ff8a6a',b:32})}
+function sombrero(dt,H){const q=D.ft/SOMB,at=(tx,d,g=0)=>D.sm.push({tx:Math.max(sol+44*s,Math.min(sol+A-44*s,tx)),x0:tx+(Math.random()<.5?-1:1)*A*.35,x:0,y:-200,t:-g,d,f:Math.random()*6});
+ if(q<1&&D.son<=0){if(q>.34&&q<.66){const n=Math.floor(A/(78*s)),bos=new Set;while(bos.size<(n>6?2:1))bos.add(Math.random()*n|0);const yon=D.sn++%2;for(let i=0;i<n;i++)if(!bos.has(i))at(sol+A*(i+.5)/n,1.15,(yon?n-1-i:i)*.09);D.son=2.2}
+  else{const h=q>.5;at(D.hx+(Math.random()-.5)*40*s,h?.85:1);if(D.sn++%(h?3:4)==2){let X;do{X=sol+A*(.1+Math.random()*.8)}while(Math.abs(X-D.hx)<130*s);at(X,h?.95:1.1,.15)}D.son=h?.74:.92}}
+ const Y=H-Math.max(14,H*.035)-34*s;for(const n of D.sm){n.t+=dt;const k=Math.max(0,n.t/n.d);n.x=n.x0+(n.tx-n.x0)*Math.min(1,k);n.y=-90*s+(Y+90*s)*Math.pow(k,1.35);if(k>=1){n.b=1;D.at.push({x:n.tx,t:0,o:.5,f:n.f});O.S.cevir()}}D.sm=D.sm.filter(n=>!n.b)}
+// kaleye koşu: tehlike yok, malzemeler kıvrılan bir yol gibi gelir
+function kos(H){if(D.son>0||D.ft>KOSU-2.2)return;D.son=.34;const v=H*.8,vx=-A*.12,X=sol+A*(.5+.36*Math.sin(D.ft*1.35));D.l.push({t:D.sn++%11==5?'burrito':IY[Math.random()*5|0],x:X-vx*1.05,vx,y:-50*s,v,f:Math.random()*6})}
 function basla(){D=yeni(true,T.W/2)}
-function bitir(kazandi){const son=D.fin;D.oyun=false;D.fin=0;D.l=[];if(!kazandi)O.S.bitti();O.bilgi('');const e=O.enIyi('yagmur',D.puan);O.kart(`<div class="res"><img src="../resim/${kazandi?'yuz-sofie':'biber'}.webp" alt=""><img src="../resim/burrito.webp" alt=""></div><h1>${kazandi?'Kazandın!':'Çok acı oldu!'}</h1><div class="puan">${D.puan}</div><p>${kazandi?'Biber saldırısından kurtuldun, burriton hazır! ':son?'Biber saldırısına kadar geldin, az kaldı! ':''}${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
+function bitir(kazandi){const son=D.fin;D.oyun=false;D.fin=0;D.l=[];D.sm=[];D.at=[];if(!kazandi)O.S.bitti();O.bilgi('');const e=O.enIyi('yagmur',D.puan);O.kart(`<div class="res"><img src="../resim/${kazandi?'yuz-sofie':'biber'}.webp" alt=""><img src="../resim/burrito.webp" alt=""></div><h1>${kazandi?'Kazandın!':'Çok acı oldu!'}</h1><div class="puan">${D.puan}</div><p>${kazandi?'Sofie kaleye ulaştı, burriton hazır! ':son>=5?'Yanan sombrerolara kadar geldin, kale çok yakındı! ':son==4?'Biber yağmurundan kurtuldun, kaleye az kaldı! ':son?'Biber saldırısına kadar geldin! ':''}${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
 const it=e=>{if(D.oyun)D.x=e.clientX};T.c.addEventListener('pointerdown',it);T.c.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'||e.buttons||e.pressure)it(e)});
 addEventListener('keydown',e=>{tus[e.key]=1});addEventListener('keyup',e=>{tus[e.key]=0});addEventListener('blur',()=>{for(const k in tus)tus[k]=0});
-O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Kırmızı acı biberden kaç, sondaki biber saldırısından kurtulan kazanır!</p>`,[['Başla',basla]]);
+O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Biber yağmurundan ve yanan sombrerolardan kaç, Sofie'yi kaleye ulaştır!</p>`,[['Başla',basla]]);
 window.oyun.adim=adim;window.oyun.kur=v=>Object.assign(D,v);
 })();
 </script></body></html>
