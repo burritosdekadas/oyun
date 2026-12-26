@@ -32,11 +32,12 @@ const L=(()=>{
  // kabul edilen aralık; firestore.rules ile aynı olmalı
  const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
  const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
- // her oyun en çok 1000 lig puanı
+ // eski toplam lig puanı: listede gösterilmez, kurallar istediği için kayda yazılır (Efe Mert 26.12.2026: her oyunun ligi ayrı)
  const iyi=(v,o)=>v?Math.floor(1000*v/(v+o)):0,es=(v,c)=>v?Math.min(c,Math.floor(c*1.6*({600:6,800:10,1000:14})[c]/v)):0,gz=v=>v?Math.floor(333*60/(60+v)):0;
  const lp=r=>({ucan:iyi(r.ucan,25),yagmur:iyi(r.yagmur,800),dobbie:iyi(r.dobbie,300),gizli:gz(r.gizli0)+gz(r.gizli1)+gz(r.gizli2),esini:Math.max(es(r.esini12,600),es(r.esini20,800),es(r.esini28,1000))});
  const top=r=>Object.values(lp(r)).reduce((a,b)=>a+b,0);
  const goster=(k,v)=>/^gizli/.test(k)?(v>59?(v/60|0)+' dk '+v%60+' sn':v+' sn'):/^esini/.test(k)?v+' hamle':v+'';
+ const tamAd=k=>{for(const o of OY){if(o.k==k)return o.ad;const a=o.alt?.find(q=>q[0]==k);if(a)return o.ad+' '+a[1]}return''};
  // ülke: telefonun kendi bayrak simgeleri; Windows bayrak yerine iki harf gösterir
  const UK='AF AL DZ AD AO AG AR AM AU AT AZ BS BH BD BB BY BE BZ BJ BT BO BA BW BR BN BG BF BI KH CM CA CV CF TD CL CN CO KM CG CD CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FJ FI FR GA GM GE DE GH GR GD GT GN GW GY HT HN HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR XK KW KG LA LV LB LS LR LY LI LT LU MG MW MY MV ML MT MH MR MU MX FM MD MC MN ME MA MZ MM NA NR NP NL NZ NI NE NG MK NO OM PK PW PS PA PG PY PE PH PL PT QA RO RU RW KN LC VC WS SM ST SA SN RS SC SL SG SK SI SB SO ZA SS ES LK SD SR SE CH SY TW TJ TZ TH TL TG TO TT TN TM TV UG UA AE GB US UY UZ VU VA VE VN YE ZM ZW'.split(' ');
  const dn=(()=>{try{return new Intl.DisplayNames(['tr'],{type:'region'})}catch{return null}})(),uad=k=>k=='TR'?'Türkiye':dn?.of(k)||k,ulkeler=()=>['TR',...UK.sort((a,b)=>uad(a).localeCompare(uad(b),'tr'))].map(k=>[k,uad(k)]);
@@ -58,24 +59,24 @@ const L=(()=>{
  const gon=async(yol,g,kim)=>ist(FS+yol+'?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/json',...(kim?{authorization:'Bearer '+await jeton()}:{})},body:JSON.stringify(g)});
  const al=f=>({ad:f.ad?.stringValue||'?',u:f.u?.stringValue,top:+(f.toplam?.integerValue||0),r:Object.fromEntries(Object.entries(f.r?.mapValue?.fields||{}).map(([k,v])=>[k,+v.integerValue]))});
  const NET={
-  async liste(alan){const q=await gon(':runQuery',{structuredQuery:{from:[{collectionId:'lig'}],orderBy:[{field:{fieldPath:alan?'r.'+alan:'toplam'},direction:alan&&YON(alan)?'ASCENDING':'DESCENDING'}],limit:50}});return q.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)}))},
-  async sira(p){const q=await gon(':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'lig'}],where:{fieldFilter:{field:{fieldPath:'toplam'},op:'GREATER_THAN',value:{integerValue:''+p}}}},aggregations:[{alias:'n',count:{}}]}});return +q[0].result.aggregateFields.n.integerValue+1},
+  async liste(alan){alan=alan||"ucan";const q=await gon(':runQuery',{structuredQuery:{from:[{collectionId:'lig'}],orderBy:[{field:{fieldPath:'r.'+alan},direction:YON(alan)?'ASCENDING':'DESCENDING'}],limit:50}});return q.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)}))},
+  async sira(k,v){const q=await gon(':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:[{collectionId:'lig'}],where:{fieldFilter:{field:{fieldPath:'r.'+k},op:YON(k)?'LESS_THAN':'GREATER_THAN',value:{integerValue:''+v}}}},aggregations:[{alias:'n',count:{}}]}});return +q[0].result.aggregateFields.n.integerValue+1},
   async bos(a){const q=await gon(':runQuery',{structuredQuery:{from:[{collectionId:'lig'}],where:{fieldFilter:{field:{fieldPath:'adk'},op:'EQUAL',value:{stringValue:a}}},limit:2}});return!q.some(x=>x.document&&x.document.name.split('/').pop()!=uid)},
   async yaz(ad,r,u){await jeton();const f={ad:{stringValue:ad},u:{stringValue:u},adk:{stringValue:adk(ad)},toplam:{integerValue:''+top(r)},r:{mapValue:{fields:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{integerValue:''+v}]))}}};await gon(':commit',{writes:[{update:{name:KOK+'/lig/'+uid,fields:f},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},1)},
   async sil(){const t=await jeton();await ist(FS+'/lig/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}})}};
  // --- deneme: örnek oyuncular, yalnız bu telefonda
  const ORN=[['Örnek Taco',{ucan:31,yagmur:1480,dobbie:410,gizli0:41,gizli1:55,gizli2:48,esini28:27}],['Örnek Biber',{ucan:18,yagmur:1910,dobbie:260,esini20:15}],['Örnek Avokado',{ucan:44,dobbie:520,gizli0:62,esini12:8}],['Örnek Mısır',{yagmur:730,dobbie:190,gizli0:88,gizli1:97}],['Örnek Kaktüs',{ucan:9,yagmur:420,esini12:11}],['Örnek Domates',{ucan:4,dobbie:85}]].map(([ad,r],i)=>({id:'o'+i,ad,u:['MX','TR','DE','IT','US','ES'][i],r,top:top(r)}));
  const dl=()=>{const b=O.oku('lig-deneme');return b?[...ORN,JSON.parse(b)]:ORN};
- const YEREL={async liste(a){const l=dl().filter(q=>!a||q.r[a]);return l.sort((x,y)=>a?(YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]):y.top-x.top)},async sira(p){return dl().filter(q=>q.top>p).length+1},async bos(a){return!ORN.some(q=>adk(q.ad)==a)},async yaz(ad,r,u){O.yaz('lig-uid',uid='ben');O.yaz('lig-deneme',JSON.stringify({id:'ben',ad,u,r,top:top(r)}))},async sil(){O.yaz('lig-deneme','')}};
+ const YEREL={async liste(a){const l=dl().filter(q=>!a||q.r[a]);return l.sort((x,y)=>a?(YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]):y.top-x.top)},async sira(k,v){return dl().filter(q=>q.r[k]&&(YON(k)?q.r[k]<v:q.r[k]>v)).length+1},async bos(a){return!ORN.some(q=>adk(q.ad)==a)},async yaz(ad,r,u){O.yaz('lig-uid',uid='ben');O.yaz('lig-deneme',JSON.stringify({id:'ben',ad,u,r,top:top(r)}))},async sil(){O.yaz('lig-deneme','')}};
  const acik=DENEME||!!(PROJE&&ANAHTAR),N=DENEME?YEREL:NET,ad=()=>O.oku('lig-ad')||'';
  const imza=()=>JSON.stringify([ad(),kay(),ulke()]);
  // değişen rekoru gönderir; internet yoksa bir sonraki açılışta yeniden dener
- const gonder=async()=>{if(!acik||!ad())return;const i=imza();if(O.oku('lig-giden')==i)return;await N.yaz(ad(),kay(),ulke());O.yaz('lig-giden',i)};
+ let yolda=null;const gonder=()=>yolda||=gonder1().finally(()=>{yolda=null}),gonder1=async()=>{if(!acik||!ad())return;const i=imza();if(O.oku('lig-giden')==i)return;await N.yaz(ad(),kay(),ulke());O.yaz('lig-giden',i)};
  const katil=async(a,u)=>{if(!/^[A-Z]{2}$/.test(u))u='TR';a=a.trim().replace(/\s+/g,' ');const h=adHata(a);if(h)throw hata(h);if(a!=ad()&&!await N.bos(adk(a)))throw hata('Bu takma ad alınmış, başka bir ad seç.');await N.yaz(a,kay(),u);O.yaz('lig-ad',a);O.yaz('lig-ulke',u);O.yaz('lig-giden',imza())};
  const ayril=async()=>{await N.sil();O.yaz('lig-ad','');O.yaz('lig-giden','')};
  // --- oyun sonu kartına lig satırı
- if(acik){let bit=false;const e0=O.enIyi,k0=O.kart;O.enIyi=(...a)=>{bit=true;return e0(...a)};
-  O.kart=(...a)=>{k0(...a);if(!bit)return;bit=false;const t=document.querySelector('#kart .tus'),p=document.createElement('p'),b=document.createElement('a');p.className='ligs';p.setAttribute('role','status');b.className='dugme ikinci';b.href='../lig/';b.textContent=ad()?'Sıralamaya bak':'Lige katıl';t.before(p);t.lastChild.before(b);
+ if(acik){let bit='';const e0=O.enIyi,k0=O.kart;O.enIyi=(...a)=>{bit=a[0];return e0(...a)};
+  O.kart=(...a)=>{k0(...a);if(!bit)return;const al=bit;bit='';const t=document.querySelector('#kart .tus'),p=document.createElement('p'),b=document.createElement('a');p.className='ligs';p.setAttribute('role','status');b.className='dugme ikinci';b.href='../lig/'+'#'+al;b.textContent=ad()?'Sıralamaya bak':'Lige katıl';t.before(p);t.lastChild.before(b);
    if(!ad()){p.textContent='Rekorun bu telefonda saklandı. Takma ad seç, ligde sıralan!';return}
-   p.textContent='Lig sıran hesaplanıyor…';gonder().then(()=>N.sira(top(kay()))).then(s=>{p.innerHTML=`Lig puanın <b>${top(kay())}</b>, <b>${s}.</b> sıradasın.`}).catch(()=>{p.textContent='Lige bağlanılamadı. Rekorun saklandı, sonra kendiliğinden gönderilecek.'})}}
- return{acik,DENEME,OY,kay,lp,top,goster,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,liste:a=>N.liste(a),sira:p=>N.sira(p),ben:()=>uid}})();
+   p.textContent='Lig sıran hesaplanıyor…';const v=kay()[al];gonder().then(()=>v?N.sira(al,v):0).then(s=>{p.innerHTML=s?`${tamAd(al)} liginde <b>${s}.</b> sıradasın. Rekorun <b>${goster(al,v)}</b>.`:"Sıraya girmek için bir puan daha yap."}).catch(()=>{p.textContent='Lige bağlanılamadı. Rekorun saklandı, sonra kendiliğinden gönderilecek.'})}}
+ return{acik,DENEME,OY,kay,lp,top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,liste:a=>N.liste(a),sira:(k,v)=>N.sira(k,v),ben:()=>uid}})();
