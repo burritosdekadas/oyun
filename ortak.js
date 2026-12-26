@@ -14,7 +14,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-25',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-26',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -58,11 +58,11 @@ const O=(()=>{
 // PROJE ve ANAHTAR boşsa lig görünmez; deneme sayfasında DENEME=true olur ve örnek oyuncularla yalnız bu telefonda çalışır
 const L=(()=>{
  const PROJE='game-de-kadas',ANAHTAR='AIzaSyAe6c2fjTVy7f4jXItfHIMHcWFE3HY2HlY',DENEME=false;
- const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie'},
+ const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi'},
   {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
  const ALAN=OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k);
  // kabul edilen aralık; firestore.rules ile aynı olmalı
- const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
+ const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
  const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
  // eski toplam lig puanı: listede gösterilmez, kurallar istediği için kayda yazılır (Efe Mert 26.12.2026: her oyunun ligi ayrı)
  const iyi=(v,o)=>v?Math.floor(1000*v/(v+o)):0,es=(v,c)=>v?Math.min(c,Math.floor(c*1.6*({600:6,800:10,1000:14})[c]/v)):0,gz=v=>v?Math.floor(333*60/(60+v)):0;
@@ -103,7 +103,7 @@ const L=(()=>{
   async sil(){const t=await jeton();await ist(FS+'/lig/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}})}};
  // --- deneme: örnek oyuncular, yalnız bu telefonda
  const ORN=[['Örnek Taco',{ucan:31,yagmur:1480,dobbie:410,gizli0:41,gizli1:55,gizli2:48,esini28:27}],['Örnek Biber',{ucan:18,yagmur:1910,dobbie:260,esini20:15}],['Örnek Avokado',{ucan:44,dobbie:520,gizli0:62,esini12:8}],['Örnek Mısır',{yagmur:730,dobbie:190,gizli0:88,gizli1:97}],['Örnek Kaktüs',{ucan:9,yagmur:420,esini12:11}],['Örnek Domates',{ucan:4,dobbie:85}]].map(([ad,r],i)=>({id:'o'+i,ad,u:['MX','TR','DE','IT','US','ES'][i],r,top:top(r)}));
- if(DENEME)for(let i=7;i<=260;i++){const z=((i*7919)%997)/997,w=((i*104729)%991)/991;ORN.push({id:'o'+i,ad:'Örnek '+i,u:UK[(i*37)%UK.length],r:{ucan:1+(z*z*60|0),yagmur:40+(w*w*2400|0),dobbie:20+(z*900|0),gizli0:35+(w*400|0),gizli1:40+(z*400|0),gizli2:38+(w*420|0),esini12:8+(z*30|0),esini20:13+(w*45|0),esini28:20+(z*70|0)},top:0})}
+ if(DENEME)for(let i=7;i<=260;i++){const z=((i*7919)%997)/997,w=((i*104729)%991)/991;ORN.push({id:'o'+i,ad:'Örnek '+i,u:UK[(i*37)%UK.length],r:{ucan:1+(z*z*60|0),yagmur:40+(w*w*2400|0),bilgi:20+(z*w*900|0),dobbie:20+(z*900|0),gizli0:35+(w*400|0),gizli1:40+(z*400|0),gizli2:38+(w*420|0),esini12:8+(z*30|0),esini20:13+(w*45|0),esini28:20+(z*70|0)},top:0})}
  const dl=()=>{const b=O.oku('lig-deneme');return b?[...ORN,JSON.parse(b)]:ORN};
  const YEREL={async liste(a,n=50,o=0){return dl().filter(q=>q.r[a]).sort((x,y)=>YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]).slice(o,o+n)},async komsu(k,v,ust){const l=(await YEREL.liste(k,1e9)).filter(q=>(q.r[k]>v)==(YON(k)?!ust:ust)&&q.r[k]!=v);return ust?l.pop():l[0]},async sira(k,v){return dl().filter(q=>q.r[k]&&(YON(k)?q.r[k]<v:q.r[k]>v)).length+1},async bos(a){return!ORN.some(q=>adk(q.ad)==a)},async yaz(ad,r,u){O.yaz('lig-uid',uid='ben');O.yaz('lig-deneme',JSON.stringify({id:'ben',ad,u,r,top:top(r)}))},async sil(){O.yaz('lig-deneme','')}};
  const acik=DENEME||!!(PROJE&&ANAHTAR),N=DENEME?YEREL:NET,ad=()=>O.oku('lig-ad')||'';
