@@ -41,3 +41,7 @@ button:active,.dugme:active{transform:translateY(2px)}
 #kart .ikinci{background:#6b3a78;color:var(--bone)}
 @media(max-height:430px){#perde{padding:8px}#kart{width:min(620px,100%);padding:12px 18px}#kart .res{height:70px;margin-bottom:4px}#kart h1{font-size:25px}#kart p{margin-bottom:8px;font-size:15px}#kart .puan{font-size:40px}#kart .tus{flex-direction:row}#kart .tus>*{flex:1;min-height:44px}}
 @media(max-height:430px) and (min-width:560px){#kart.bit{display:grid;grid-template-columns:1fr 1.25fr;column-gap:18px;align-items:center;width:min(680px,100%)}#kart.bit>*{grid-column:1}#kart.bit .ligl{grid-column:2;grid-row:1/6;margin:0}#kart.bit .tus{grid-column:1/-1;margin-top:10px}#kart.bit .iki{flex:2 1 auto}#kart.bit .tus>*{padding:0 8px;font-size:14px}#kart.bit .iki>*{font-size:14px;min-height:44px}}
+/* duraklat */
+#ust #dur{padding:0 12px}
+@media(max-width:480px){.oyn #ust>.dugme{display:none}#dur{order:-1}}
+#say{position:fixed;inset:0;z-index:5;display:grid;place-items:center;font:800 130px/1 'Baloo 2',Nunito,sans-serif;color:#ffd05a;-webkit-text-stroke:18px #3b1645;paint-order:stroke fill;touch-action:none}
