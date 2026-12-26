@@ -30,7 +30,7 @@ function sec(b,i){if(b.classList.contains('buldu')||acik.includes(b))return;if(k
  if(acik[0].dataset.k==acik[1].dataset.k){const a=acik;acik=[];bulunan++;setTimeout(()=>{a.forEach(q=>q.classList.add('buldu'));O.S.al(bulunan)},260);if(bulunan==n/2)setTimeout(bitir,1100)}else{kilit=true;son=setTimeout(kapat,850)}yaz()}
 function kapat(){clearTimeout(son);acik.forEach(q=>{q.classList.remove('ac');q.setAttribute('aria-label','Kapalı kart')});acik=[];kilit=false}
 const SEC=[['Kolay (12 kart)',()=>kur(12)],['Zor (20 kart)',()=>kur(20)],['Çok zor (28 kart)',()=>kur(28)]];
-function bitir(){O.S.bitti();O.bilgi('');const e=O.enIyi('esini'+n,hamle,true);O.kart(`<div class="res"><img src="../resim/yuz-efe.webp" alt=""><img src="../resim/yuz-yagmur.webp" alt=""></div><h1>Hepsini buldun!</h1><div class="puan">${hamle}</div><p>hamlede bitirdin. ${e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en+' hamle'}</p>`,[...SEC,['Diğer oyunlar','../']])}
+function bitir(){O.S.bitti();O.bilgi('');const e=O.enIyi('esini'+n,hamle,true);O.kart(`<div class="res"><img src="../resim/yuz-efe.webp" alt=""><img src="../resim/yuz-yagmur.webp" alt=""></div><h1>Hepsini buldun!</h1><div class="puan">${hamle}</div><p>hamlede bitirdin. ${e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en+' hamle'}</p>`,[...SEC,['Ana menüye dön','../']])}
 addEventListener('resize',()=>m.children.length&&yerles());
 O.kart(`<div class="res"><img src="../resim/yuz-yagmur.webp" alt=""><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/yuz-sofie.webp" alt=""></div><h1>Eşini Bul</h1><p>Kartlara dokun, aynı olan iki kartı bul. Ne kadar az hamle, o kadar iyi.</p>`,SEC);
 })();
