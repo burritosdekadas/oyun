@@ -11,7 +11,7 @@ body{min-height:100vh;background:var(--koyu)}
 @keyframes kay{to{background-position-x:var(--g)}}
 #giris .kum{left:0;right:0;bottom:0;height:46px;background:linear-gradient(#f7bb70,#e58e44 30%,#c4642f);border-top:3px solid #ffe0a5}
 #giris .d{left:calc(50% + 2px);bottom:11px;--k:.92}#giris .s{left:calc(50% - 128px);bottom:9px;--k:.8}
-#logo{left:50%;top:calc(46px + env(safe-area-inset-top));margin:0;width:min(94vw,430px);transform:translateX(-50%);font-size:0;line-height:0;text-align:center}
+#logo{left:50%;top:calc(60px + env(safe-area-inset-top));margin:0;width:min(94vw,430px);transform:translateX(-50%);font-size:0;line-height:0;text-align:center}
 #logo .h{width:25.4%;margin:0 -.7%;position:relative;z-index:1;animation:hop 2.6s ease-in-out infinite}
 #logo .h:nth-child(2){animation-delay:.16s}#logo .h:nth-child(3){animation-delay:.32s}#logo .h:nth-child(4){animation-delay:.48s}
 @keyframes hop{0%,46%,100%{transform:none}12%{transform:translateY(-9%) rotate(-3deg)}24%{transform:translateY(0) scale(1.05,.95)}34%{transform:translateY(-3%)}}
@@ -45,13 +45,16 @@ h2.ara{margin:26px 0 12px;color:#ffd05a}
 #lig{display:flex;gap:14px;align-items:center;margin-top:14px;background:#0f6f6b;color:#fff;border-radius:22px;padding:14px 18px;text-decoration:none}#lig svg{width:54px;height:54px;flex:none}#lig p{margin:2px 0 0;font-weight:700}
 #indir{display:grid;grid-template-columns:76px 1fr;gap:12px 14px;align-items:center;background:var(--plum);border-radius:22px;padding:14px;margin:0 0 14px}#indir img{border-radius:18px;display:block}#indir h2{font-size:21px;color:#ffd05a}#indir p{margin:4px 0 0;font-size:15px;text-wrap:pretty}#indir button{grid-column:1/-1}@media(min-width:620px){#indir{grid-template-columns:76px 1fr auto}#indir button{grid-column:auto}}
 a:active{transform:translateY(2px)}
+/* çıkış */
+.cik{background:var(--plum);color:var(--bone)}.cik svg{width:20px;height:20px;flex:none}#giris .cik{right:calc(8px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));z-index:3;min-height:44px;padding:0 14px;font-size:15px}.cev,main .cik{display:flex;width:100%;max-width:420px;margin:22px auto 0;background:#6b3a78;color:var(--bone)}.cev+.cik{margin-top:10px}
+#veda{position:fixed;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:var(--koyu)}#veda>div{width:min(380px,100%);text-align:center}#veda img{width:150px;height:150px;border-radius:50%;background:#ffe9bd;object-fit:contain}#veda h2{margin:14px 0 6px;font-size:38px;color:#ffd05a}#veda p{margin:0 0 20px;font-size:18px;text-wrap:balance}#veda button{width:100%}
 @media(min-width:701px){#buyuk{display:grid;grid-template-columns:1fr 1fr;column-gap:20px;align-content:center;align-items:center}#afis{grid-row:1/4;width:calc(100% + 18px);margin:-18px 0 -18px -18px}#buyuk h2{align-self:end}#buyuk .iki{align-self:start}#buyuk p{margin-bottom:0}}@media(max-height:430px){#logo{top:20px;width:300px}#giris{height:310px}}@media(max-width:960px){#kolay{grid-template-columns:1fr 1fr}#kolay a:first-child{grid-column:1/-1}#kolay a{flex-direction:row}#kolay .res{width:min(42%,190px);height:auto;min-height:126px;flex:none}#kolay .yazi{padding:12px 14px;align-self:center}.kr{height:78px;width:64px}}@media(max-width:700px){#kolay{grid-template-columns:1fr}h2{font-size:22px}.kr{height:78px;width:64px}}
 @media(prefers-reduced-motion:reduce){.kos,#giris .kay,#logo *{animation:none!important}}
 </style></head><body>
 
 <header id="giris"><div class="kay kn"></div><div class="kay ky"></div><div class="kum"></div><img class="bay" src="resim/bayrak.webp" alt="">
 <h1 id="logo" aria-label="Game De Kadas"><img class="h" src="resim/logo-g.webp" alt="" width="300" height="340" style="height:auto"><img class="h" src="resim/logo-a.webp" alt="" width="300" height="340" style="height:auto"><img class="h" src="resim/logo-m.webp" alt="" width="300" height="340" style="height:auto"><img class="h" src="resim/logo-e.webp" alt="" width="300" height="340" style="height:auto"><span class="t"><img src="resim/logo-t1.webp" alt="" width="960" height="300"><img src="resim/logo-t2.webp" alt="" width="960" height="300"></span></h1>
-<div class="kos s" style="background-image:url(resim/sofie.webp)"></div><div class="kos d" style="background-image:url(resim/dobbie.webp)"></div></header>
+<div class="kos s" style="background-image:url(resim/sofie.webp)"></div><div class="kos d" style="background-image:url(resim/dobbie.webp)"></div><button type="button" class="cik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button></header>
 <main>
 <div id="sec"><b><img src="resim/biber.webp" alt="">Oyununu seç<img src="resim/taco.webp" alt=""></b><span><em>Enfes burritolarını</em> beklerken hangi oyunu oynamak istersin?</span></div>
 <section id="indir" hidden><img src="ikon-192.png" alt="" width="76" height="76"><div><h2>Game De Kadas'ı telefonuna indir</h2><p>Bütün oyunlar tek simgede. İnternetin yokken de oynarsın.</p></div><button type="button" id="simgeBtn">Telefonuma indir</button></section>
@@ -67,8 +70,27 @@ a:active{transform:translateY(2px)}
 <a href="gizli-esyalar/"><div class="res" style="background:url(resim/gizli-1.webp) 22% 60%/auto 215%"><svg class="buy" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 66l25 25" stroke="#3b1645" stroke-width="17" stroke-linecap="round"/><path d="M68 68l22 22" stroke="#ff9d1c" stroke-width="9" stroke-linecap="round"/><circle cx="42" cy="42" r="31" fill="#fff" fill-opacity=".2" stroke="#3b1645" stroke-width="13"/><circle cx="42" cy="42" r="31" fill="none" stroke="#ffd05a" stroke-width="7"/></svg></div><div class="yazi"><h2>Gizli Eşyalar</h2><p>Pazarda, mutfakta ve sunakta saklanan eşyaları bul.</p></div></a>
 <a href="esini-bul/"><div class="res"><img class="kr" src="resim/yuz-sofie.webp" alt="" style="left:9%;top:18%;transform:rotate(-8deg)"><img class="kr" src="resim/yuz-marti.webp" alt="" style="right:9%;top:22%;transform:rotate(7deg)"></div><div class="yazi"><h2>Eşini Bul</h2><p>Aynı olan iki kartı bul.</p></div></a>
 </section>
+<button type="button" class="cev" id="yonBtn" hidden></button>
+<button type="button" class="cik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
 </main>
-<script>try{screen.orientation?.unlock?.()}catch{}document.getElementById(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)?'tel':'pc')?.classList.add('uygun');addEventListener('pageshow',()=>{try{document.querySelector('#tel small').textContent=localStorage.getItem('dekadas-masa-an')?'Kaldığın yerden devam et':'Parmakla, dikey ya da yatay'}catch{}})</script>
+<div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/yuz-dobbie.webp" alt=""><h2 id="vedaB">Görüşürüz!</h2><p></p><button type="button">Oyunlara geri dön</button></div></div>
+<script>// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
+const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
+ let is='';try{is=localStorage.getItem('dk-yon')||''}catch(e){}
+ const kur=async()=>{if(!olur)return false;const h=is||(app?'portrait':'');try{if(h)await o.lock(h);else o.unlock();return true}catch(e){return false}};
+ // telefon kilidi yalnız tam ekranda kabul ediyorsa ilk dokunuşta tam ekrana geçilir
+ const tam=async()=>{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)try{await e.requestFullscreen()}catch(x){}return kur()};
+ const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
+ if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
+ return{app:olur&&app,kur,sec}})();
+</script>
+<script>document.getElementById(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)?'tel':'pc')?.classList.add('uygun');addEventListener('pageshow',()=>{try{document.querySelector('#tel small').textContent=localStorage.getItem('dekadas-masa-an')?'Kaldığın yerden devam et':'Parmakla, dikey ya da yatay'}catch{}})</script>
+<script>// çıkış: tarayıcı izin verirse uygulama kapanır, vermezse veda ekranı nasıl kapatılacağını söyler
+{const v=document.getElementById('veda'),ac=a=>{v.hidden=!a;document.documentElement.style.overflow=a?'hidden':'';document.querySelectorAll('header,main').forEach(e=>e.inert=a)};let son;
+document.querySelectorAll('.cik').forEach(b=>b.onclick=async()=>{son=b;const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&!document.fullscreenElement||navigator.standalone,tel=matchMedia('(pointer:coarse)').matches;
+v.querySelector('p').textContent=app?(tel?'Kapatmak için telefonunun ana ekranına dön.':'Bu pencereyi kapatabilirsin.'):'Bu sekmeyi kapatabilirsin.';try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}ac(true);v.querySelector('button').focus({preventScroll:true});window.close()});
+const don=()=>{ac(false);son?.focus({preventScroll:true})};v.querySelector('button').onclick=don;addEventListener('keydown',e=>{if(e.key=='Escape'&&!v.hidden)don()});addEventListener('pageshow',e=>{if(e.persisted)ac(false)})}</script>
+<script>{const b=document.getElementById('yonBtn'),yaz=()=>b.textContent=innerHeight>innerWidth?'Ekranı yatay yap':'Ekranı dikey yap';if(YON.app){b.hidden=false;yaz();addEventListener('resize',yaz);b.onclick=()=>YON.sec(innerHeight>innerWidth?'landscape':'portrait')}}</script>
 <script>// ana ekrana simge: Android'de tek dokunuş, iPhone'da resimli tarif (Apple sayfanın kendiliğinden eklemesine izin vermez). Simgeden açılınca düğme çıkmaz
 (()=>{const b=document.getElementById('simgeBtn'),kutu=document.getElementById('indir');if(!b)return;const kurulu=matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,ic=/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);let sor=null;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});

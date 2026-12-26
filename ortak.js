@@ -1,6 +1,14 @@
+// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
+const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
+ let is='';try{is=localStorage.getItem('dk-yon')||''}catch(e){}
+ const kur=async()=>{if(!olur)return false;const h=is||(app?'portrait':'');try{if(h)await o.lock(h);else o.unlock();return true}catch(e){return false}};
+ // telefon kilidi yalnız tam ekranda kabul ediyorsa ilk dokunuşta tam ekrana geçilir
+ const tam=async()=>{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)try{await e.requestFullscreen()}catch(x){}return kur()};
+ const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
+ if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
+ return{app:olur&&app,kur,sec}})();
 // kolay oyunların ortak parçaları: resim, ses, en iyi skor, başlangıç/bitiş kartı, tuval
 const O=(()=>{
- try{screen.orientation?.unlock?.()}catch{}// savaş oyunundan yatay kilidi kalmasın: kolay oyunlar dikey de oynanır
  const oku=k=>{try{return localStorage.getItem('dk-'+k)}catch{return null}},yaz=(k,v)=>{try{localStorage.setItem('dk-'+k,v)}catch{}};
  let ac=null,sessiz=oku('sessiz')=='1';
  const cal=(f,s=.12,tip='triangle',g=.16,son=f,gec=0)=>{if(sessiz||!ac)return;const t=ac.currentTime+gec,o=ac.createOscillator(),v=ac.createGain();o.type=tip;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(son,t+s);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.001,t+s);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+s)};
