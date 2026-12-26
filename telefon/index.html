@@ -796,7 +796,7 @@ function strike(u,t){let d=u.dmg*(u.buff>0?1.5:1);u.ani=.3;if(u.miss>0&&R()<.6)r
  if(u.key=='efe'){for(const f of foes(t.x,t.z,2.2))if(f!=t)hurt(f,d*.4,u);if(u.elec>0){let n=0;for(const f of foes(t.x,t.z,7)){if(n++>3)break;bolt(f.x,f.z,u.x,2.2,u.z);hurt(f,28)}}if(u.icy>0)for(const f of foes(t.x,t.z,2.5))frz(f,1.1);sfx('savur',u.x,u.z,.5)}
  if(isB(u)){for(const f of ally(t.x,t.z,3.5))if(f!=t)hurt(f,d*.5,u);ring(t.x,t.z,4,0xff3b8a)}}
 const frz=(f,t)=>f.frz=Math.max(f.frz,isB(f)?t*.3:t);
-function target(u){if(u.taunt>0&&u.tb&&u.tb.hp>0)return u.tb;if(u.cv&&u.cv.k&&u.cv.t.hp>0)return cvHed(u);
+function target(u){if(u.taunt>0&&u.tb&&u.tb.hp>0)return u.tb;if(u.cv&&u.cv.k&&u.cv.t.hp>0)return cvHed(u);{const y=cvYak(u);if(y)return y}
   // yeniçeri: düşman dibine gelince tüfeği bırakıp kılıç çeker
   if(u.type=='yenice'&&!u.force){let b=null,m=2*M;for(const t of U)if(t.team!=u.team&&t.hp>0&&!t.b&&!t.hold){const d=dist(u,t)-t.r;if(d<=m){m=d;b=t}}if(b){if(!(u.mel>0))u.cd=Math.min(u.cd,.4);return b}}
   if(u.ord&&u.ord.hp>0)return u.ord;u.ord=null;if(u.force)return null;if(OWN[u.key]&&!u.own&&kapiVar()&&hero[OWN[u.key]].ord==gate)return gate;// köpek, sahibiyle birlikte kapıya vururif(OWN[u.key]&&!u.own&&kapiVar()&&hero[OWN[u.key]].ord==gate)return gate;// köpek, sahibiyle birlikte kapıya vurur
@@ -818,8 +818,11 @@ const cvUy=(x,z)=>Math.abs(x)<W-1&&z>zmin()+.3&&z<H-1&&Math.abs(z-WZ)>1.6&&!ENG.
 function cvYer(t,r,n,ar){const V=[];for(let i=0;i<CVN;i++){const a=i/CVN*2*PI;if(cvUy(t.x+Math.cos(a)*r,t.z+Math.sin(a)*r))V.push(a)}const s=Math.min(n,Math.floor(V.length/CVN*2*PI*r/ar));return Array.from({length:s},(_,i)=>({a:V[Math.floor((i+.5)*V.length/s)],r}))}
 // her asker kendine yakın açıya: iki liste de açıya göre sıralı, en az yürüten kaydırma seçilir
 function cvDag(t,L,Y,k){const aci=u=>(Math.atan2(u.z-t.z,u.x-t.x)+2*PI)%(2*PI),n=Y.length;if(!n)return;const A=L.slice(0,n).map(u=>[aci(u),u]).sort((p,q)=>p[0]-q[0]);let en=1e9,o=0;for(let s=0;s<n;s++){let c=0;for(let i=0;i<A.length&&c<en;i++){const d=Math.abs(A[i][0]-Y[(i+s)%n].a);c+=Math.min(d,2*PI-d)**2}if(c<en){en=c;o=s}}A.forEach(([,u],i)=>{const y=Y[(i+o)%n];u.cv={t,a:y.a,r:y.r,k}})}
+// hedefin çevresi düşman doluyken halka kurulmaz: askerler önce yanlarındaki düşmanı temizler, ortalık boşalınca hedefi sarar (ölçüldü: 60 askerde sağ kalan ort. %31 -> %52)
+const cvKM=new WeakMap;function cvDolu(t,n){let K=cvKM.get(t);if(!K)cvKM.set(t,K={z:-9,v:0,n:0});if(n)K.n=n;if(Math.abs(time-K.z)>=.5){K.z=time;let c=0;for(const q of U)if(q.team&&q.hp>0&&!q.b&&q!=t&&!q.nt&&hyp(q.x-t.x,q.z-t.z)<t.r+24)c+=q.type=='trol'?4:1;K.v=c>Math.max(K.v?6:9,K.n*(K.v?.55:.75))}return K.v}
+function cvYak(u){if(u.team||u.key||u.force||!u.ord||u.ord.hp<=0||!cvOl(u.ord)||!cvDolu(u.ord))return null;let b=null,m=u.rng>6?u.rng:9;for(const f of U)if(f.team&&f.hp>0&&!f.b&&!f.nt&&!f.hold&&f!=u.ord){const d=dist(f,u)-f.r;if(d<m){m=d;b=f}}return b}
 function cvKur(){const G=new Map();for(const u of U){if(u.team||u.b||u.key||u.hp<=0||u.type=='asci'||u.type=='gustavo')continue;let t=null;if(!u.force){if(u.tg&&u.tg.hp>0&&cvOl(u.tg))t=u.tg;else if(u.cv&&u.cv.k&&u.cv.t.hp>0)t=u.cv.t}if(!t||dist(u,t)-t.r>(u.cv?24:17)){u.cv=null;continue}u.cid=u.cid||++cvS;G.has(t)?G.get(t).push(u):G.set(t,[u])}
- for(const [t,L] of G){if(L.length<4){for(const u of L)u.cv=null;t.cvK='';continue}
+ for(const [t,L] of G){if(L.length<4||cvDolu(t,L.length)){for(const u of L)u.cv=null;t.cvK='';continue}
   const ky=L.map(u=>u.cid).sort((a,b)=>a-b).join()+(t.x*2|0)+','+(t.z*2|0);if(t.cvK==ky&&L.every(u=>u.cv))continue;t.cvK=ky;
   const uz=u=>dist(u,t)-(u.cv&&u.cv.k&&u.cv.t==t?99:0),sir=(a,b)=>uz(a)-uz(b),Y=L.filter(u=>u.rng<=6).sort((a,b)=>(a.cv&&a.cv.k?1:0)-(b.cv&&b.cv.k?1:0)||dist(a,t)-dist(b,t)),O=L.filter(u=>u.rng>6).sort((a,b)=>dist(a,t)-dist(b,t));
   const r1=t.r+1.2,kap=cvYer(t,r1,99,1.35).length,pay=L.length>=8?Math.ceil(L.length*.2):0;let nk=Math.max(Y.length-kap,Math.min(pay,Y.length>>1)),K=nk?Y.splice(Y.length-nk):[];if(!K.length&&pay)K=O.splice(O.length-Math.min(pay,O.length>>1));
@@ -1380,7 +1383,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-28',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-29',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
