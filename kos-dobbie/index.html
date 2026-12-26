@@ -58,7 +58,7 @@ function adim(dt){const DX=VW*.2,ox=D.yol;D.hiz=Math.min(560,290+D.yol/50*.55);D
  O.bilgi(`<span><b>${puan()}</b> puan</span>${O.can(D.can)}`);if(D.can<=0)bitir()}
 function zipla(){if(!D.oyun)return;if(D.zip<2){D.vy=D.zip?820:980;D.zip++;if(D.y<=0)D.y=.01;O.S.zipla();D.toz.push({x:D.yol+VW*.2-10,t:0})}}
 function basla(){D=yeni();D.oyun=true;D.son=Math.max(900,VW+200)}
-function bitir(){D.oyun=false;O.S.bitti();O.bilgi('');const p=puan(),e=O.enIyi('dobbie',p);O.kart(`<div class="res"><img src="../resim/yuz-dobbie.webp" alt=""></div><h1>Dobbie yoruldu!</h1><div class="puan">${p}</div><p>${D.yol/50|0} metre koştun, ${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Diğer oyunlar','../']])}
+function bitir(){D.oyun=false;O.S.bitti();O.bilgi('');const p=puan(),e=O.enIyi('dobbie',p);O.kart(`<div class="res"><img src="../resim/yuz-dobbie.webp" alt=""></div><h1>Dobbie yoruldu!</h1><div class="puan">${p}</div><p>${D.yol/50|0} metre koştun, ${D.taco} taco topladın.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
 T.c.addEventListener('pointerdown',zipla);addEventListener('keydown',e=>{if((e.key==' '||e.key=='ArrowUp')&&!e.repeat&&D.oyun){e.preventDefault();zipla()}});
 O.kart(`<div class="res"><img src="../resim/kaktus-1.webp" alt=""><img src="../resim/yuz-dobbie.webp" alt=""><img src="../resim/taco.webp" alt=""></div><h1>Koş Dobbie</h1><p>Dokun, Dobbie kaktüsün üstünden atlasın. Havadayken bir daha dokunursan yeniden zıplar. Tacoları topla!</p>`,[['Başla',basla]]);
 })();
