@@ -19,8 +19,6 @@ select{appearance:none;-webkit-appearance:none;background:var(--koyu) url("data:
 form button{flex:1 1 140px}
 .by{font-style:normal;font-size:20px;margin-right:8px;vertical-align:-2px}
 #hata{color:#ffb3a1;font-weight:800;margin:10px 0 0}#hata:empty{display:none}
-#don{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--koyu);border-radius:16px;padding:4px;margin:0 0 8px}#don button{min-height:46px;padding:0 6px;font-size:16px;background:none;color:var(--bone)}#don button[aria-pressed=true]{background:#ffd05a;color:#33113d}
-#sure{font-weight:700}#gecen{display:flex;gap:10px;align-items:center;background:#5a2c69;border-radius:14px;padding:8px 12px;margin:0 0 12px;font-weight:700}#gecen img{width:36px;height:36px;object-fit:contain;flex:none}#gecen[hidden],#sure[hidden]{display:none}
 #sek,#alt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:3px 16px}
 #sek button,#alt button{flex:none;min-height:44px;padding:0 15px;font-size:15px;background:#5a2c69;color:var(--bone)}
 #sek button[aria-pressed=true]{background:var(--mari);color:#33113d}#alt button[aria-pressed=true]{background:var(--bone);color:#33113d}
@@ -58,14 +56,14 @@ ol{list-style:none;margin:0;padding:0}
 <header id="bas"><h1 aria-label="Büyük De Kadas Ligi">Büyük <br>De Kadas Ligi</h1><p>Her oyunun kendi ligi var. Rekorunu kır, zirveye çık.</p></header>
 <main><p id="den" hidden>Deneme: bu listedeki "Örnek" oyuncular gerçek değil. Puanın yalnız bu telefonda duruyor.</p>
 <section id="kim"></section>
-<section id="ana"><h2>Sıralama</h2><div id="don" role="group" aria-label="Dönem seç"><button type="button" data-h="1">Bu hafta</button><button type="button" data-h="">Tüm zamanlar</button></div><p id="sure" class="not"></p><div id="sek" role="group" aria-label="Oyun seç"></div><div id="alt" role="group" aria-label="Bölüm seç" hidden></div><div id="sen" role="status" hidden></div><div id="gecen" hidden></div><div id="tablo" aria-live="polite"></div><button type="button" id="daha" hidden>Daha fazla göster</button></section>
+<section id="ana"><h2>Sıralama</h2><div id="sek" role="group" aria-label="Oyun seç"></div><div id="alt" role="group" aria-label="Bölüm seç" hidden></div><div id="sen" role="status" hidden></div><div id="tablo" aria-live="polite"></div><button type="button" id="daha" hidden>Daha fazla göster</button></section>
 <section><h2>Rütbeler</h2><ol id="merdiven"></ol></section>
 <section id="rek"></section></main>
 <nav id="cubuk"><a class="dugme" id="oyna">Oyna</a><a class="dugme" href="../">Ana menüye dön</a></nav>
 <script src="../ortak.js"></script>
 <script>
 {const $=i=>document.getElementById(i),kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SAYFA=50,ilk=location.hash.slice(1),io=L.OY.find(o=>o.k==ilk||o.alt?.some(a=>a[0]==ilk))||L.OY[0];
-let sek=io.k,alan=io.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0,yn=0,gn=0,l=[],hf=1;const H=()=>hf?L.hafta():0;
+let sek=io.k,alan=io.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0,yn=0,l=[];
 $('den').hidden=!L.DENEME;
 const resim=i=>`<img src="../resim/${L.RUT[i][3]}.webp" alt="">`;
 function kim(duzenle){const a=L.ad();document.querySelector('main').classList.toggle('uye',!!a);
@@ -76,23 +74,19 @@ function kim(duzenle){const a=L.ad();document.querySelector('main').classList.to
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('hata').textContent='';try{await L.katil($('ad').value,$('ulke').value);$('ad').blur();kim();hepsi();$('ana').scrollIntoView({block:'start'})}catch(x){b.disabled=false;$('hata').textContent=x.message}}}
 function merdiven(s){const r=s?L.rut(s):-1;$('merdiven').innerHTML=L.RUT.map((q,i)=>`<li class="r${i}${i==r?' benim':''}">${resim(i)}<span>${q[1]}${i==r?'<small>Sen buradasın</small>':''}</span><b>${L.rutAra(i)}</b></li>`).join('')}
 // oyuncunun sırası ve rütbesi
-async function yerim(){const n=++yn,k=alan,h=H(),v=(h?L.hkay():L.kay())[k],e=$('sen');merdiven();e.hidden=!L.ad();if(!L.ad())return;if(!v){e.innerHTML=`<p>${L.tamAd(k)} oyununda ${h?"bu hafta puanın":"henüz rekorun"} yok. Oyna, rütbeni al!</p>`;L.gonder().catch(()=>{});return}
- e.innerHTML='<p>Sıran hesaplanıyor…</p>';try{await L.gonder();const s=await L.sira(k,v,h);if(n!=yn)return;const r=L.rut(s);e.innerHTML=`${resim(r)}<div><strong>${L.RUT[r][2]}</strong><small>${L.tamAd(k)}, ${h?"bu haftaki en iyin":"rekorun"}: ${L.goster(k,v)}</small></div><b>${s}.</b>`;merdiven(s)}catch(x){if(n==yn)e.innerHTML=`<p>${kac(x.message)}</p>`}}
+async function yerim(){const n=++yn,k=alan,v=L.kay()[k],e=$('sen');merdiven();e.hidden=!L.ad();if(!L.ad())return;if(!v){e.innerHTML=`<p>${L.tamAd(k)} oyununda henüz rekorun yok. Oyna, rütbeni al!</p>`;L.gonder().catch(()=>{});return}
+ e.innerHTML='<p>Sıran hesaplanıyor…</p>';try{await L.gonder();const s=await L.sira(k,v);if(n!=yn)return;const r=L.rut(s);e.innerHTML=`${resim(r)}<div><strong>${L.RUT[r][2]}</strong><small>${L.tamAd(k)} rekorun: ${L.goster(k,v)}</small></div><b>${s}.</b>`;merdiven(s)}catch(x){if(n==yn)e.innerHTML=`<p>${kac(x.message)}</p>`}}
 function sekme(){const o=L.OY.find(q=>q.k==sek);$('sek').innerHTML=L.OY.map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${q.k==sek}">${q.ad}</button>`).join('');
  $('alt').hidden=!o.alt;$('alt').innerHTML=(o.alt||[]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==alan}">${t}</button>`).join('');$('oyna').href=L.yol(sek)}
 const gor=()=>{const s=$('sek'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=b.offsetLeft-s.offsetLeft-16};
 $('sek').onclick=e=>{const b=e.target.closest('button');if(!b)return;sek=b.dataset.k;alan=L.OY.find(q=>q.k==sek).alt?.[0][0]||sek;sekme();gor();hepsi()};
 $('alt').onclick=e=>{const b=e.target.closest('button');if(b){alan=b.dataset.k;sekme();hepsi()}};
 function ciz(){const ben=L.ad()&&L.ben();let s=0,e=null,r=-1;$('tablo').innerHTML=l.length?'<ol>'+l.map((q,i)=>{const v=q.r[alan];if(v!==e){s=i+1;e=v}const y=L.rut(s);let h='';if(y!=r){r=y;h=`<li class="bas r${y}">${resim(y)}<span>${L.RUT[y][1]}</span><b>${L.rutAra(y)}</b></li>`}
- return h+`<li class="${s<4?'m'+s:''}${q.id==ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}</span><b>${L.goster(alan,v)}</b></li>`}).join('')+'</ol>':'<p>'+(hf?'Bu hafta henüz kimse oynamadı. ':'Burada henüz kimse yok. ')+'İlk Burrito Kralı sen olabilirsin!</p>'}
-async function liste(){const n=++no,t=$('tablo');$('daha').hidden=true;t.innerHTML='<p>Sıralama geliyor…</p>';try{const y=await L.liste(alan,SAYFA,0,H());if(n!=no)return;l=y;ciz();$('daha').hidden=y.length<SAYFA}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=hepsi}}}
-$('daha').onclick=async()=>{const n=no,b=$('daha');b.disabled=true;try{const y=await L.liste(alan,SAYFA,l.length,H());if(n!=no)return;const v=new Set(l.map(q=>q.id));l=[...l,...y.filter(q=>!v.has(q.id))];ciz();b.hidden=y.length<SAYFA}catch(x){b.textContent='Gelmedi, yeniden dene'}finally{b.disabled=false}};
-// dönem: bu hafta ya da tüm zamanlar
-function donem(){for(const b of $('don').children)b.setAttribute('aria-pressed',!!b.dataset.h==!!hf);const s=$('sure');s.hidden=!hf;if(hf){const d=Math.max(1,Math.ceil(L.kalan()/6e4)),g=d/1440|0,a=(d%1440)/60|0;s.textContent=(g?g+' gün ':'')+(a?a+' saat ':'')+(g||a?'':d+' dakika ')+'kaldı. Sıralama her Pazartesi 00.00’da sıfırlanır.'}}
-$('don').onclick=e=>{const b=e.target.closest('button');if(b){hf=b.dataset.h?1:0;donem();hepsi()}};
-async function gecen(){const n=++gn,e=$('gecen');e.hidden=true;if(!hf)return;try{const k=alan,[q]=await L.liste(k,1,0,L.hafta()-1);if(n!=gn||!q)return;e.innerHTML=`<img src="../resim/burrito.webp" alt=""><span>Geçen haftanın birincisi: ${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}, ${L.goster(k,q.r[k])}</span>`;e.hidden=false}catch{}}
+ return h+`<li class="${s<4?'m'+s:''}${q.id==ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}</span><b>${L.goster(alan,v)}</b></li>`}).join('')+'</ol>':'<p>Burada henüz kimse yok. İlk Burrito Kralı sen olabilirsin!</p>'}
+async function liste(){const n=++no,t=$('tablo');$('daha').hidden=true;t.innerHTML='<p>Sıralama geliyor…</p>';try{const y=await L.liste(alan,SAYFA);if(n!=no)return;l=y;ciz();$('daha').hidden=y.length<SAYFA}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=hepsi}}}
+$('daha').onclick=async()=>{const n=no,b=$('daha');b.disabled=true;try{const y=await L.liste(alan,SAYFA,l.length);if(n!=no)return;const v=new Set(l.map(q=>q.id));l=[...l,...y.filter(q=>!v.has(q.id))];ciz();b.hidden=y.length<SAYFA}catch(x){b.textContent='Gelmedi, yeniden dene'}finally{b.disabled=false}};
 // önce kendi puanı gitsin, liste onunla gelsin
-async function hepsi(){$('tablo').innerHTML='<p>Sıralama geliyor…</p>';const n=++no;donem();gecen();yerim();try{await L.gonder()}catch{}if(n==no)liste()}
+async function hepsi(){$('tablo').innerHTML='<p>Sıralama geliyor…</p>';const n=++no;yerim();try{await L.gonder()}catch{}if(n==no)liste()}
 {const r=L.kay();$('rek').innerHTML='<h2>Rekorların</h2><ol>'+L.OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]).map(k=>`<li><span>${L.tamAd(k)}</span><b>${r[k]?L.goster(k,r[k]):'Henüz yok'}</b></li>`).join('')+'</ol><p class="not" style="margin:12px 0 0">Yalnız en iyi sonucun sayılır. Gizli Eşyalar’da en kısa süre, Eşini Bul’da en az hamle öne geçer.</p>'}
 if(L.acik){sekme();gor();kim();hepsi()}else $('tablo').innerHTML='<p>Lig henüz açılmadı.</p>'}
 </script></body></html>
