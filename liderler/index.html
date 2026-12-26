@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Ayın Liderleri</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png"><meta name="theme-color" content="#3b1645"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game De Kadas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap"><link rel="stylesheet" href="../ortak.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ranchers&display=swap"><style>
+/* ayın liderleri (Efe Mert, 27.12.2026): her oyunun ilk beşi yarışır, birinci bitişte açıklanır */
+body{background:linear-gradient(#250b2e55,#250b2ecc),url(../resim/col.webp) center/cover}
+#sahne{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(62px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));max-width:760px;margin:0 auto}
+.orta{margin:auto;text-align:center;width:100%;max-height:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+h1{margin:0;font:400 clamp(40px,12vw,64px)/.95 Ranchers,'Baloo 2',sans-serif;color:#ffd05a;text-shadow:0 2px 0 #ff9d1c,0 4px 0 #d3266f,0 6px 0 #8f1650,0 9px 14px #250b2e80}
+.orta p{margin:14px auto;max-width:24em;font-weight:800;font-size:18px;text-shadow:0 1px 4px #250b2e;text-wrap:balance}
+#sayac{font:800 clamp(64px,22vw,120px)/1 'Baloo 2',Nunito,sans-serif;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 5px 0 #8f1650;margin:6px 0}
+#ad2{text-align:center;margin:0 0 10px;font:400 clamp(28px,8vw,42px)/1 Ranchers,'Baloo 2',sans-serif;color:#ffd05a;text-shadow:0 2px 0 #d3266f,0 4px 0 #8f1650}
+#ad2 small{display:block;margin-top:9px;font:800 14px/1.4 Nunito,sans-serif;color:var(--bone);text-shadow:0 1px 3px #250b2e}
+#pist{flex:1 1 0;display:flex;flex-direction:column;gap:6px;min-height:0;position:relative;max-height:560px;background:#c9713a;border-radius:20px;padding:8px;box-shadow:inset 0 0 0 4px #8a4522}
+#pist::after{content:"";position:absolute;top:8px;bottom:8px;right:26px;width:20px;background:repeating-conic-gradient(#fff 0 25%,#33113d 0 50%) 0 0/20px 20px}
+.kul{flex:1 1 0;min-height:0;position:relative;background:#e9a466;border-radius:12px;overflow:hidden}
+.kul span{position:absolute;left:12px;bottom:4px;right:52px;font-weight:800;font-size:clamp(13px,2.2vh,17px);color:#4a1f0e;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kul img{position:absolute;z-index:1;top:4%;left:0;height:66%;aspect-ratio:1;object-fit:contain;will-change:transform}
+.kul.ilk{background:#ffd05a}
+.kop{border:4px solid #ffd05a;background:var(--plum);border-radius:24px;padding:20px 16px;max-width:460px;margin:0 auto}
+.kop .tac{height:96px;display:block;margin:0 auto 4px}.kop h2{margin:0 0 10px;font:800 22px/1.15 'Baloo 2',Nunito,sans-serif;color:#ffd05a}
+.kop .bir{margin:0 0 10px;padding:10px 0;border-top:2px solid #6b3a78}.kop .bir:first-of-type{border:0;padding-top:0}.kop .bir small{display:block;font-weight:700;font-size:15px;color:#e2c9d8}
+.kop .bir b{display:block;font:800 30px/1.15 'Baloo 2',Nunito,sans-serif;color:#fff;overflow-wrap:anywhere}.kop em,ul em,.kul em{font-style:normal;margin-right:6px}
+.tus{display:flex;flex-direction:column;gap:8px;max-width:460px;margin:14px auto 0}.tus .iki2{background:#6b3a78;color:var(--bone)}
+ul{list-style:none;margin:14px auto 0;padding:6px 14px;max-width:460px;background:var(--plum);border-radius:18px;text-align:left}
+li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 0;border-bottom:1px solid #6b3a78;font-weight:800}li:last-child{border:0}li small{grid-column:1/-1;font-weight:700;color:#ffd05a}li.ben{color:#8ff0d8}
+.kon{position:fixed;z-index:4;top:-20px;width:10px;height:16px;pointer-events:none;animation:dus 2.6s linear forwards}@keyframes dus{to{transform:translate(var(--x),110vh) rotate(720deg)}}
+@media(max-height:430px){#sahne{padding-top:calc(8px + env(safe-area-inset-top))}#ad2{margin-bottom:6px;padding:0 130px}#ad2 small{display:none}.kop{padding:10px 16px;max-width:560px}.kop .tac{display:none}.tus{flex-direction:row}.tus>*{flex:1}h1{font-size:38px}.orta p{margin:8px auto;font-size:16px}#sayac{font-size:64px}.kul span{left:auto;right:58px;bottom:auto;top:2px;max-width:45%}.kul img{height:90%}}
+@media(prefers-reduced-motion:reduce){.kon{display:none}}
+</style></head><body><div id="sahne"></div>
+<script src="../ortak.js"></script>
+<script>{const D=document.getElementById('sahne'),kac=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),ILK='2026-12',az=matchMedia('(prefers-reduced-motion:reduce)').matches,bekle=ms=>new Promise(r=>setTimeout(r,ms));
+const by=q=>q.u?`<em role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:'',orta=h=>{D.innerHTML=`<div class="orta">${h}</div>`},dugme=(y,f,s='')=>{let t=D.querySelector('.tus');if(!t){t=document.createElement('div');t.className='tus';D.querySelector('.orta').append(t)}const b=document.createElement(typeof f=='string'?'a':'button');b.className='dugme '+s;b.textContent=y;if(typeof f=='string')b.href=f;else b.onclick=f;t.append(b);return b};
+const KOS=['burrito','taco','biber','avokado','domates'];let H,S=[],atla=0;
+// ayın sonuçları: her lig için ilk beş
+async function getir(h){const l=[];for(const o of L.OY){const a=(o.alt?o.alt.map(q=>q[0]):[o.k]),r=await Promise.all(a.map(async k=>({k,l:await L.liste(k,5,0,h)})));const d=r.filter(q=>q.l.length);if(d.length)l.push({ad:o.ad,d})}return l}
+const birinci=q=>q.l.filter(x=>x.r[q.k]===q.l[0].r[q.k]);
+function konfeti(){if(az)return;const R=['#ff4f8b','#ffd05a','#19a89d','#ff9d1c','#8f5ad6'];for(let i=0;i<46;i++){const c=document.createElement('i');c.className='kon';c.style.cssText=`left:${Math.random()*100}vw;background:${R[i%5]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*.7}s`;document.body.append(c);setTimeout(()=>c.remove(),3500)}}
+// yarış: sıra gerçek puandan gelir, yoldaki yer değiştirmeler yalnız gösteri
+function yaris(ad,alt,q){return new Promise(bit=>{const n=q.l.length,sir=q.l.map((x,i)=>({x,i,y:1+q.l.filter(z=>z!==x&&q.l.indexOf(z)<i&&z.r[q.k]!==x.r[q.k]).length})).sort(()=>Math.random()-.5),kar=[...KOS].sort(()=>Math.random()-.5);
+ D.innerHTML=`<h2 id="ad2">${kac(ad)}<small>${kac(alt)}</small></h2><div id="pist">${sir.map((s,j)=>`<div class="kul"><span>${by(s.x)}${kac(s.x.ad)}</span><img src="../resim/${kar[j]}.webp" alt=""></div>`).join('')}</div>`;const g=document.createElement('button');g.textContent='Yarışı atla';g.style.cssText='margin:10px auto 0;background:#6b3a78;color:#fff3dc;flex:none';D.append(g);
+ const K=[...D.querySelectorAll('.kul')],P=sir.map(s=>({T:4600+(s.y-1)*380,a:s.y==1?-.32:(Math.random()*.5-.1),b:Math.random()*6}));let t0=0,son=0,ok=0,ses=0;const son2=()=>{if(ok)return;ok=1;bit()};g.onclick=son2;
+ const kare=t=>{if(ok||!D.contains(K[0]))return;t0=t0||t;const e=t-t0;K.forEach((k,j)=>{const p=P[j],u=Math.min(1,e/p.T),y=Math.max(0,Math.min(1,u+p.a*u*(1-u)*1.6+.035*Math.sin(u*14+p.b)*(1-u)*u*4)),m=k.firstElementChild.nextElementSibling,w=k.clientWidth-m.clientWidth-4;m.style.transform=`translate(${y*w}px,${u<1?-Math.abs(Math.sin(e/90+p.b))*7:0}px) rotate(${u<1?Math.sin(e/110+p.b)*9:0}deg)`;if(u==1&&sir[j].y==1)k.classList.add('ilk')});
+  if(e-ses>330){ses=e;O.S.zipla()}if(e>4600+(n>1?700:300))return son2();requestAnimationFrame(kare)};requestAnimationFrame(kare)})}
+function kursu(g,no){return new Promise(bit=>{O.S.bitti();konfeti();orta(`<div class="kop" role="status"><img class="tac" src="../resim/burrito.webp" alt=""><h2>${kac(g.ad)} birincisi</h2>${g.d.map(q=>`<div class="bir">${g.d.length>1||q.k!=q.k.replace(/\d+$/,'')?`<small>${kac(L.tamAd(q.k))}</small>`:''}${birinci(q).map(x=>`<b>${by(x)}${kac(x.ad)}</b>`).join('')}<small>${L.goster(q.k,q.l[0].r[q.k])}${/^(gizli|esini)/.test(q.k)?'':' puan'}</small></div>`).join('')}</div>`);
+ const f=()=>{clearTimeout(z);bit()},z=setTimeout(f,8000);dugme(no<S.length?'Sıradaki oyun':'Bütün birincileri gör',f).focus({preventScroll:true})})}
+async function toren(){for(let i=0;i<S.length;i++){const g=S[i];if(!az){for(const q of g.d)await yaris(g.d.length>1||g.d[0].k!=g.d[0].k.replace(/\d+$/,'')?L.tamAd(q.k):g.ad,`${L.ayAd(H)}, ${i+1}. oyun / ${S.length}`,q)}await kursu(g,i+1)}liste()}
+function liste(){const b=L.ad()&&L.ben();orta(`<h1>${L.ayAd(H)} Liderleri</h1><ul>${S.flatMap(g=>g.d).map(q=>birinci(q).map(x=>`<li class="${x.id==b?'ben':''}"><small>${kac(L.tamAd(q.k))}</small><span>${by(x)}${kac(x.ad)}</span><b>${L.goster(q.k,x.r[q.k])}</b></li>`).join('')).join('')}</ul><p id="sen"></p>`);
+ if(S.some(g=>g.d.some(q=>birinci(q).some(x=>x.id==b)))){D.querySelector('#sen').textContent=`Tebrikler, sen de birincisin! İndirim kodun bildirimlerde.`;dugme('Kodumu gör','../bildirimler/')}else D.querySelector('#sen').textContent=`${L.ayAd(L.ay())} ligi başladı. Bu ay sıra sende!`;
+ dugme('Yeniden izle',toren,'iki2');dugme('Lige bak','../lig/','iki2')}
+async function hazirla(oto){H=L.onceki(L.ay());orta('<h1>Ayın Liderleri</h1><p role="status">Sonuçlar geliyor…</p>');try{S=await getir(H)}catch(e){orta(`<h1>Ayın Liderleri</h1><p role="alert">${kac(e.message)}</p>`);dugme('Yeniden dene',()=>hazirla(oto));return}
+ if(!S.length)return sayim();if(oto)return toren();orta(`<h1>${L.ayAd(H)} Liderleri</h1><p>Her oyunun ilk beşi yarışıyor. Bakalım kim birinci oldu?</p>`);dugme('Yarışları başlat',toren);dugme('Yalnız sonuçları göster',liste,'iki2')}
+// geri sayım: ay bitince kendiliğinden başlar
+function sayim(){const h=L.ay();orta(`<h1>${L.ayAd(h)} Liderleri</h1><p>Her oyunun birincisi ayın son günü gece 00.00’da burada açıklanacak.</p><div id="sayac" role="timer"></div><p id="alt2"></p>`);
+ const z=setInterval(yaz,250);async function yaz(){if(L.ay()!=h){clearInterval(z);D.querySelector('#sayac').textContent='0:00';D.querySelector('#alt2').textContent='Son puanlar sayılıyor…';await bekle(6000);return hazirla(true)}
+  const s=Math.ceil(L.kalan()/1000),g=s/86400|0,a=(s%86400)/3600|0,i=D.querySelector('#sayac');if(s>3600){i.textContent=g?g+' gün':a+' saat';D.querySelector('#alt2').textContent='kaldı'}else{i.textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');D.querySelector('#alt2').textContent='Bu ekranda kal, yarış kendiliğinden başlayacak.'}}yaz();dugme('Lige bak','../lig/','iki2')}
+if(!L.acik)orta('<h1>Ayın Liderleri</h1><p>Lig henüz açılmadı.</p>');else if(L.kalan()<36e5||L.onceki(L.ay())<ILK)sayim();else hazirla(false)}
+</script></body></html>
