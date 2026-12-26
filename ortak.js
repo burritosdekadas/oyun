@@ -14,7 +14,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-29',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-30',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -121,9 +121,11 @@ const L=(()=>{
   const y=l.findIndex(q=>q.ben);if(y>=0&&y<5)return{s:l[y].s,l:l.slice(0,5)};
   if(y>=0){const w=l.slice(Math.min(y-1,l.length-3)).slice(0,3);w[0]={...w[0],ara:true};return{s:l[y].s,l:[...l.slice(0,2),...w]}}
   const [n,U,A]=await Promise.all([N.sira(k,v),N.komsu(k,v,true),N.komsu(k,v,false)]),[us,as]=await Promise.all([U&&N.sira(k,U.r[k]),A&&N.sira(k,A.r[k])]),bas=l.slice(0,A?2:3),w=[U&&!bas.some(q=>q.id==U.id)&&sat(U,us),sat(ben,n),A&&sat(A,as)].filter(Boolean);w[0]={...w[0],ara:true};return{s:n,l:[...bas,...w]}};
+// WhatsApp'ta paylaş (Efe Mert, 26.12.2026): hazır mesajı açar, kime gideceğini oyuncu seçer
+ const PAY='https://burritosdekadas.github.io/oyun/',paylas=(k,v)=>{const a=document.createElement('a');a.className='dugme pay';a.target='_blank';a.rel='noopener';a.href='https://wa.me/?text='+encodeURIComponent(`${tamAd(k)} rekorum: ${goster(k,v)}${/^(gizli|esini)/.test(k)?'':' puan'}! Beni geçebilir misin? 🌮\n${PAY}`);a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.300-4.200A8 8 0 118.400 18.900z"/><path d="M9 11.500h6M12 8.500v6"/></svg>WhatsApp\'ta paylaş';return a};
  if(acik){let bit='';const e0=O.enIyi,k0=O.kart;O.enIyi=(...a)=>{bit=a[0];return e0(...a)};
   O.kart=(...a)=>{k0(...a);if(!bit)return;const al=bit;bit='';const K=document.getElementById('kart'),t=K.querySelector('.tus'),p=document.createElement('p'),o=document.createElement('ol'),b=document.createElement('a'),r=document.createElement('div'),v=kay()[al];
    K.classList.add('bit');p.className='ligs';p.setAttribute('role','status');p.textContent=tamAd(al)+' sıralaması geliyor…';o.className='ligl';o.innerHTML='<li class="bos"></li>'.repeat(5);t.before(p,o);
-   b.className='dugme ikinci';b.href='../lig/'+'#'+al;b.textContent=ad()?'Tüm sıralama':'Lige katıl';r.className='iki';r.append(b,t.lastChild);t.append(r);
+   b.className='dugme ikinci';b.href='../lig/'+'#'+al;b.textContent=ad()?'Tüm sıralama':'Lige katıl';r.className='iki';r.append(b,t.lastChild);t.append(r);if(v)r.before(paylas(al,v));
    sonSira(al,v).then(q=>{o.innerHTML=satirlar(q.l);const n=tamAd(al);p.innerHTML=!v?`${n} sıralaması. Sıraya girmek için bir puan daha yap.`:ad()?`${n} liginde <b>${q.s}.</b> sıradasın: <b>${RUT[rut(q.s)][2]}</b>`:`Bu rekorla <b>${q.s}.</b> olurdun. Lige katıl, adın yazılsın!`}).catch(()=>{o.innerHTML='';p.textContent='Lige bağlanılamadı. Rekorun saklandı, sonra kendiliğinden gönderilecek.'})}}
  return{acik,DENEME,OY,kay,lp,yol:k=>'../'+OY.find(o=>o.k==k).y+'/'+(DENEME?'index.html':''),top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,RUT,rut,rutAra,liste:(a,n,o)=>N.liste(a,n,o),sira:(k,v)=>N.sira(k,v),ben:()=>uid}})();

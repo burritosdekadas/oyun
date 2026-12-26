@@ -45,3 +45,5 @@ button:active,.dugme:active{transform:translateY(2px)}
 #ust #dur{padding:0 12px}
 @media(max-width:480px){.oyn #ust>.dugme{display:none}#dur{order:-1}}
 #say{position:fixed;inset:0;z-index:5;display:grid;place-items:center;font:800 130px/1 'Baloo 2',Nunito,sans-serif;color:#ffd05a;-webkit-text-stroke:18px #3b1645;paint-order:stroke fill;touch-action:none}
+/* paylaş */
+#kart .pay{background:#1c7d43;color:#fff;white-space:nowrap}.pay svg{width:20px;height:20px;flex:none}@media(max-height:430px){#kart.bit .tus>*,#kart.bit .iki{flex:1 1 auto}#kart.bit .tus{gap:6px}#kart.bit .iki{gap:6px}#kart.bit .dugme{white-space:nowrap}}
