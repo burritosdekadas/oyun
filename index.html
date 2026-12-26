@@ -68,7 +68,7 @@ a:active{transform:translateY(2px)}
 <a href="esini-bul/"><div class="res"><img class="kr" src="resim/yuz-sofie.webp" alt="" style="left:9%;top:18%;transform:rotate(-8deg)"><img class="kr" src="resim/yuz-marti.webp" alt="" style="right:9%;top:22%;transform:rotate(7deg)"></div><div class="yazi"><h2>Eşini Bul</h2><p>Aynı olan iki kartı bul.</p></div></a>
 </section>
 </main>
-<script>document.getElementById(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)?'tel':'pc')?.classList.add('uygun')</script>
+<script>document.getElementById(matchMedia('(pointer:coarse)').matches||/Android|iPhone|iPad/.test(navigator.userAgent)?'tel':'pc')?.classList.add('uygun');addEventListener('pageshow',()=>{try{document.querySelector('#tel small').textContent=localStorage.getItem('dekadas-masa-an')?'Kaldığın yerden devam et':'Parmakla, telefonu yan çevir'}catch{}})</script>
 <script>// ana ekrana simge: Android'de tek dokunuş, iPhone'da resimli tarif (Apple sayfanın kendiliğinden eklemesine izin vermez). Simgeden açılınca düğme çıkmaz
 (()=>{const b=document.getElementById('simgeBtn'),kutu=document.getElementById('indir');if(!b)return;const kurulu=matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,ic=/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);let sor=null;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
