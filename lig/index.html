@@ -1,60 +1,92 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Büyük De Kadas Ligi</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/png" href="../ikon-192.png"><link rel="apple-touch-icon" href="../ikon-180.png"><meta name="theme-color" content="#3b1645"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Game De Kadas"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap"><link rel="stylesheet" href="../ortak.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ranchers&display=swap"><style>
-html,body{height:auto;overflow:auto}
+/* yalnız html kayar; body'de overflow + overscroll-behavior kalırsa telefonda sayfa kaymıyor */
+html{height:auto;overflow:hidden auto;overscroll-behavior:auto}
+body{height:auto;overflow:visible;overscroll-behavior:auto;min-height:100vh;background:var(--koyu)}
 #ust{position:absolute}
-body{min-height:100vh;background:var(--koyu)}
-#bas{background:linear-gradient(#250b2e00 45%,var(--koyu)),url(../resim/col.webp) center 40%/cover;padding:calc(66px + env(safe-area-inset-top)) 16px 26px;text-align:center}
-#bas h1{margin:0;font:400 clamp(40px,12.5vw,68px)/.95 Ranchers,'Baloo 2',sans-serif;letter-spacing:.02em;color:#ffd05a;text-shadow:0 2px 0 #ff9d1c,0 4px 0 #d3266f,0 6px 0 #8f1650,0 9px 14px #250b2e80;text-wrap:balance}
-#bas p{margin:16px auto 0;max-width:26em;text-wrap:balance;font-weight:800;text-shadow:0 1px 4px #250b2e}
-main{max-width:640px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));display:grid;gap:18px}
-section{background:var(--plum);border-radius:20px;padding:16px}
+#bas{background:linear-gradient(#250b2e00 45%,var(--koyu)),url(../resim/col.webp) center 40%/cover;padding:calc(62px + env(safe-area-inset-top)) 16px 22px;text-align:center}
+#bas h1{margin:0;font:400 clamp(38px,11.5vw,62px)/.95 Ranchers,'Baloo 2',sans-serif;letter-spacing:.02em;color:#ffd05a;text-shadow:0 2px 0 #ff9d1c,0 4px 0 #d3266f,0 6px 0 #8f1650,0 9px 14px #250b2e80;text-wrap:balance}
+#bas p{margin:14px auto 0;max-width:26em;text-wrap:balance;font-weight:800;text-shadow:0 1px 4px #250b2e}
+main{max-width:640px;margin:0 auto;padding:0 calc(12px + env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));display:grid;gap:16px}
+main.uye #kim{order:9}
+section{background:var(--plum);border-radius:20px;padding:16px;scroll-margin-top:10px}
 h2{margin:0 0 10px;font:800 24px/1.1 'Baloo 2',Nunito,sans-serif;color:#ffd05a}
 section p{margin:0 0 10px;text-wrap:pretty}
 .not{font-size:14px;color:#e2c9d8}
 form{display:flex;gap:8px;flex-wrap:wrap}
 label{flex:1 1 100%;font-weight:800}
-input,select{flex:1 1 180px;min-height:48px;border:2px solid #8d5a9a;border-radius:14px;background:var(--koyu);color:#fff;font:700 18px Nunito,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}
-select{flex-basis:100%;appearance:none;-webkit-appearance:none;background:var(--koyu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd05a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:40px;text-overflow:ellipsis}form button{flex:1 1 100%}
-.by{font-style:normal;font-size:21px;margin-right:8px;vertical-align:-2px}
-#hata{color:#ffb3a1;font-weight:800;margin:10px 0 0}
+input,select{flex:1 1 100%;min-height:48px;border:2px solid #8d5a9a;border-radius:14px;background:var(--koyu);color:#fff;font:700 18px Nunito,sans-serif;padding:0 14px;-webkit-user-select:text;user-select:text}
+select{appearance:none;-webkit-appearance:none;background:var(--koyu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffd05a' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:40px;text-overflow:ellipsis}
+form button{flex:1 1 140px}
+.by{font-style:normal;font-size:20px;margin-right:8px;vertical-align:-2px}
+#hata{color:#ffb3a1;font-weight:800;margin:10px 0 0}#hata:empty{display:none}
 #sek,#alt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:3px 16px}
 #sek button,#alt button{flex:none;min-height:44px;padding:0 15px;font-size:15px;background:#5a2c69;color:var(--bone)}
 #sek button[aria-pressed=true]{background:var(--mari);color:#33113d}#alt button[aria-pressed=true]{background:var(--bone);color:#33113d}
 ol{list-style:none;margin:0;padding:0}
-li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;min-height:48px;padding:4px 10px 4px 4px;border-bottom:1px solid #6b3a78;font-weight:700}
-li:last-child{border:0}
-li i{font:800 16px/34px Nunito,sans-serif;width:34px;height:34px;border-radius:50%;text-align:center;font-variant-numeric:tabular-nums}
-li.m1 i{background:#ffc93a;color:#33113d}li.m2 i{background:#dfe5ea;color:#33113d}li.m3 i{background:#d98a4e;color:#33113d}
-li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:text;user-select:text}
-li b{font-variant-numeric:tabular-nums;white-space:nowrap}
-li.ben{background:#0f6f6b;border-radius:12px;border-color:transparent}
-li.ara{margin-top:10px}
-#rek li{grid-template-columns:1fr auto;padding-left:0}#rek small{display:block;font:700 14px/1.3 Nunito,sans-serif;color:#e2c9d8}
-.alt2{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.alt2 button{background:#6b3a78;color:var(--bone);font-size:15px;min-height:44px}
+/* oyuncunun kendi yeri */
+#sen{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;background:#0f6f6b;border-radius:16px;padding:10px 14px;margin:0 0 14px;min-height:84px}
+#sen img{width:64px;height:64px;object-fit:contain}
+#sen strong{display:block;font:800 22px/1.1 'Baloo 2',Nunito,sans-serif;color:#ffd05a}
+#sen small{display:block;font:700 15px/1.3 Nunito,sans-serif}
+#sen>b{font:800 40px/1 'Baloo 2',Nunito,sans-serif;font-variant-numeric:tabular-nums}
+#sen p{grid-column:1/-1;margin:0;font-weight:700}
+#tablo li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center;min-height:46px;padding:3px 10px 3px 4px;border-bottom:1px solid #6b3a78;font-weight:700}
+#tablo li i{font:800 15px/34px Nunito,sans-serif;min-width:34px;height:34px;border-radius:50%;text-align:center;font-variant-numeric:tabular-nums}
+#tablo li.m1 i{background:#ffc93a;color:#33113d}#tablo li.m2 i{background:#dfe5ea;color:#33113d}#tablo li.m3 i{background:#d98a4e;color:#33113d}
+#tablo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;-webkit-user-select:text;user-select:text}
+#tablo b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#tablo li.ben{background:#0f6f6b;border-radius:12px;border-color:transparent}
+#tablo li.bas,#merdiven li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;min-height:54px;padding:4px 14px 4px 8px;border:0;border-radius:14px;background:var(--r);color:var(--y);font-weight:800}
+#tablo li.bas{margin:14px 0 4px}#tablo li.bas:first-child{margin-top:0}
+.bas img,#merdiven img{width:44px;height:44px;object-fit:contain}
+.bas span,#merdiven span{font:800 20px/1.1 'Baloo 2',Nunito,sans-serif}
+.bas b,#merdiven b{font-size:15px;white-space:nowrap}
+.r0{--r:#ffc93a;--y:#33113d}.r1{--r:#1d7d4f;--y:#fff}.r2{--r:#ff9d1c;--y:#33113d}.r3{--r:#c42b2b;--y:#fff}.r4{--r:#b7cf5a;--y:#26310a}.r5{--r:#e2745f;--y:#33113d}
+#merdiven{display:grid;gap:6px}#merdiven li.benim{outline:3px solid #fff;outline-offset:-3px}
+#merdiven small{display:block;font:800 13px/1.2 Nunito,sans-serif}
+#daha{width:100%;margin-top:12px;background:#6b3a78;color:var(--bone)}
+#rek li{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid #6b3a78;font-weight:700}#rek li:last-child{border:0}
+.alt2{display:flex;gap:8px;flex-wrap:wrap}.alt2 button,form .vaz{background:#6b3a78;color:var(--bone);font-size:15px;min-height:44px}
+.alt2 .sil{background:#c42b2b;color:#fff}
+#cubuk{position:fixed;z-index:4;left:0;right:0;bottom:0;display:flex;gap:8px;justify-content:center;padding:10px calc(12px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:var(--koyu);border-top:1px solid #6b3a78}
+#cubuk a{flex:1 1 0;max-width:314px;padding:0 10px}#cubuk a+a{background:#6b3a78;color:var(--bone)}
 #den{background:#ffd05a;color:#33113d;font-weight:800;border-radius:14px;padding:10px 14px;margin:0}
+@media(max-height:500px){#bas{padding:calc(12px + env(safe-area-inset-top)) 150px 12px}#bas h1{font-size:34px}#bas h1 br{display:none}#bas p{display:none}#cubuk{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}#cubuk a{min-height:44px}main{padding-bottom:calc(76px + env(safe-area-inset-bottom))}}
 </style></head><body>
-<header id="bas"><h1 aria-label="Büyük De Kadas Ligi">Büyük<br>De Kadas Ligi</h1><p>Her oyunun kendi ligi var. Rekorunu kır, zirveye çık.</p></header>
+<header id="bas"><h1 aria-label="Büyük De Kadas Ligi">Büyük <br>De Kadas Ligi</h1><p>Her oyunun kendi ligi var. Rekorunu kır, zirveye çık.</p></header>
 <main><p id="den" hidden>Deneme: bu listedeki "Örnek" oyuncular gerçek değil. Puanın yalnız bu telefonda duruyor.</p>
 <section id="kim"></section>
-<section><h2>Sıralama</h2><div id="sek" role="group" aria-label="Oyun seç"></div><div id="alt" role="group" aria-label="Bölüm seç" hidden></div><div id="tablo" aria-live="polite"></div></section>
+<section id="ana"><h2>Sıralama</h2><div id="sek" role="group" aria-label="Oyun seç"></div><div id="alt" role="group" aria-label="Bölüm seç" hidden></div><div id="sen" role="status" hidden></div><div id="tablo" aria-live="polite"></div><button type="button" id="daha" hidden>Daha fazla göster</button></section>
+<section><h2>Rütbeler</h2><ol id="merdiven"></ol></section>
 <section id="rek"></section></main>
+<nav id="cubuk"><a class="dugme" id="oyna">Oyna</a><a class="dugme" href="../">Ana menüye dön</a></nav>
 <script src="../ortak.js"></script>
 <script>
-{const $=i=>document.getElementById(i),kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const ilk=location.hash.slice(1),io=L.OY.find(o=>o.k==ilk||o.alt?.some(a=>a[0]==ilk))||L.OY[0];let sek=io.k,alan=io.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0;
+{const $=i=>document.getElementById(i),kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SAYFA=50,ilk=location.hash.slice(1),io=L.OY.find(o=>o.k==ilk||o.alt?.some(a=>a[0]==ilk))||L.OY[0];
+let sek=io.k,alan=io.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0,yn=0,l=[];
 $('den').hidden=!L.DENEME;
-function kim(duzenle){const a=L.ad();$('kim').innerHTML=a&&!duzenle?`<h2>Merhaba <em class="by">${L.bayrak(L.ulke())}</em>${kac(a)}</h2><p id="yerim">Lig sıran hesaplanıyor…</p><div class="alt2"><button type="button" id="deg">Adı ve ülkeyi değiştir</button><button type="button" id="ayr">Ligden ayrıl</button></div><p id="hata" role="alert"></p>`:
- `<h2>${a?'Adını ve ülkeni değiştir':'Lige katıl'}</h2><form><label for="ad">Takma adın</label><input id="ad" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${kac(a)}"><label for="ulke">Ülken</label><select id="ulke">${L.ulkeler().map(([k,t])=>`<option value="${k}"${k==L.ulke()?' selected':''}>${L.bayrak(k)} ${t}</option>`).join('')}</select><button>${a?'Kaydet':'Katıl'}</button></form><p id="hata" role="alert"></p><p class="not">Takma adını, ülkeni ve puanlarını herkes görür. Soyadını ya da telefonunu yazma. İstediğin zaman ligden ayrılıp kaydını silebilirsin.</p>`;
- const f=$('kim').querySelector('form');if(f){if(duzenle)$('ad').focus();f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('hata').textContent='';try{await L.katil($('ad').value,$('ulke').value);$('ad').blur();kim();liste()}catch(x){b.disabled=false;$('hata').textContent=x.message}};return}
- $('deg').onclick=()=>kim(true);let emin=0;$('ayr').onclick=async()=>{if(!emin){emin=1;$('ayr').textContent='Kaydım silinsin, eminim';return}$('ayr').disabled=true;try{await L.ayril();kim();liste()}catch(x){$('ayr').disabled=false;$('hata').textContent=x.message}};
- yerim()}
-let yn=0;function yerim(){if(!$('yerim'))return;const n=++yn,k=alan,v=L.kay()[k];L.gonder().then(()=>v?L.sira(k,v):0).then(s=>{if(n==yn&&$('yerim'))$('yerim').innerHTML=s?`${L.tamAd(k)} liginde <b>${s}.</b> sıradasın. Rekorun <b>${L.goster(k,v)}</b>.`:`${L.tamAd(k)} oyununda henüz rekorun yok. Oyna, adın buraya gelsin.`}).catch(x=>{if(n==yn&&$('yerim'))$('yerim').textContent=x.message})}
-function sekme(){const o=L.OY.find(q=>q.k==sek);$('sek').innerHTML=L.OY.map(q=>[q.k,q.ad]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==sek}">${t}</button>`).join('');
- $('alt').hidden=!o?.alt;$('alt').innerHTML=(o?.alt||[]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==alan}">${t}</button>`).join('')}
-$('sek').onclick=e=>{const b=e.target.closest('button');if(!b)return;sek=b.dataset.k;alan=L.OY.find(q=>q.k==sek)?.alt?.[0][0]||sek;const x=$('sek').scrollLeft;sekme();$('sek').scrollLeft=x;$('sek').querySelector('[aria-pressed=true]').scrollIntoView({inline:'nearest',block:'nearest'});liste();yerim()};
-$('alt').onclick=e=>{const b=e.target.closest('button');if(b){alan=b.dataset.k;sekme();liste();yerim()}};
-async function liste(){const n=++no,t=$('tablo');t.innerHTML='<p>Sıralama geliyor…</p>';let l;try{l=await L.liste(alan);if(n!=no)return}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=liste}return}
- const ben=L.ad()&&L.ben(),d=q=>L.goster(alan,q.r[alan]);let s=0,e=null;const H=l.map((q,i)=>{const v=q.r[alan];if(v!==e){s=i+1;e=v}return`<li class="${s<4?'m'+s:''}${q.id==ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}</span><b>${d(q)}</b></li>`});
- const r=L.kay();if(ben&&!l.some(q=>q.id==ben)&&r[alan])H.push(`<li class="ben ara"><i>…</i><span><em class="by">${L.bayrak(L.ulke())}</em>${kac(L.ad())}</span><b>${L.goster(alan,r[alan])}</b></li>`);
- t.innerHTML=l.length?`<ol>${H.join('')}</ol>`:'<p>Burada henüz kimse yok. İlk rekor senin olabilir!</p>'}
+const resim=i=>`<img src="../resim/${L.RUT[i][3]}.webp" alt="">`;
+function kim(duzenle){const a=L.ad();document.querySelector('main').classList.toggle('uye',!!a);
+ if(a&&!duzenle){$('kim').innerHTML=`<h2>Hesabın</h2><p><em class="by">${L.bayrak(L.ulke())}</em><b>${kac(a)}</b></p><div class="alt2"><button type="button" id="deg">Adı ve ülkeyi değiştir</button><button type="button" id="ayr">Ligden ayrıl</button></div><p id="hata" role="alert"></p>`;
+  $('deg').onclick=()=>kim(true);let z=0;const b=$('ayr');b.onclick=async()=>{if(!z){b.textContent='Kaydım silinsin, eminim';b.className='sil';z=setTimeout(()=>{z=0;b.textContent='Ligden ayrıl';b.className=''},5000);return}clearTimeout(z);b.disabled=true;try{await L.ayril();kim();hepsi();scrollTo(0,0)}catch(x){z=0;b.disabled=false;b.textContent='Ligden ayrıl';b.className='';$('hata').textContent=x.message}};return}
+ $('kim').innerHTML=`<h2>${a?'Adını ve ülkeni değiştir':'Lige katıl'}</h2><form><label for="ad">Takma adın</label><input id="ad" maxlength="16" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" value="${kac(a)}"><label for="ulke">Ülken</label><select id="ulke">${L.ulkeler().map(([k,t])=>`<option value="${k}"${k==L.ulke()?' selected':''}>${L.bayrak(k)} ${t}</option>`).join('')}</select><button>${a?'Kaydet':'Katıl'}</button>${a?'<button type="button" class="vaz">Vazgeç</button>':''}</form><p id="hata" role="alert"></p><p class="not" style="margin-top:10px">Takma adını, ülkeni ve puanlarını herkes görür. Soyadını ya da telefonunu yazma. İstediğin zaman ligden ayrılıp kaydını silebilirsin.</p>`;
+ const f=$('kim').querySelector('form');if(a)f.querySelector('.vaz').onclick=()=>kim();
+ f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('hata').textContent='';try{await L.katil($('ad').value,$('ulke').value);$('ad').blur();kim();hepsi();$('ana').scrollIntoView({block:'start'})}catch(x){b.disabled=false;$('hata').textContent=x.message}}}
+function merdiven(s){const r=s?L.rut(s):-1;$('merdiven').innerHTML=L.RUT.map((q,i)=>`<li class="r${i}${i==r?' benim':''}">${resim(i)}<span>${q[1]}${i==r?'<small>Sen buradasın</small>':''}</span><b>${L.rutAra(i)}</b></li>`).join('')}
+// oyuncunun sırası ve rütbesi
+async function yerim(){const n=++yn,k=alan,v=L.kay()[k],e=$('sen');merdiven();e.hidden=!L.ad();if(!L.ad())return;if(!v){e.innerHTML=`<p>${L.tamAd(k)} oyununda henüz rekorun yok. Oyna, rütbeni al!</p>`;L.gonder().catch(()=>{});return}
+ e.innerHTML='<p>Sıran hesaplanıyor…</p>';try{await L.gonder();const s=await L.sira(k,v);if(n!=yn)return;const r=L.rut(s);e.innerHTML=`${resim(r)}<div><strong>${L.RUT[r][2]}</strong><small>${L.tamAd(k)} rekorun: ${L.goster(k,v)}</small></div><b>${s}.</b>`;merdiven(s)}catch(x){if(n==yn)e.innerHTML=`<p>${kac(x.message)}</p>`}}
+function sekme(){const o=L.OY.find(q=>q.k==sek);$('sek').innerHTML=L.OY.map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${q.k==sek}">${q.ad}</button>`).join('');
+ $('alt').hidden=!o.alt;$('alt').innerHTML=(o.alt||[]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==alan}">${t}</button>`).join('');$('oyna').href=L.yol(sek)}
+const gor=()=>{const s=$('sek'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=b.offsetLeft-s.offsetLeft-16};
+$('sek').onclick=e=>{const b=e.target.closest('button');if(!b)return;sek=b.dataset.k;alan=L.OY.find(q=>q.k==sek).alt?.[0][0]||sek;sekme();gor();hepsi()};
+$('alt').onclick=e=>{const b=e.target.closest('button');if(b){alan=b.dataset.k;sekme();hepsi()}};
+function ciz(){const ben=L.ad()&&L.ben();let s=0,e=null,r=-1;$('tablo').innerHTML=l.length?'<ol>'+l.map((q,i)=>{const v=q.r[alan];if(v!==e){s=i+1;e=v}const y=L.rut(s);let h='';if(y!=r){r=y;h=`<li class="bas r${y}">${resim(y)}<span>${L.RUT[y][1]}</span><b>${L.rutAra(y)}</b></li>`}
+ return h+`<li class="${s<4?'m'+s:''}${q.id==ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}</span><b>${L.goster(alan,v)}</b></li>`}).join('')+'</ol>':'<p>Burada henüz kimse yok. İlk Burrito Kralı sen olabilirsin!</p>'}
+async function liste(){const n=++no,t=$('tablo');$('daha').hidden=true;t.innerHTML='<p>Sıralama geliyor…</p>';try{const y=await L.liste(alan,SAYFA);if(n!=no)return;l=y;ciz();$('daha').hidden=y.length<SAYFA}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=hepsi}}}
+$('daha').onclick=async()=>{const n=no,b=$('daha');b.disabled=true;try{const y=await L.liste(alan,SAYFA,l.length);if(n!=no)return;const v=new Set(l.map(q=>q.id));l=[...l,...y.filter(q=>!v.has(q.id))];ciz();b.hidden=y.length<SAYFA}catch(x){b.textContent='Gelmedi, yeniden dene'}finally{b.disabled=false}};
+// önce kendi puanı gitsin, liste onunla gelsin
+async function hepsi(){$('tablo').innerHTML='<p>Sıralama geliyor…</p>';const n=++no;yerim();try{await L.gonder()}catch{}if(n==no)liste()}
 {const r=L.kay();$('rek').innerHTML='<h2>Rekorların</h2><ol>'+L.OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]).map(k=>`<li><span>${L.tamAd(k)}</span><b>${r[k]?L.goster(k,r[k]):'Henüz yok'}</b></li>`).join('')+'</ol><p class="not" style="margin:12px 0 0">Yalnız en iyi sonucun sayılır. Gizli Eşyalar’da en kısa süre, Eşini Bul’da en az hamle öne geçer.</p>'}
-if(L.acik){sekme();$('sek').querySelector('[aria-pressed=true]').scrollIntoView({inline:'nearest',block:'nearest'});kim();liste()}else $('tablo').innerHTML='<p>Lig henüz açılmadı.</p>'}
+if(L.acik){sekme();gor();kim();hepsi()}else $('tablo').innerHTML='<p>Lig henüz açılmadı.</p>'}
 </script></body></html>
