@@ -22,11 +22,11 @@ button:active,.dugme:active{transform:translateY(2px)}
 #kart p{margin:0 0 14px;text-wrap:pretty}
 #kart .res{height:112px;display:flex;justify-content:center;align-items:flex-end;gap:4px;margin-bottom:10px}
 #kart .res img{height:100%;max-width:33%;object-fit:contain}
-#kart .res img[src*=yuz]{border-radius:50%;background:#ffe9bd;aspect-ratio:1}
+#kart .res img[src*=yuz]{border-radius:50%;background:#ffe9bd;object-fit:cover;height:auto;aspect-ratio:1;width:min(32%,var(--yb,104px));align-self:center}
 #kart .puan{font:800 60px/1 'Baloo 2',Nunito,sans-serif;color:#fff;margin:4px 0;font-variant-numeric:tabular-nums}
 #kart .tus{display:flex;flex-direction:column;gap:8px}
 /* oyun sonu kartı: skor + o oyunun sıralaması */
-#kart.bit .res{height:64px;margin-bottom:6px}#kart.bit .puan{font-size:44px}#kart.bit p{margin-bottom:8px}
+#kart.bit .res{--yb:64px;height:64px;margin-bottom:6px}#kart.bit .puan{font-size:44px}#kart.bit p{margin-bottom:8px}
 #kart .ligs{font-size:15px;color:#ffe9bd}#kart .ligs b{color:#ffd05a}
 .ligl{list-style:none;margin:0 0 14px;padding:4px;background:var(--koyu);border-radius:14px;text-align:left}
 .ligl:empty{display:none}
@@ -39,7 +39,7 @@ button:active,.dugme:active{transform:translateY(2px)}
 #kart .iki{display:flex;gap:8px}#kart .iki>*{flex:1 1 auto;padding:0 8px;font-size:15px}
 @media(max-height:700px){#kart.bit .res{display:none}}
 #kart .ikinci{background:#6b3a78;color:var(--bone)}
-@media(max-height:430px){#perde{padding:8px}#kart{width:min(620px,100%);padding:12px 18px}#kart .res{height:70px;margin-bottom:4px}#kart h1{font-size:25px}#kart p{margin-bottom:8px;font-size:15px}#kart .puan{font-size:40px}#kart .tus{flex-direction:row}#kart .tus>*{flex:1;min-height:44px}}
+@media(max-height:430px){#perde{padding:8px}#kart{width:min(620px,100%);padding:12px 18px}#kart .res{--yb:70px;height:70px;margin-bottom:4px}#kart h1{font-size:25px}#kart p{margin-bottom:8px;font-size:15px}#kart .puan{font-size:40px}#kart .tus{flex-direction:row}#kart .tus>*{flex:1;min-height:44px}}
 @media(max-height:430px) and (min-width:560px){#kart.bit{display:grid;grid-template-columns:1fr 1.25fr;column-gap:18px;align-items:center;width:min(680px,100%)}#kart.bit>*{grid-column:1}#kart.bit .ligl{grid-column:2;grid-row:1/6;margin:0}#kart.bit .tus{grid-column:1/-1;margin-top:10px}#kart.bit .iki{flex:2 1 auto}#kart.bit .tus>*{padding:0 8px;font-size:14px}#kart.bit .iki>*{font-size:14px;min-height:44px}}
 /* duraklat */
 #ust #dur{padding:0 12px}
