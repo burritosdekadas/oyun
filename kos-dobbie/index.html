@@ -54,7 +54,7 @@ const T=O.tuval((dt,t)=>{if(!T)return;const{x,W,H}=T;s=Math.min(W/500,H/490);VW=
  for(const q of D.p){q.t+=dt;const a=Math.max(0,1-q.t/.9);x.globalAlpha=a;if(q.y0){x.fillStyle='#fff6b0';for(let i=0;i<8;i++){const c=i*.785,r=20+q.t*90;x.beginPath();x.arc(q.x+Math.cos(c)*r,q.y0+Math.sin(c)*r,5*a,0,7);x.fill()}}O.yazi(x,q.s,q.x,q.y-q.t*50,q.b||22,q.r)}x.globalAlpha=1;D.p=D.p.filter(q=>q.t<.9);
  // konfeti ve yol çizgisi
  if(D.var)for(let i=0;i<46;i++){const v=D.var*(170+(i*53)%150)-(i*71%260);if(v<0)continue;x.save();x.translate(mod(i*97+Math.sin(t*3+i)*18,VW),v);x.rotate(t*4+i);x.fillStyle=['#ffd05a','#ff5b7d','#2fd08a','#3fb4ff','#fff'][i%5];x.fillRect(-6,-4,12,8);x.restore()}
- if(D.oyun){const a=VW*.14,b=VW*.86,Y=VH-24,X=a+(b-a)*Math.min(1,D.yol/SON);x.lineCap='round';x.strokeStyle='#3b1645cc';x.lineWidth=13;x.beginPath();x.moveTo(a,Y);x.lineTo(b,Y);x.stroke();x.strokeStyle='#ffd05a';x.lineWidth=7;x.beginPath();x.moveTo(a,Y);x.lineTo(X,Y);x.stroke();x.drawImage(R.kale,b-14,Y-32,48,48);x.drawImage(R['yuz-dobbie'],X-18,Y-20,36,36)}
+ if(D.oyun){const a=VW*.14,b=VW*.86,Y=VH-24,X=a+(b-a)*Math.min(1,D.yol/SON);x.lineCap='round';x.strokeStyle='#3b1645cc';x.lineWidth=13;x.beginPath();x.moveTo(a,Y);x.lineTo(b,Y);x.stroke();x.strokeStyle='#ffd05a';x.lineWidth=7;x.beginPath();x.moveTo(a,Y);x.lineTo(X,Y);x.stroke();x.drawImage(R.kale,b-14,Y-32,48,48);x.save();x.beginPath();x.arc(X,Y-4,18,0,7);x.fillStyle='#ffe9bd';x.fill();x.save();x.clip();x.drawImage(R['yuz-dobbie'],X-18,Y-22,36,36);x.restore();x.lineWidth=3;x.strokeStyle='#3b1645';x.stroke();x.restore()}
  if(D.oyun&&D.yol<700)O.yazi(x,'Zıplamak için dokun',VW/2,VH*.36,28);
  x.restore()});
 const puan=()=>(D.yol/50|0)+D.taco*10+D.ek;
