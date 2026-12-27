@@ -9,11 +9,12 @@ body{background:#e9a466 url(../resim/col.webp) center bottom/cover}
 .k .arka{background:url(../resim/kurukafa.webp) center/auto 88% no-repeat,radial-gradient(circle,#ee4c8c,#b81a5e);border:4px solid #ffd05a}
 .k .on{background:#ffe9bd;transform:rotateY(180deg);flex-direction:column;font:800 13px/1 Nunito,sans-serif;color:#33113d}
 .k .on img{flex:1;min-height:0;width:100%;object-fit:contain;object-position:center bottom}
+.k .on img[src*=yuz]{object-fit:cover}
 .k .on em{font-style:normal;padding:5px 2px;width:100%;text-align:center;background:#fff;white-space:nowrap}
 .k.buldu .on{background:#9fe0c0;outline:4px solid #0f8f8a;outline-offset:-4px}
-#masa.sik{--ar:6px}#masa.sik .k,#masa.sik .k i{border-radius:10px}#masa.sik .on{font-size:clamp(9.5px,calc(var(--w)*.15),13px)}#masa.sik .on em{padding:3px 1px}
+#masa.sik{--ar:6px}#masa.sik .k,#masa.sik .k i{border-radius:10px}#masa.sik .on{font-size:clamp(7.5px,calc(var(--w)*.15),13px)}#masa.sik .on em{padding:3px 1px}
 .k.buldu{animation:zip .45s}@keyframes zip{40%{transform:scale(1.12) rotate(3deg)}}
-@media(prefers-reduced-motion:reduce){.k span{transition:none}#masa.sik{--ar:6px}#masa.sik .k,#masa.sik .k i{border-radius:10px}#masa.sik .on{font-size:clamp(9.5px,calc(var(--w)*.15),13px)}#masa.sik .on em{padding:3px 1px}
+@media(prefers-reduced-motion:reduce){.k span{transition:none}#masa.sik{--ar:6px}#masa.sik .k,#masa.sik .k i{border-radius:10px}#masa.sik .on{font-size:clamp(7.5px,calc(var(--w)*.15),13px)}#masa.sik .on em{padding:3px 1px}
 .k.buldu{animation:none}}
 </style></head><body><main id="masa"></main>
 <script src="../ortak.js"></script>
