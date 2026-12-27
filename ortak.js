@@ -1,12 +1,12 @@
-// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
+// ekran yönü (Efe Mert, 26.12.2026): 27.12.2026: bütün sayfalar telefonla birlikte döner. "Ekran dönmesi" tuşu olduğu yönde sabitler, seçim her sayfada hatırlanır (dk-tel-yon)
 const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
- let is='';try{is=localStorage.getItem('dk-yon')||''}catch(e){}
- const kur=async()=>{if(!olur)return false;const h=is||(app?'portrait':'');try{if(h)await o.lock(h);else o.unlock();return true}catch(e){return false}};
+ let is='any';try{is=localStorage.getItem('dk-tel-yon')||'any'}catch(e){}
+ const kur=async()=>{if(!olur)return false;try{await o.lock(is);return true}catch(e){return false}};
  // telefon kilidi yalnız tam ekranda kabul ediyorsa ilk dokunuşta tam ekrana geçilir
  const tam=async()=>{const e=document.documentElement;if(!document.fullscreenElement&&e.requestFullscreen)try{await e.requestFullscreen()}catch(x){}return kur()};
- const sec=async y=>{is=y;try{localStorage.setItem('dk-yon',y)}catch(e){}return await kur()||tam()};
- if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-yon')||''}catch(x){}kur()}})}
- return{app:olur&&app,kur,sec}})();
+ const sec=async y=>{is=y;try{localStorage.setItem('dk-tel-yon',y)}catch(e){}return await kur()||tam()};
+ if(olur){kur().then(k=>{if(!k&&app)addEventListener('pointerup',tam,{once:true})});addEventListener('pageshow',e=>{if(e.persisted){try{is=localStorage.getItem('dk-tel-yon')||'any'}catch(x){}kur()}})}
+ return{app:olur&&app,kur,sec,doner:()=>is=='any'}})();
 // uygulamadan çıkış (Efe Mert, 26.12.2026): Android sayfanın uygulamayı kapatmasına yalnız geri geçmişi boşsa izin verir. Simgeden açılınca sayfalar geçmiş biriktirmeden değişir; telefonun geri tuşu oyundan menüye döndürür, menüde uygulamayı kapatır
 window.GIT=u=>{location.href=u};
 (()=>{const m=document.querySelector('link[rel=manifest]'),uyg=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;if(!m||!uyg||!window.CloseWatcher||!matchMedia('(pointer:coarse)').matches)return;
@@ -14,7 +14,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-46',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-47',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;

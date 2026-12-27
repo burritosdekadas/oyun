@@ -1107,7 +1107,7 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Kodun geçerli olduğunu göstermek için internete bağlan.","Connect to the internet to show that your code is valid."],
 ["Kaydediliyor…","Saving…"],
 ["Süper Gustavo","Super Gustavo"],
-["Ölüm Valisi gizli tarifi çaldı!","The Death Governor stole the secret recipe!"],
+["Ölüm Valisi gizli tarifi çaldı!","The Governor of Death stole the secret recipe!"],
 ["Köyü geç, çanı çal.","Cross the village and ring the bell."],
 ["Zıpla tuşuna uzun basarsan daha yükseğe zıplarsın.","Hold the jump button to jump higher."],
 ["İskeletlerin üstüne zıpla, kaktüslere değme.","Jump on the skeletons, don\u0027t touch the cacti."],
@@ -1147,14 +1147,27 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Kale 1000, yol {}, hız {}, kalan canlar {} puan verdi.","Points: castle 1000, road {}, speed {}, lives left {}."],
 ["Yol {}, kalan canlar {} puan verdi.","Points: road {}, lives left {}."],
 ["Kaleye giden yolun yüzde {} kadarını geçtin. Yol {} puan verdi.","You covered {} percent of the way to the castle. Road points: {}."],
-["Ölüm Valisi gizli tarifi çaldı! Köyü ve çölü geç, kaleye ulaş.","The Death Governor stole the secret recipe! Cross the village and the desert, and reach the castle."],
+["Ölüm Valisi gizli tarifi çaldı! Köyü ve çölü geç, kaleye ulaş.","The Governor of Death stole the secret recipe! Cross the village and the desert, and reach the castle."],
 ["Kaktüs Çölü, köyü geçince açılır.","Cactus Desert unlocks once you cross the village."],
 ["Ülkeyi değiştir","Change country"],
 ["Ülkeni değiştir","Change your country"],
 ["Bu telefon bu ada kayıtlı, ad değişmez.","This phone is registered to this name. The name can\u0027t be changed."],
 ["Her telefondan tek kişi katılır. Adın sonra değişmez, doğru yaz.","One person per phone. Your name can\u0027t be changed later, so type it carefully."],
 ["Bu telefon lige {} adıyla kayıtlı. Her telefondan tek kişi katılabilir.","This phone is already in the league as {}. Only one person per phone can join."],
-["Bu ad ligde var. Bu sensen oyunu ilk katıldığın yerden aç, değilsen sonuna sayı eklemeden başka bir ad seç.","That name is already in the league. If it\u0027s you, open the game where you first joined. If not, choose a different name, not the same one with a number."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Bu ad ligde var. Bu sensen oyunu ilk katıldığın yerden aç, değilsen sonuna sayı eklemeden başka bir ad seç.","That name is already in the league. If it\u0027s you, open the game where you first joined. If not, choose a different name, not the same one with a number."],
+["İskelet Kalesi","Skeleton Castle"],
+["Gizli tarif kurtarıldı!","The secret recipe is saved!"],
+["Gizli tarifi vermem!","You can\u0027t have the secret recipe!"],
+["Ölüm Valisi yenildi! +1000","Governor of Death defeated! +1000"],
+["Acı salsaya düşme!","Don\u0027t fall into the hot salsa!"],
+["Başının üstüne zıpla!","Jump on his head!"],
+["Kale 1000, yol 500, hız {} puan verdi.","Points: castle 1000, road 500, speed {}."],
+["Ölüm Valisi 1000, yol {}, hız {}, kalan canlar {} puan verdi.","Points: Governor of Death 1000, road {}, speed {}, lives left {}."],
+["Kalenin yüzde {} kadarını geçtin. Yol {} puan verdi.","You covered {} percent of the castle. Road points: {}."],
+["Sıradaki bölüm: İskelet Kalesi","Next level: Skeleton Castle"],
+["Bölüm seç","Choose level"],
+["Ölüm Valisi gizli tarifi çaldı! Köyü ve çölü geç, kaleye gir, onu yen.","The Governor of Death stole the secret recipe! Cross the village and the desert, enter the castle and defeat him."],
+["İskelet Kalesi, çölü geçince açılır.","Skeleton Castle unlocks once you cross the desert."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
