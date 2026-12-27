@@ -14,7 +14,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-42',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-43',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -48,7 +48,7 @@ const O=(()=>{
  const kart=(h,tuslar)=>{basladi=true;dur=false;el('say')?.remove();document.getElementById('perde')?.remove();const p=document.createElement('div');p.id='perde';p.innerHTML=`<div id="kart" role="dialog" aria-modal="true">${h}<div class="tus"></div></div>`;const t=p.querySelector('.tus');tuslar.forEach(([y,f],i)=>{const b=document.createElement(typeof f=='string'?'a':'button');b.textContent=y;b.className='dugme'+(i&&typeof f=='string'?' ikinci':'');if(typeof f=='string')b.href=f;else b.onclick=()=>{uyan();p.remove();f()};t.append(b)});document.body.append(p);t.firstChild.focus({preventScroll:true})};
  return{S,durdu:()=>dur,oku,yaz,can,kart,bilgi:h=>{bilgi.hidden=!h;if(bilgi.innerHTML!=h)bilgi.innerHTML=h},
   // büyük olan iyi (az=false) ya da küçük olan iyi (az=true); yeni rekorsa rekor:true
-  enIyi(k,v,az=false){const e=oku(k),n=e===null?null:+e,r=n===null||(az?v<n:v>n);if(r)yaz(k,v);return{rekor:r&&n!==null,en:r?v:n}},
+  enIyi(k,v,az=false){const e=oku(k),n=e===null?null:+e,r=n===null||(az?v<n:v>n);if(r)yaz(k,v);return{rekor:r&&n!==null,ilk:n===null,en:r?v:n}},
   resimler:l=>Promise.all(l.map(a=>new Promise(r=>{const i=new Image;i.onload=()=>r([a,i]);i.onerror=()=>r([a,i]);i.src=`../resim/${a}.webp`}))).then(Object.fromEntries),
   tuval(ciz){const c=document.createElement('canvas'),x=c.getContext('2d'),T={c,x,W:0,H:0};document.body.prepend(c);const b=()=>{const d=Math.min(devicePixelRatio||1,2);T.W=innerWidth;T.H=innerHeight;c.width=T.W*d;c.height=T.H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';ciz0=true};b();addEventListener('resize',b);let o=performance.now();const f=t=>{const dt=Math.min(.05,Math.max(0,(t-o)/1000));o=t;if(!dur||ciz0){ciz0=false;ciz(dur?0:dt,t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f);return T},
   // resmi alanı kaplayacak şekilde çiz, alta yaslı
@@ -63,10 +63,12 @@ const SAY=k=>{try{if(location.hostname!='burritosdekadas.github.io'||navigator.w
 const L=(()=>{
  const PROJE='game-de-kadas',ANAHTAR='AIzaSyAe6c2fjTVy7f4jXItfHIMHcWFE3HY2HlY',DENEME=false;
  const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito',i:'ucan-tek'},{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon',i:'yuz-efe'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru',i:'yuz-sofie'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie',i:'yuz-dobbie'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi',i:'yuz-marti'},{k:'usta',ad:'Burrito Ustası',b:'puan',y:'burrito-ustasi',i:'burrito'},
-  {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',i:'gizli-1',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',i:'kurukafa',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
- const ALAN=OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k);
+  {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',i:'gizli-1',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak'],['gizli3','Fiesta']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',i:'kurukafa',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
+ const ALAN=OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k),
+  // indirim yalnız zor bölümlerde (Efe Mert, 27.12.2026): Gizli Eşyalar'da Fiesta, Eşini Bul'da 28 kart; tek bölümlü oyunlar zaten gittikçe zorlaşır
+  IND=k=>!/^(gizli[0-2]|esini(12|20))$/.test(k);
  // kabul edilen aralık; firestore.rules ile aynı olmalı
- const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],usta:[1,50000],macera:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
+ const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],usta:[1,50000],macera:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],gizli3:[12,7200],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
  const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
  // aylık lig (Efe Mert, 27.12.2026): ay Türkiye saatiyle değişir ('2026-12'); firestore.rules ile aynı hesap
  const ay=()=>new Date(Date.now()+108e5).toISOString().slice(0,7),onceki=h=>{const [y,m]=h.split('-').map(Number);return m>1?y+'-'+String(m-1).padStart(2,'0'):y-1+'-12'},kalan=()=>{const [y,m]=ay().split('-').map(Number);return Date.UTC(y,m,1)-108e5-Date.now()},ayAd=h=>'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ')[h.slice(5)-1]+' '+h.slice(0,4);
@@ -142,8 +144,8 @@ const L=(()=>{
  const katil=async(a,u)=>{if(!/^[A-Z]{2}$/.test(u))u='TR';a=a.trim().replace(/\s+/g,' ');const h=adHata(a);if(h)throw hata(h);if(a!=ad()&&!await N.bos(adk(a)))throw hata('Bu takma ad alınmış, başka bir ad seç.');await N.yaz(a,kay(),u);O.yaz('lig-ad',a);O.yaz('lig-ulke',u);O.yaz('lig-giden',imza());await hgonder().catch(()=>{})};
  const ayril=async()=>{await N.sil();for(const q of ['lig-ad','lig-giden','lig-giden-h','lig-aylar'])O.yaz(q,'')};
  // geçen ayın birincisi (Efe Mert, 27.12.2026): bu ay boyunca %10 indirim. odul = kendi kodun, dogrula = kasada kontrol
- const odul1=async()=>{const h=onceki(ay()),kd=kodlar()[h];if(!acik||!ad()||!kd)return null;const q=await N.kisi(h);if(!q)return null;const s=await Promise.all(Object.keys(q.r).map(async k=>[k,await N.sira(k,q.r[k],h)])),b=s.filter(x=>x[1]==1).map(x=>x[0]);return b.length?{h,kod:kd.slice(0,4)+'-'+kd.slice(4),k:b}:null};
- const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),h=onceki(ay());if(kd.length!=8)return null;let c=null;await Promise.all(ALAN.map(async k=>{const l=await N.liste(k,20,0,h);for(const q of l)if(q.r[k]==l[0].r[k]&&q.k&&q.k==await ozet(q.id,kd))(c||={ad:q.ad,h,k:[]}).k.push(k)}));return c};
+ const odul1=async()=>{const h=onceki(ay()),kd=kodlar()[h];if(!acik||!ad()||!kd)return null;const q=await N.kisi(h);if(!q)return null;const s=await Promise.all(Object.keys(q.r).filter(IND).map(async k=>[k,await N.sira(k,q.r[k],h)])),b=s.filter(x=>x[1]==1).map(x=>x[0]);return b.length?{h,kod:kd.slice(0,4)+'-'+kd.slice(4),k:b}:null};
+ const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),h=onceki(ay());if(kd.length!=8)return null;let c=null;await Promise.all(ALAN.filter(IND).map(async k=>{const l=await N.liste(k,20,0,h);for(const q of l)if(q.r[k]==l[0].r[k]&&q.k&&q.k==await ozet(q.id,kd))(c||={ad:q.ad,h,k:[]}).k.push(k)}));return c};
  // kazanılan kodlar telefonda saklanır, Bildirimler sayfasında her zaman görünür
  const oduller=()=>{try{return JSON.parse(O.oku('oduller'))||[]}catch{return[]}},sonraki=h=>{const [y,m]=h.split('-').map(Number);return m<12?y+'-'+String(m+1).padStart(2,'0'):y+1+'-01'},gecerli=h=>{const a=sonraki(h),[y,m]=a.split('-').map(Number),[ad,yl]=ayAd(a).split(' ');return{ay:a,yazi:`1 ${ad} - ${new Date(Date.UTC(y,m,0)).getUTCDate()} ${ad} ${yl}`}};
  const odul=async()=>{const q=await odul1();if(q)O.yaz('oduller',JSON.stringify([q,...oduller().filter(x=>x.h!=q.h)].slice(0,3)));return q};
@@ -178,4 +180,4 @@ const L=(()=>{
    b.className='dugme ikinci';b.href='../lig/'+'#'+al;b.textContent=ad()?'Tüm sıralama':'Lige katıl';r.className='iki';r.append(b,t.lastChild);t.append(r);if(v)r.before(paylas(al,v));
    sonSira(al,hv,ay()).then(async q=>{o.innerHTML=satirlar(q.l);const n=tamAd(al);if(!hv){p.innerHTML=`${n}, bu ayın sıralaması. Sıraya girmek için bir puan daha yap.`;return}const b=ad()?`Bu ay <b>${q.s}.</b> sıradasın: <b>${RUT[rut(q.s)][2]}</b>`:`Bu ay <b>${q.s}.</b> olurdun. Lige katıl, adın yazılsın!`;p.innerHTML=b;if(ad()&&v){const s=await N.sira(al,v).catch(()=>0);if(s)p.innerHTML=b+`<br>Tüm zamanlarda <b>${s}.</b> sıradasın`}}).catch(()=>{o.innerHTML='';p.textContent='Lige bağlanılamadı. Rekorun saklandı, sonra kendiliğinden gönderilecek.'})}}
  {const o=OY.find(o=>location.pathname.includes('/'+o.y+'/'));if(o)SAY(o.y)}
- return{acik,DENEME,OY,sonSira,kay,lp,yol:k=>'../'+OY.find(o=>o.k==k).y+'/'+(DENEME?'index.html':''),top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,RUT,rut,rutAra,ay,onceki,ayAd,kalan,odul,oduller,gecerli,bild,dogrula,hkay,hyaz,liste:(a,n,o,h)=>N.liste(a,n,o,h),sira:(k,v,h)=>N.sira(k,v,h),ben:()=>uid}})();
+ return{acik,DENEME,OY,IND,sonSira,kay,lp,yol:k=>'../'+OY.find(o=>o.k==k).y+'/'+(DENEME?'index.html':''),top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,adHata,katil,ayril,gonder,RUT,rut,rutAra,ay,onceki,ayAd,kalan,odul,oduller,gecerli,bild,dogrula,hkay,hyaz,liste:(a,n,o,h)=>N.liste(a,n,o,h),sira:(k,v,h)=>N.sira(k,v,h),ben:()=>uid}})();
