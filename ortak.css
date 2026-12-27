@@ -47,3 +47,7 @@ button:active,.dugme:active{transform:translateY(2px)}
 #say{position:fixed;inset:0;z-index:5;display:grid;place-items:center;font:800 130px/1 'Baloo 2',Nunito,sans-serif;color:#ffd05a;-webkit-text-stroke:18px #3b1645;paint-order:stroke fill;touch-action:none}
 /* paylaş */
 #kart .pay{background:#1c7d43;color:#fff;white-space:nowrap}.pay svg{width:20px;height:20px;flex:none}@media(max-height:430px){#kart.bit .tus>*,#kart.bit .iki{flex:1 1 auto}#kart.bit .tus{gap:6px}#kart.bit .iki{gap:6px}#kart.bit .dugme{white-space:nowrap}}
+/* logo stili (Efe Mert, 27.12.2026): .oku yalnız ekran okuyucuya; .yz küçük yazıların logo renkleri (büyükler harf.js ile gerçek 3D) */
+.oku{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.yz,.yz p,.yz small,.yz b,.yz span,.yz em{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;color:#ffe08a;-webkit-text-stroke:.17em #4a1050;paint-order:stroke fill;text-shadow:0 .1em 0 #d3266f}
+button.yz,.dugme.yz{background:#b81a5c;text-shadow:0 .1em 0 #250b2e}.dilSec.yz button{font-family:'Baloo 2',Nunito,sans-serif}.dilSec.yz button[aria-pressed=true]{-webkit-text-stroke:0;text-shadow:none}
