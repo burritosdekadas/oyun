@@ -1129,7 +1129,32 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Yolun yüzde {} kadarını geçtin.","You covered {} percent of the way."],
 ["Sola git","Go left"],
 ["Sağa git","Go right"],
-["Şapkayı fırlat","Throw the hat"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Şapkayı fırlat","Throw the hat"],
+["Zıpla","Jump"],
+["Ay!","Ouch!"],
+["Kaktüs Çölü","Cactus Desert"],
+["Çölü geçtin!","You crossed the desert!"],
+["Çan {}, hız {} puan verdi.","Points: bell {}, speed {}."],
+["Sıradaki bölüm: Kaktüs Çölü","Next level: Cactus Desert"],
+["Burada bitir","Finish here"],
+["Kaktüs Çölü’nden başla","Start from Cactus Desert"],
+["Yuvarlanan çalıların üstünden atla!","Jump over the tumbleweeds!"],
+["Uçan kilime bin!","Hop on the flying rug!"],
+["Nereden başlayalım?","Where do we start?"],
+["Meksika Köyü","Mexican Village"],
+["Kaleye ulaştın! +1000","You reached the castle! +1000"],
+["Çan {}, yol 500, hız {} puan verdi.","Points: bell {}, road 500, speed {}."],
+["Kale 1000, yol {}, hız {}, kalan canlar {} puan verdi.","Points: castle 1000, road {}, speed {}, lives left {}."],
+["Yol {}, kalan canlar {} puan verdi.","Points: road {}, lives left {}."],
+["Kaleye giden yolun yüzde {} kadarını geçtin. Yol {} puan verdi.","You covered {} percent of the way to the castle. Road points: {}."],
+["Ölüm Valisi gizli tarifi çaldı! Köyü ve çölü geç, kaleye ulaş.","The Death Governor stole the secret recipe! Cross the village and the desert, and reach the castle."],
+["Kaktüs Çölü, köyü geçince açılır.","Cactus Desert unlocks once you cross the village."],
+["Ülkeyi değiştir","Change country"],
+["Ülkeni değiştir","Change your country"],
+["Bu telefon bu ada kayıtlı, ad değişmez.","This phone is registered to this name. The name can\u0027t be changed."],
+["Her telefondan tek kişi katılır. Adın sonra değişmez, doğru yaz.","One person per phone. Your name can\u0027t be changed later, so type it carefully."],
+["Bu telefon lige {} adıyla kayıtlı. Her telefondan tek kişi katılabilir.","This phone is already in the league as {}. Only one person per phone can join."],
+["Bu ad ligde var. Bu sensen oyunu ilk katıldığın yerden aç, değilsen sonuna sayı eklemeden başka bir ad seç.","That name is already in the league. If it\u0027s you, open the game where you first joined. If not, choose a different name, not the same one with a number."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
