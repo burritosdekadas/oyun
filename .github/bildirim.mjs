@@ -28,6 +28,7 @@ export const guvenli = a => { try { const u = new URL(a); return u.protocol === 
 async function calis() {
   const h = hedef(Date.now()), kalan = h - Date.now();
   if (!kim) {
+    if (h < Date.UTC(2027, 0, 15)) return console.log('İlk dönem 31 Ocak 2027 gecesi bitiyor, Aralık sonunda bildirim yok.');
     if (kalan > 5 * 60 * DK) return console.log('Bugün ayın son günü değil.');
     if (process.env.GONDERILDI === 'true') return console.log('Bu ay zaten gönderildi.');
   }
