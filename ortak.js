@@ -21,7 +21,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-49',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-50',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -57,7 +57,7 @@ const O=(()=>{
   // büyük olan iyi (az=false) ya da küçük olan iyi (az=true); yeni rekorsa rekor:true
   enIyi(k,v,az=false){const e=oku(k),n=e===null?null:+e,r=n===null||(az?v<n:v>n);if(r)yaz(k,v);return{rekor:r&&n!==null,ilk:n===null,en:r?v:n}},
   resimler:l=>Promise.all(l.map(a=>new Promise(r=>{const i=new Image;i.onload=()=>r([a,i]);i.onerror=()=>r([a,i]);i.src=`../resim/${a}.webp`}))).then(Object.fromEntries),
-  tuval(ciz){const c=document.createElement('canvas'),x=c.getContext('2d'),T={c,x,W:0,H:0};document.body.prepend(c);const b=()=>{const d=Math.min(devicePixelRatio||1,2);T.W=innerWidth;T.H=innerHeight;c.width=T.W*d;c.height=T.H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';ciz0=true};b();addEventListener('resize',b);let o=performance.now();const f=t=>{const dt=Math.min(.05,Math.max(0,(t-o)/1000));o=t;if(!dur||ciz0){ciz0=false;ciz(dur?0:dt,t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f);return T},
+  tuval(ciz){const c=document.createElement('canvas'),x=c.getContext('2d'),T={c,x,W:0,H:0};document.body.prepend(c);const b=()=>{const d=Math.min(devicePixelRatio||1,T.d||2);T.W=innerWidth;T.H=innerHeight;c.width=T.W*d;c.height=T.H*d;x.setTransform(d,0,0,d,0,0);x.imageSmoothingQuality='high';ciz0=true};b();T.ayar=b;addEventListener('resize',b);let o=performance.now();const f=t=>{const dt=Math.min(.05,Math.max(0,(t-o)/1000));o=t;if(!dur||ciz0){ciz0=false;ciz(dur?0:dt,t/1000)}requestAnimationFrame(f)};requestAnimationFrame(f);return T},
   // resmi alanı kaplayacak şekilde çiz, alta yaslı
   kapla(x,i,W,H){const k=Math.max(W/i.width,H/i.height),w=i.width*k,h=i.height*k;x.drawImage(i,(W-w)/2,H-h,w,h)},
   bayrak(x,i,W,ust){const w=Math.max(W,620),h=w*i.height/i.width;x.drawImage(i,(W-w)/2,ust,w,h)},
