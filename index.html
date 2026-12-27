@@ -80,7 +80,7 @@ a:active{transform:translateY(2px)}
 <section id="bizim"><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2>Oynarken acıktın mı?</h2><p>Alsancak, 1450 Sokak No: 18/A, İzmir</p><div><a class="dugme" href="https://burritosdekadas.com/menu/" target="_blank" rel="noopener">Menümüze bak</a><a class="dugme" href="https://www.instagram.com/burritosdekadas/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.500"/><circle cx="12" cy="12" r="3.600"/><path d="M16.500 7.500h.01"/></svg>Instagram</a><a class="dugme" href="https://www.google.com/maps/dir/?api=1&amp;destination=Burritos%20De%20Kadas%20Alsancak%20%C4%B0zmir" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 10-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Yol tarifi</a></div></section>
 <button type="button" class="cev" id="simgeAlt" hidden></button><button type="button" class="cev" id="yonBtn" hidden></button>
 <button type="button" class="cik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
-<p id="surum">Sürüm 37</p>
+<p id="surum">Sürüm 38</p>
 </main>
 <div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2 id="vedaB">Görüşürüz!</h2><p></p><button type="button">Ana ekrana dön</button><button type="button" class="geri">Oyunlara geri dön</button></div></div>
 <script>// ekran yönü (Efe Mert, 26.12.2026): simgeden açılınca hep dikey; "yatay yap" seçimi bütün sayfalarda hatırlanır. Tarayıcı sekmesinde telefon nasıl tutulursa öyle
@@ -99,7 +99,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-37',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-38',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
