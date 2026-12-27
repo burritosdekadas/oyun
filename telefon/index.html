@@ -243,8 +243,8 @@ const SAY=k=>{try{if(location.hostname!='burritosdekadas.github.io'||navigator.w
 // PROJE ve ANAHTAR boşsa lig görünmez; deneme sayfasında DENEME=true olur ve örnek oyuncularla yalnız bu telefonda çalışır
 const L=(()=>{
  const PROJE='game-de-kadas',ANAHTAR='AIzaSyAe6c2fjTVy7f4jXItfHIMHcWFE3HY2HlY',DENEME=false;
- const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito'},{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi'},
-  {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
+ const OY=[{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito',i:'ucan-tek'},{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon',i:'yuz-efe'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru',i:'yuz-sofie'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie',i:'yuz-dobbie'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi',i:'yuz-marti'},
+  {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',i:'gizli-1',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',i:'kurukafa',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]}];
  const ALAN=OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k);
  // kabul edilen aralık; firestore.rules ile aynı olmalı
  const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],macera:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
@@ -1498,7 +1498,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-36',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-37',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
