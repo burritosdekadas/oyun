@@ -1193,7 +1193,13 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Puanların yeni adınla kalır. Ülkeni de buradan değiştirebilirsin.","Your scores stay with your new name. You can change your country here too."],
 ["Her telefondan tek kişi katılır. Adını sonra düzenleyebilirsin.","One player per phone. You can edit your name later."],
 ["Bu ad ligde var. Sonuna sayı eklemeden başka bir ad seç.","That name is already in the league. Pick a different one, not the same name with a number."],
-["Kaydediliyor…","Saving…"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Kaydediliyor…","Saving…"],
+["Pinyataya alttan kafa at","Hit the piñata from below"],
+["İskeletin üstüne zıpla","Jump on the skeleton"],
+["Kaktüse değme","Don\u0027t touch the cactus"],
+["Valiyi yen, tarifi al","Beat him, get the recipe"],
+["Tuşa uzun bas, daha yükseğe zıpla!","Hold the button to jump higher!"],
+["Şimdi telefonun geri tuşuna bas, oyun kapanır.","Now press your phone\u0027s back button and the game will close."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
