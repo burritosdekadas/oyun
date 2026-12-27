@@ -55,6 +55,11 @@ ol{list-style:none;margin:0;padding:0}
 .r0{--r:#ffc93a;--y:#33113d}.r1{--r:#1d7d4f;--y:#fff}.r2{--r:#ff9d1c;--y:#33113d}.r3{--r:#c42b2b;--y:#fff}.r4{--r:#b7cf5a;--y:#26310a}.r5{--r:#e2745f;--y:#33113d}
 #merdiven{display:grid;gap:6px}#merdiven li.benim{outline:3px solid #fff;outline-offset:-3px}
 #merdiven small{display:block;font:800 13px/1.2 Nunito,sans-serif}
+/* bütün oyunlar bir arada: kart kart ilk beş (Efe Mert, 27.12.2026) */
+.oyk{background:var(--koyu);border-radius:18px;padding:12px;margin:0 0 14px}.oyk:last-child{margin:0}
+.oyk header{display:flex;align-items:center;gap:12px}.oyk header img{width:56px;height:56px;object-fit:contain;border-radius:14px;flex:none}.oyk h3{flex:1;margin:0;font:800 23px/1.05 'Baloo 2',Nunito,sans-serif;color:#ffd05a}.oyk .dugme{min-height:44px;font-size:15px;padding:0 16px}
+.oyk h4{margin:12px 0 2px;font:800 16px/1.2 Nunito,sans-serif;color:#ffb866}.oyk ol{margin-top:6px}.oyk h4+ol{margin-top:0}.oyk .bosl{display:block!important;min-height:0!important;padding:8px 4px!important;border:0!important;color:#e2c9d8}
+.oyk header img[src*=gizli]{object-fit:cover}@media(max-width:360px){#tablo .oyk li{grid-template-columns:34px 1fr auto;gap:6px;padding-right:2px;font-size:15px}.oyk .by{margin-right:5px}.oyk header{gap:9px}.oyk h3{font-size:20px}section{padding:12px}}.oyk .tum{width:100%;min-height:44px;margin-top:8px;font-size:15px;background:#5a2c69;color:var(--bone)}
 #daha{width:100%;margin-top:12px;background:#6b3a78;color:var(--bone)}
 #rek li{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;border-bottom:1px solid #6b3a78;font-weight:700}#rek li:last-child{border:0}
 .alt2{display:flex;gap:8px;flex-wrap:wrap}.alt2 button,form .vaz{background:#6b3a78;color:var(--bone);font-size:15px;min-height:44px}
@@ -73,8 +78,8 @@ ol{list-style:none;margin:0;padding:0}
 <nav id="cubuk"><a class="dugme" id="oyna">Oyna</a><a class="dugme" href="../">Ana menüye dön</a></nav>
 <script src="../ortak.js"></script>
 <script>
-{const $=i=>document.getElementById(i),kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SAYFA=100,ilk=location.hash.slice(1),io=L.OY.find(o=>o.k==ilk||o.alt?.some(a=>a[0]==ilk))||L.OY[0];
-let siram=null,sek=io.k,alan=io.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0,yn=0,gn=0,l=[],hf=1;const H=()=>hf?L.ay():0;
+{const $=i=>document.getElementById(i),kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),SAYFA=100,ilk=location.hash.slice(1),io=L.OY.find(o=>o.k==ilk||o.alt?.some(a=>a[0]==ilk)),HEP='hepsi';
+let siram=null,sek=io?io.k:HEP,alan=io?.alt?(io.alt.find(a=>a[0]==ilk)||io.alt[0])[0]:sek,no=0,yn=0,gn=0,l=[],hf=1;const H=()=>hf?L.ay():0;
 $('den').hidden=!L.DENEME;
 const resim=i=>`<img src="../resim/${L.RUT[i][3]}.webp" alt="">`;
 function kim(duzenle){const a=L.ad();document.querySelector('main').classList.toggle('uye',!!a);
@@ -85,22 +90,29 @@ function kim(duzenle){const a=L.ad();document.querySelector('main').classList.to
  f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;$('hata').textContent='';try{await L.katil($('ad').value,$('ulke').value);$('ad').blur();kim();hepsi();$('ana').scrollIntoView({block:'start'})}catch(x){b.disabled=false;$('hata').textContent=x.message}}}
 function merdiven(s){const r=s?L.rut(s):-1;$('merdiven').innerHTML=L.RUT.map((q,i)=>`<li class="r${i}${i==r?' benim':''}">${resim(i)}<span>${q[1]}${i==r?'<small>Sen buradasın</small>':''}</span><b>${L.rutAra(i)}</b></li>`).join('')}
 // oyuncunun sırası ve rütbesi
-async function yerim(){siram=null;const n=++yn,k=alan,h=H(),v=(h?L.hkay():L.kay())[k],e=$('sen');merdiven();e.hidden=!L.ad();if(!L.ad())return;if(!v){e.innerHTML=`<p>${L.tamAd(k)} oyununda ${h?"bu ay puanın":"henüz rekorun"} yok. Oyna, rütbeni al!</p>`;L.gonder().catch(()=>{});return}
+async function yerim(){siram=null;const n=++yn,k=alan,h=H(),v=(h?L.hkay():L.kay())[k],e=$('sen');merdiven();e.hidden=!L.ad()||sek==HEP;if(e.hidden)return;if(!v){e.innerHTML=`<p>${L.tamAd(k)} oyununda ${h?"bu ay puanın":"henüz rekorun"} yok. Oyna, rütbeni al!</p>`;L.gonder().catch(()=>{});return}
  e.innerHTML='<p>Sıran hesaplanıyor…</p>';try{await L.gonder();const s=await L.sira(k,v,h);if(n!=yn)return;const r=L.rut(s);e.innerHTML=`${resim(r)}<div><strong>${L.RUT[r][2]}</strong><small>${L.tamAd(k)}, ${h?"bu ayki en iyin":"rekorun"}: ${L.goster(k,v)}</small></div><b>${s}.</b><button type="button">Listede yerimi göster</button>`;e.querySelector('button').onclick=()=>$('tablo').querySelector('.ben')?.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});merdiven(s);siram={k,h,s,v};if(l.length&&!l.some(q=>q.id==L.ben()))ciz()}catch(x){if(n==yn)e.innerHTML=`<p>${kac(x.message)}</p>`}}
-function sekme(){const o=L.OY.find(q=>q.k==sek);$('sek').innerHTML=L.OY.map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${q.k==sek}">${q.ad}</button>`).join('');
- $('alt').hidden=!o.alt;$('alt').innerHTML=(o.alt||[]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==alan}">${t}</button>`).join('');$('oyna').href=L.yol(sek)}
+function sekme(){const o=L.OY.find(q=>q.k==sek);$('sek').innerHTML=[{k:HEP,ad:'Bütün oyunlar'},...L.OY].map(q=>`<button type="button" data-k="${q.k}" aria-pressed="${q.k==sek}">${q.ad}</button>`).join('');
+ $('alt').hidden=!o?.alt;$('alt').innerHTML=(o?.alt||[]).map(([k,t])=>`<button type="button" data-k="${k}" aria-pressed="${k==alan}">${t}</button>`).join('');$('oyna').hidden=!o;if(o)$('oyna').href=L.yol(sek)}
 const gor=()=>{const s=$('sek'),b=s.querySelector('[aria-pressed=true]');s.scrollLeft=b.offsetLeft-s.offsetLeft-16};
-$('sek').onclick=e=>{const b=e.target.closest('button');if(!b)return;sek=b.dataset.k;alan=L.OY.find(q=>q.k==sek).alt?.[0][0]||sek;sekme();gor();hepsi()};
+$('sek').onclick=e=>{const b=e.target.closest('button');if(!b)return;sek=b.dataset.k;alan=L.OY.find(q=>q.k==sek)?.alt?.[0][0]||sek;sekme();gor();hepsi()};
 $('alt').onclick=e=>{const b=e.target.closest('button');if(b){alan=b.dataset.k;sekme();hepsi()}};
-const satir=(q,s,ben)=>`<li class="${s<4?'m'+s:''}${ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}${ben?'<small class="etk">Sen</small>':''}</span><b>${L.goster(alan,q.r[alan])}</b></li>`;
+const satir=(q,s,ben,k=alan,p='')=>`<li class="${s<4?'m'+s:''}${ben?' ben':''}"><i>${s}</i><span>${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}${ben?'<small class="etk">Sen</small>':''}</span><b>${L.goster(k,q.r[k])}${p}</b></li>`;
+// bütün oyunlar: her oyunun ilk beşi, dışarıda kaldıysa oyuncunun kendi satırı
+function genel(){const n=++no,h=H(),ben=L.ad()&&L.ben(),r=h?L.hkay():L.kay(),t=$('tablo');l=[];$('daha').hidden=true;t.innerHTML=L.OY.map(o=>`<article class="oyk"><header><img src="../resim/${o.i}.webp" alt=""><h3>${o.ad}</h3><a class="dugme" href="${L.yol(o.k)}" aria-label="${o.ad} oyna">Oyna</a></header>${(o.alt||[[o.k]]).map(([k,b])=>`<div data-k="${k}">${b?`<h4>${b}</h4>`:''}<ol><li class="bosl">Sıralama geliyor…</li></ol></div>`).join('')}</article>`).join('');
+ for(const d of t.querySelectorAll('[data-k]'))doldur(d);
+ async function doldur(d){const k=d.dataset.k,o=d.querySelector('ol'),p=/^(gizli|esini)/.test(k)?'':' puan';d.querySelector('.tum')?.remove();const tus=(y,f)=>{const b=document.createElement('button');b.type='button';b.className='tum';b.textContent=y;b.onclick=f;d.append(b)};
+  try{const y=await L.liste(k,5,0,h);let s=0,e=null;let m=y.map((q,i)=>{if(q.r[k]!==e){s=i+1;e=q.r[k]}return satir(q,s,q.id==ben,k,p)}).join('');if(ben&&r[k]&&!y.some(q=>q.id==ben))m+='<li class="ara">Senin yerin</li>'+satir({ad:L.ad(),u:L.ulke(),r},await L.sira(k,r[k],h),true,k,p);
+   if(n!=no)return;o.innerHTML=m||'<li class="bosl">Henüz kimse yok, ilk sen ol!</li>';if(y.length==5)tus('Sıralamanın tamamı',()=>{sek=L.OY.find(q=>q.k==k||q.alt?.some(a=>a[0]==k)).k;alan=k;sekme();gor();hepsi();$('ana').scrollIntoView({block:'start'})})}
+  catch(x){if(n!=no)return;o.innerHTML=`<li class="bosl">${kac(x.message)}</li>`;tus('Yeniden dene',()=>doldur(d))}}}
 function ciz(){const ben=L.ad()&&L.ben();let s=0,e=null,r=-1;$('tablo').innerHTML=l.length?'<ol>'+l.map((q,i)=>{const v=q.r[alan];if(v!==e){s=i+1;e=v}const y=L.rut(s);let h='';if(y!=r){r=y;h=`<li class="bas r${y}">${resim(y)}<span>${L.RUT[y][1]}</span><b>${L.rutAra(y)}</b></li>`}
  return h+satir(q,s,q.id==ben)}).join('')+(ben&&siram&&siram.k==alan&&siram.h==H()&&!l.some(q=>q.id==ben)?'<li class="ara">Senin yerin</li>'+satir({ad:L.ad(),u:L.ulke(),r:{[alan]:siram.v}},siram.s,true):'')+'</ol>':'<p>'+(hf?'Bu ay henüz kimse oynamadı. ':'Burada henüz kimse yok. ')+'İlk Burrito Kralı sen olabilirsin!</p>'}
-async function liste(){const n=++no,t=$('tablo');$('daha').hidden=true;t.innerHTML='<p>Sıralama geliyor…</p>';try{const y=await L.liste(alan,SAYFA,0,H());if(n!=no)return;l=y;ciz();$('daha').hidden=y.length<SAYFA}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=hepsi}}}
+async function liste(){if(sek==HEP)return genel();const n=++no,t=$('tablo');$('daha').hidden=true;t.innerHTML='<p>Sıralama geliyor…</p>';try{const y=await L.liste(alan,SAYFA,0,H());if(n!=no)return;l=y;ciz();$('daha').hidden=y.length<SAYFA}catch(x){if(n==no){t.innerHTML=`<p>${kac(x.message)}</p><button type="button">Yeniden dene</button>`;t.querySelector('button').onclick=hepsi}}}
 $('daha').onclick=async()=>{const n=no,b=$('daha');b.disabled=true;try{const y=await L.liste(alan,SAYFA,l.length,H());if(n!=no)return;const v=new Set(l.map(q=>q.id));l=[...l,...y.filter(q=>!v.has(q.id))];ciz();b.hidden=y.length<SAYFA}catch(x){b.textContent='Gelmedi, yeniden dene'}finally{b.disabled=false}};
 // dönem: bu ay ya da tüm zamanlar
 function donem(){for(const b of $('don').children)b.setAttribute('aria-pressed',!!b.dataset.h==!!hf);const s=$('sure');s.hidden=$('vaat').hidden=!hf;if(hf){const d=Math.max(1,Math.ceil(L.kalan()/6e4)),g=d/1440|0,a=(d%1440)/60|0;s.textContent=(g?g+' gün ':'')+(!g&&a?a+' saat ':'')+(g||a?'':d+' dakika ')+'kaldı. Her ayın 1’inde yeni lig başlar.'}}
 $('don').onclick=e=>{const b=e.target.closest('button');if(b){hf=b.dataset.h?1:0;donem();hepsi()}};
-async function gecen(){const n=++gn,e=$('gecen');e.hidden=true;if(!hf)return;try{const k=alan,[q]=await L.liste(k,1,0,L.onceki(L.ay()));if(n!=gn||!q)return;e.innerHTML=`<img src="../resim/burrito.webp" alt=""><span>${L.ayAd(L.onceki(L.ay()))} birincisi: ${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}, ${L.goster(k,q.r[k])}</span>`;e.hidden=false}catch{}}
+async function gecen(){const n=++gn,e=$('gecen');e.hidden=true;if(!hf||sek==HEP)return;try{const k=alan,[q]=await L.liste(k,1,0,L.onceki(L.ay()));if(n!=gn||!q)return;e.innerHTML=`<img src="../resim/burrito.webp" alt=""><span>${L.ayAd(L.onceki(L.ay()))} birincisi: ${q.u?`<em class="by" role="img" aria-label="${kac(L.uad(q.u))}">${L.bayrak(q.u)}</em>`:''}${kac(q.ad)}, ${L.goster(k,q.r[k])}</span>`;e.hidden=false}catch{}}
 // önce kendi puanı gitsin, liste onunla gelsin
 async function hepsi(){$('tablo').innerHTML='<p>Sıralama geliyor…</p>';const n=++no;donem();lid();gecen();yerim();try{await L.gonder()}catch{}if(n==no)liste()}
 {const r=L.kay();$('rek').innerHTML='<h2>Rekorların</h2><ol>'+L.OY.flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]).map(k=>`<li><span>${L.tamAd(k)}</span><b>${r[k]?L.goster(k,r[k]):'Henüz yok'}</b></li>`).join('')+'</ol><p class="not" style="margin:12px 0 0">Yalnız en iyi sonucun sayılır. Gizli Eşyalar’da en kısa süre, Eşini Bul’da en az hamle öne geçer.</p>'}
@@ -108,5 +120,5 @@ async function hepsi(){$('tablo').innerHTML='<p>Sıralama geliyor…</p>';const 
 L.odul().then(q=>{if(!q)return;const e=$('odul');e.innerHTML=`<h2>Tebrikler, ${L.ayAd(q.h)} birincisisin!</h2><p>${q.k.map(L.tamAd).join(', ')}</p><strong>${q.kod}</strong><p>Kodu kasada göster. Kullanım tarihleri: ${L.gecerli(q.h).yazi}. Burritos de Kadas’ta %10 indirimin var.</p>`;e.hidden=false;scrollTo(0,0)}).catch(()=>{});
 // liderler: ayın son saati geri sayım; bildirim kapalıysa açmaya çağırır
 function lid(){L.bild.durum().then(d=>{const e=$('lid');e.hidden=true;if(L.kalan()<36e5){e.href='../liderler/';e.textContent='Liderler 00.00’da açıklanıyor, izle'}else if(d!='acik')e.textContent='Liderler açıklanınca haber ver';else return;e.hidden=!L.ad()&&L.kalan()>=36e5}).catch(()=>{})}
-if(L.acik){sekme();gor();kim();hepsi()}else $('tablo').innerHTML='<p>Lig henüz açılmadı.</p>'}
+if(L.acik){sekme();gor();kim();hepsi();if(ilk==HEP&&!L.ad())$('ana').scrollIntoView()}else $('tablo').innerHTML='<p>Lig henüz açılmadı.</p>'}
 </script></body></html>
