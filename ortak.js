@@ -23,7 +23,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-51',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-52',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -130,14 +130,14 @@ const L=(()=>{
  const KOK=`projects/${PROJE}/databases/(default)/documents`,FS='https://firestore.googleapis.com/v1/'+KOK;
  const yer=h=>h?'/ay/'+h:'',kol=h=>[{collectionId:h?'oyuncu':'lig'}];
  const gon=async(yol,g,kim)=>ist(FS+yol+'?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/json',...(kim?{authorization:'Bearer '+await jeton()}:{})},body:JSON.stringify(g)});
- const al=f=>({ad:guz(f.ad?.stringValue||'?',f.u?.stringValue),k:f.k?.stringValue,u:f.u?.stringValue,top:+(f.toplam?.integerValue||0),r:Object.fromEntries(Object.entries(f.r?.mapValue?.fields||{}).map(([k,v])=>[k,+v.integerValue]))});
+ const al=f=>({t:Date.parse(f.t?.timestampValue),ad:guz(f.ad?.stringValue||'?',f.u?.stringValue),k:f.k?.stringValue,u:f.u?.stringValue,top:+(f.toplam?.integerValue||0),r:Object.fromEntries(Object.entries(f.r?.mapValue?.fields||{}).map(([k,v])=>[k,+v.integerValue]))});
  const aylar=()=>(O.oku('lig-aylar')||'').split(',').filter(Boolean);
  const NET={
   async liste(alan,n=50,o=0,h=0){const q=await gon(yer(h)+':runQuery',{structuredQuery:{from:kol(h),orderBy:[{field:{fieldPath:'r.'+alan},direction:YON(alan)?'ASCENDING':'DESCENDING'}],offset:o,limit:n}});return q.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)}))},
   // bir üstteki (ust) ya da bir alttaki oyuncu
   async komsu(k,v,ust,h=0){const c=YON(k)?!ust:ust,q=await gon(yer(h)+':runQuery',{structuredQuery:{from:kol(h),where:{fieldFilter:{field:{fieldPath:'r.'+k},op:c?'GREATER_THAN':'LESS_THAN',value:{integerValue:''+v}}},orderBy:[{field:{fieldPath:'r.'+k},direction:c?'ASCENDING':'DESCENDING'}],limit:1}});const x=q.find(x=>x.document);return x&&{id:x.document.name.split('/').pop(),...al(x.document.fields)}},
   async sira(k,v,h=0){const q=await gon(yer(h)+':runAggregationQuery',{structuredAggregationQuery:{structuredQuery:{from:kol(h),where:{fieldFilter:{field:{fieldPath:'r.'+k},op:YON(k)?'LESS_THAN':'GREATER_THAN',value:{integerValue:''+v}}}},aggregations:[{alias:'n',count:{}}]}});return +q[0].result.aggregateFields.n.integerValue+1},
-  async bos(a){return!(await arl()).a.some(q=>q.id!=uid&&kok(q.ad)==kok(a))},
+  async bos(a){return!(await esler(a)).some(q=>q.id!=uid)},
   async yaz(ad,r,u){await jeton();const f={ad:{stringValue:ad},u:{stringValue:u},adk:{stringValue:adk(ad)},toplam:{integerValue:''+top(r)},r:{mapValue:{fields:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{integerValue:''+v}]))}}};await gon(':commit',{writes:[{update:{name:KOK+'/lig/'+uid,fields:f},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},1)},
   async hyaz(ad,r,u,h){await jeton();const k=await ozet(uid,kodu(h));await gon(':commit',{writes:[{update:{name:KOK+yer(h)+'/oyuncu/'+uid,fields:{ad:{stringValue:ad},u:{stringValue:u},k:{stringValue:k},r:{mapValue:{fields:Object.fromEntries(Object.entries(r).map(([k,v])=>[k,{integerValue:''+v}]))}}}},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},1)},
   async kisi(h){try{return al((await ist(FS+yer(h)+'/oyuncu/'+uid+'?key='+ANAHTAR)).fields)}catch(e){if(e.kod==404)return null;throw e}},
@@ -146,17 +146,25 @@ const L=(()=>{
   async kulYaz(h,a){await jeton();await gon(':commit',{writes:[{update:{name:KOK+`/kullanim/${h}_${a}_`+uid,fields:{}},currentDocument:{exists:false},updateTransforms:[{fieldPath:'t',setToServerValue:'REQUEST_TIME'}]}]},1)},
   async bsil(){const t=await jeton();await ist(FS+'/bildirim/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}})},
   async sil(){if(O.oku('bildirim'))await bild.kapat();const t=await jeton();for(const h of aylar())await ist(FS+yer(h)+'/oyuncu/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}});await ist(FS+'/lig/'+uid+'?key='+ANAHTAR,{method:'DELETE',headers:{authorization:'Bearer '+t}})}};
- // ilk dönemin listesi: genel ligdeki kayıtlar (dönem bitmeden yazılmışsa) + Aralık ve Ocak kayıtları, oyuncu başına en iyisi
- let arc=null;const arl=()=>{if(arc&&arc.z>Date.now())return arc.p;const cek=async(yol,c)=>(await gon(yol+':runQuery',{structuredQuery:{from:[{collectionId:c}],limit:3000}})).filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),t:Date.parse(x.document.fields.t?.timestampValue),...al(x.document.fields)}));
-  const p=Promise.all([cek('','lig'),cek(yer('2026-12'),'oyuncu'),cek(yer(AR),'oyuncu')]).then(([a,c,d])=>{const b=[...c,...d];return{a,hep:grupla(a),ar:grupla(b0(a,b))}}),b0=(a,b)=>{const m=new Map;for(const q of [...a.filter(q=>q.t<ARS),...b]){const e=m.get(q.id);if(e){e.k=q.k||e.k;e.t=Math.max(e.t||0,q.t||0);enk(e.r,q.r)}else m.set(q.id,{...q,r:{...q.r}})}return[...m.values()]},c=arc={p,z:Date.now()+2e4};p.catch(()=>{if(arc==c)arc=null});return p};
- // ilk dönem ve tüm zamanlar bu listeden, sonraki aylar sunucudan sıralı gelir
- let pcl=null;const pcListe=()=>pcl&&pcl.z>Date.now()?pcl.p:(pcl={z:Date.now()+2e4,p:gon(':runQuery',{structuredQuery:{from:[{collectionId:'pc'}],limit:3000}}).then(q=>q.filter(x=>x.document).map(x=>({id:'pc-'+x.document.name.split('/').pop(),...al(x.document.fields)}))).catch(e=>{pcl=null;throw e})}).p;
- const tam=h=>!h||h==AR,arsira=async(a,h)=>(await arl())[h?'ar':'hep'].filter(q=>q.r[a]).sort((x,y)=>YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]);
- const AY1={...NET,liste:async(a,n=50,o=0,h=0)=>{if(PC(a))return(await pcListe()).filter(q=>q.r[a]).sort((x,y)=>y.r[a]-x.r[a]).slice(o,o+n);if(tam(h))return(await arsira(a,h)).slice(o,o+n);const g=new Set;return(await NET.liste(a,n,o,h)).filter(q=>!g.has(kok(q.ad))&&g.add(kok(q.ad)))},
-  komsu:async(k,v,ust,h=0)=>{if(!tam(h))return NET.komsu(k,v,ust,h);const l=(await arsira(k,h)).filter(q=>q.r[k]!=v&&(!ad()||q.id!=uid)&&(q.r[k]>v)==(YON(k)?!ust:ust));return ust?l.pop():l[0]},
-  sira:async(k,v,h=0)=>tam(h)?(await arsira(k,h)).filter(q=>(!ad()||q.id!=uid)&&(YON(k)?q.r[k]<v:q.r[k]>v)).length+1:NET.sira(k,v,h),
-  kisi:async h=>tam(h)?(await arl())[h?'ar':'hep'].find(q=>q.id==uid)||null:NET.kisi(h),
-  yaz:async(...a)=>{await NET.yaz(...a);arc=null},hyaz:async(...a)=>{await NET.hyaz(...a);arc=null},sil:async()=>{await NET.sil();arc=null}};
+ // ilk dönem (Aralık + Ocak) ve tüm zamanlar: genel lig ile dönem kayıtlarının birleşimi, oyuncu başına en iyisi.
+ // 28.12.2026: eskiden her oyun sonunda bütün oyuncular okunuyordu, kalabalıkta günlük ücretsiz sınırı (50.000 okuma) doldururdu. Artık yalnız ilk sıralar okunur, gerisi sayılır
+ const sak=new Map,bir20=(a,f)=>{const e=sak.get(a);if(e&&e.z>Date.now())return e.p;const p=f(),y={p,z:Date.now()+2e4};sak.set(a,y);p.catch(()=>{if(sak.get(a)==y)sak.delete(a)});return p},
+  // dönem sürerken genel lig zaten hepsini içerir; bitince genel ligde yalnız dönemde kalan kayıtlar sayılır
+  biten=h=>h==AR&&Date.now()>=ARS,kay3=h=>biten(h)?[0,'2026-12',AR]:[0],
+  birles=(L3,h)=>{const m=new Map;L3.forEach((l,i)=>{for(const q of l){if(!i&&biten(h)&&!(q.t<ARS))continue;const e=m.get(q.id);if(e){e.k=q.k||e.k;e.t=Math.max(e.t||0,q.t||0);enk(e.r,q.r)}else m.set(q.id,{...q,r:{...q.r}})}});return grupla([...m.values()])},
+  tam=h=>!h||h==AR,sirala=(a,l)=>l.filter(q=>q.r[a]).sort((x,y)=>YON(a)?x.r[a]-y.r[a]:y.r[a]-x.r[a]),
+  // ilk n oyuncu; aynı kişinin satırları birleşince eksilmesin diye biraz fazla okunur
+  ilk=async(a,n,h)=>{const s=n<2&&!biten(h)?1:n<=5?8:n<=10?15:n+10,l=await Promise.all(kay3(h).map(q=>bir20('l'+a+q+'_'+s,()=>NET.liste(a,s,0,q))));const g=sirala(a,birles(l,h));await Promise.all(g.slice(0,n).map(async q=>{if(ad()&&kok(q.ad)==kok(ad()))q.id=uid;/* kişinin öbür kayıtları listeye girmediyse adının sonundaki sayı yine görünmez */if(q.kim.length<2&&/\d\s*$/.test(q.ad)&&(await esler(q.ad).catch(()=>[])).length>1)q.ad=q.ad.replace(/[\s._-]*\d+$/,'')}));return{l:g,bit:l.every(q=>q.length<s)}},
+  // aynı kişinin kayıtları: "ali", "ali2", "ali3" (kısaltılmış adla aranır)
+  esler=a=>{const g=kok(a),f=(op,v)=>({fieldFilter:{field:{fieldPath:'adk'},op,value:{stringValue:v}}});return bir20('e'+g,async()=>(await gon(':runQuery',{structuredQuery:{from:kol(0),where:{compositeFilter:{op:'AND',filters:[f('GREATER_THAN_OR_EQUAL',g),f('LESS_THAN',g+':')]}},limit:60}})).filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)})).filter(q=>kok(q.ad)==g))},
+  tek=async(h,id)=>{try{return{id,...al((await ist(FS+(h?yer(h)+'/oyuncu/':'/lig/')+id+'?key='+ANAHTAR)).fields)}}catch(e){if(e.kod==404)return null;throw e}},
+  kisi3=async h=>{const b=ad()?await esler(ad()):[];if(uid&&!b.some(q=>q.id==uid)){const q=await tek(0,uid);if(q)b.push(q)}const w=await Promise.all(kay3(h).slice(1).map(async d=>(await Promise.all(b.map(q=>tek(d,q.id)))).filter(Boolean)));return birles([b,...w],h).find(q=>q.kim.some(x=>x.id==uid))||null};
+ const pcListe=(a,n)=>bir20('p'+a+n,()=>gon(':runQuery',{structuredQuery:{from:[{collectionId:'pc'}],orderBy:[{field:{fieldPath:'r.'+a},direction:'DESCENDING'}],limit:n}}).then(q=>q.filter(x=>x.document).map(x=>({id:'pc-'+x.document.name.split('/').pop(),...al(x.document.fields)}))));
+ const AY1={...NET,liste:async(a,n=50,o=0,h=0)=>{if(PC(a))return(await pcListe(a,o+n)).slice(o,o+n);if(tam(h))return(await ilk(a,o+n,h)).l.slice(o,o+n);const g=new Set;return(await NET.liste(a,n,o,h)).filter(q=>!g.has(kok(q.ad))&&g.add(kok(q.ad)))},
+  komsu:async(k,v,ust,h=0)=>{const q=await NET.komsu(k,v,ust,tam(h)?0:h);return q&&q.id==uid?undefined:q},
+  sira:async(k,v,h=0)=>{if(!tam(h))return NET.sira(k,v,h);const w=await ilk(k,5,h),d=w.l.filter(q=>YON(k)?q.r[k]<v:q.r[k]>v);if(w.bit||d.length<w.l.length)return d.filter(q=>!ad()||q.id!=uid).length+1;return Math.max(...await Promise.all(kay3(h).map(q=>NET.sira(k,v,q))))},
+  kisi:async h=>tam(h)?kisi3(h):NET.kisi(h),
+  yaz:async(...a)=>{await NET.yaz(...a);sak.clear()},hyaz:async(...a)=>{await NET.hyaz(...a);sak.clear()},sil:async()=>{await NET.sil();sak.clear()}};
  // --- deneme: örnek oyuncular, yalnız bu telefonda
  const ORN=[['Örnek Taco',{ucan:31,yagmur:1480,dobbie:410,gizli0:41,gizli1:55,gizli2:48,esini28:27}],['Örnek Biber',{ucan:18,yagmur:1910,dobbie:260,esini20:15}],['Örnek Avokado',{ucan:44,dobbie:520,gizli0:62,esini12:8}],['Örnek Mısır',{yagmur:730,dobbie:190,gizli0:88,gizli1:97}],['Örnek Kaktüs',{ucan:9,yagmur:420,esini12:11}],['Örnek Domates',{ucan:4,dobbie:85}]].map(([ad,r],i)=>({id:'o'+i,ad,u:['MX','TR','DE','IT','US','ES'][i],r,top:top(r)}));
  if(DENEME)for(let i=7;i<=260;i++){const z=((i*7919)%997)/997,w=((i*104729)%991)/991;ORN.push({id:'o'+i,ad:'Örnek '+i,u:UK[(i*37)%UK.length],r:{ucan:1+(z*z*60|0),yagmur:40+(w*w*2400|0),bilgi:20+(z*w*900|0),macera:300+(z*w*8000|0),dobbie:20+(z*900|0),gizli0:35+(w*400|0),gizli1:40+(z*400|0),gizli2:38+(w*420|0),esini12:8+(z*30|0),esini20:13+(w*45|0),esini28:20+(z*70|0)},top:0})}
@@ -175,7 +183,7 @@ const L=(()=>{
  // dönemin birincileri (Efe Mert, 27.12.2026): kazandığı her oyun için ayrı kod, sonraki ay %10 indirim, bir kez geçer
  const odul1=async()=>{const h=onceki(ay()),kd=kodlar()[h];if(!acik||!ad()||!kd||h<AR)return null;const q=await N.kisi(h);if(!q)return null;const s=await Promise.all(Object.keys(q.r).filter(IND).map(async k=>[k,await N.sira(k,q.r[k],h)])),b=s.filter(x=>x[1]==1).map(x=>x[0]);return b.length?{h,l:b.map(a=>({a,kod:kodYaz(kd,a)}))}:null};
  // kasada kontrol: kod kimin, hangi oyunun, kullanıldı mı, süresi bitti mi
- const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a)return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g)if(x.k&&x.k==await ozet(x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i,kul:Math.max(...await Promise.all(g.map(y=>N.kul(h,a,y.id))))}}}return null};
+ const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a)return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g){if(!x.k)x.k=(await tek(h,x.id))?.k;if(x.k&&x.k==await ozet(x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i,kul:Math.max(...await Promise.all(g.map(y=>N.kul(h,a,y.id))))}}}}return null};
  // kazanılan kodlar telefonda saklanır, Bildirimler sayfasında her zaman görünür
  const oduller=()=>{try{return(JSON.parse(O.oku('oduller'))||[]).filter(q=>q.l)}catch{return[]}},sonraki=h=>{const [y,m]=h.split('-').map(Number);return m<12?y+'-'+String(m+1).padStart(2,'0'):y+1+'-01'},gecerli=h=>{const a=sonraki(h),[y,m]=a.split('-').map(Number),[ad,yl]=ayAd(a).split(' ');return{ay:a,yazi:`1 ${ad} - ${new Date(Date.UTC(y,m,0)).getUTCDate()} ${ad} ${yl}`}};
  const odul=async()=>{const q=await odul1();if(q)O.yaz('oduller',JSON.stringify([q,...oduller().filter(x=>x.h!=q.h)].slice(0,3)));return q};
