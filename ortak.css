@@ -51,3 +51,4 @@ button:active,.dugme:active{transform:translateY(2px)}
 .oku{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .yz,.yz p,.yz small,.yz b,.yz span,.yz em{font-family:'Baloo 2',Nunito,sans-serif;font-weight:800;color:#ffe08a;-webkit-text-stroke:.17em #4a1050;paint-order:stroke fill;text-shadow:0 .1em 0 #d3266f}
 button.yz,.dugme.yz{background:#b81a5c;text-shadow:0 .1em 0 #250b2e}.dilSec.yz button{font-family:'Baloo 2',Nunito,sans-serif}.dilSec.yz button[aria-pressed=true]{-webkit-text-stroke:0;text-shadow:none}
+#kart .iosTam{display:block;margin:10px 0 -6px;padding:8px 0;color:#ffe9bd;font-size:15px;font-weight:700}@media(max-height:430px){#kart .iosTam{margin:-12px 0 -2px;padding:6px 0;font-size:14px}}

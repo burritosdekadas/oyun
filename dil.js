@@ -215,7 +215,7 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["{} kart","{} cards"],
 ["{} hamle","{} moves"],
 ["Uçan Burrito rekorum: {} puan!","My Flying Burrito record: {} points!"],
-["De Kadas Macerası","De Kadas Adventure"],
+["De Kadas Macerası","De Kadas Family Adventure"],
 ["Gizli Eşyalar {}","Hidden Objects, {}"],
 ["Eşini Bul {}","Find the Pair, {}"],
 ["Burrito Kralları","Burrito Kings"],
@@ -1179,11 +1179,11 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Kısa molalar için sekiz küçük oyun","Eight little games for short breaks"],
 ["On oyun, on lig!","Ten games, ten leagues!"],
 ["Köyü ve çölü geç, kaleye gir, Ölüm Valisi’nden gizli tarifi geri al.","Cross the village and the desert, enter the castle and win the secret recipe back from the Governor of Death."],
-["Family Adventure Strateji (PC)","Family Adventure Strategy (PC)"],
+["De Kadas Adventure (PC)","De Kadas Adventure (PC)"],
 ["Büyük macera, bilgisayarda oynanır. Sıralamasına buradan bak.","The big adventure, played on a computer. See its rankings here."],
 ["Bilgisayar oyununun sıralaması. Dönemi yok, bütün puanlar sayılır.","Rankings of the PC game. No seasons, every score counts."],
-["Family Adventure Strateji (PC) Hikâye","Family Adventure Strategy (PC), Story"],
-["Family Adventure Strateji (PC) Dayanma","Family Adventure Strategy (PC), Survival"],
+["De Kadas Adventure (PC) Hikâye","De Kadas Adventure (PC), Story"],
+["De Kadas Adventure (PC) Dayanma","De Kadas Adventure (PC), Survival"],
 ["Hikâye","Story"],
 ["Dayanma","Survival"],
 ["Enfes burritolarını beklerken hangi oyunu oynamak istersin?","Which game do you want to play while you wait for your delicious burritos?"],
@@ -1241,7 +1241,11 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Kodunu o ay istediğin kadar kullanabilirsin. En fazla 2 kişilik hesapta geçer. Kasada kodunu göstermen yeterli.","You can use your code as often as you like that month. It is valid on bills for up to 2 people. Just show it at the till."],
 ["Büyük macera, bilgisayarda fare ve klavyeyle oynanır.","The big adventure, played on a computer with mouse and keyboard."],
 ["Bilgisayarıma gönder","Send to my computer"],
-["Adres kopyalandı","Address copied"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Adres kopyalandı","Address copied"],
+["Tam ekran oyna","Play full screen"],
+["iPhone’da tam ekran yalnız ana ekrandaki simgeden açılır. Eklemek ücretsiz, birkaç saniye sürer.","On iPhone, full screen only works from the Home Screen icon. Adding it is free and takes a few seconds."],
+["Ana ekrana ekle","Add to Home Screen"],
+["Tam ekran için ana ekrana ekle","Add to Home Screen for full screen"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];

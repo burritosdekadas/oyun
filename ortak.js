@@ -5,7 +5,21 @@ const U3=(()=>{const V=[[17,15.5833,1.5583,5,0.2,1.12],["A",0,0,0.627],["B",1.03
  const yap=t=>`<span class="u3" aria-hidden="true">${DIL.c(t).trim().replace(/\s+/g,' ').replace(/De Kadas/g,'De\u00a0Kadas').split(' ').map(w=>`<span class="k" translate="no">${[...w].map(h=>{const q=M.get(h);return q&&q[1]>=0?`<i style="width:${q[3]}em;--x:${-q[1]}em;--y:${n(-q[2]*H)}em;--z:${n(-(q[2]+SAT)*H)}em"></i>`:kac(h)}).join('')}</span>`).join(' ')}</span><span class="oku">${kac(t)}</span>`;
  const cev=(k=document)=>k.querySelectorAll('[data-u3]').forEach(e=>{const t=e.textContent;e.removeAttribute('data-u3');e.innerHTML=yap(t)});
  document.readyState=='loading'?addEventListener('DOMContentLoaded',()=>cev()):cev();yap.cev=cev;return yap})();
-// ekran yönü (Efe Mert, 26.12.2026): 27.12.2026: bütün sayfalar telefonla birlikte döner. "Ekran dönmesi" tuşu olduğu yönde sabitler, seçim her sayfada hatırlanır (dk-tel-yon)
+// takılı kalan yakınlaştırma (Efe Mert, 28.12.2026): iPhone sayfanın yakınlaştırma yasağını dinlemez, oyun alanı da geri küçültmeyi engelliyordu.
+// Oyunlarda iki parmak ve çift dokunma büyütmesi başlamaz; yine de büyük açılırsa eski boyuna döndürülür, olmazsa iki parmakla küçültmeye izin verilir. Yazılı sayfalarda büyütme serbest
+(()=>{if(!('ontouchstart'in window)&&!navigator.maxTouchPoints)return;const oy=!/\/(lig|liderler|bildirimler|kurallar|kod|sayac)\//.test(location.pathname),v=window.visualViewport,h=document.documentElement,m=document.querySelector('meta[name=viewport]');if(!oy)return;
+ const st=document.createElement('style');st.textContent='html:not(.yakin),html:not(.yakin) :where(*){touch-action:pan-x pan-y}html.yakin,html.yakin *{touch-action:pan-x pan-y pinch-zoom!important}';document.head.prepend(st);
+ const asil=m.content.replace(/,(maximum-scale|user-scalable)=[^,]*/g,''),ayar=()=>{m.content=asil+',maximum-scale=1'};ayar();
+ const yakin=()=>!!v&&v.scale>1.03;let dn=0;const bak=()=>{h.classList.toggle('yakin',yakin());if(yakin()&&dn<3){dn++;m.content=asil+',minimum-scale=1,maximum-scale=1,user-scalable=no';setTimeout(()=>{ayar();bak()},350)}};
+ if(v)v.addEventListener('resize',bak);for(const o of['load','pageshow'])addEventListener(o,()=>{dn=0;bak()});bak();
+ const dur=e=>{if(!yakin()&&e.cancelable)e.preventDefault()},c={passive:false,capture:true};for(const o of['gesturestart','gesturechange'])document.addEventListener(o,dur,c);
+ // büyük kaldıysa oyunun kendi dokunma engeli iki parmakla küçültmeyi kesmesin
+ for(const o of['touchstart','touchmove','gesturestart','gesturechange'])document.addEventListener(o,e=>{if(yakin())e.stopPropagation()},{passive:true,capture:true});
+ document.addEventListener('touchmove',e=>{if(e.touches.length>1)dur(e)},c);
+ let b=null,s={z:0};document.addEventListener('touchstart',e=>{const t=e.changedTouches[0];b={x:t.clientX,y:t.clientY}},{passive:true,capture:true});
+ document.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=e.target.nodeType==1?e.target:e.target.parentElement,z=e.timeStamp,o=s,kay=!b||Math.hypot(t.clientX-b.x,t.clientY-b.y)>12;s={z,x:t.clientX,y:t.clientY};if(yakin()||!n||n.closest('input,select,textarea'))return;
+  if(n.closest('canvas,#tus,#say'))return dur(e);if(kay||z-o.z>450||Math.hypot(t.clientX-o.x,t.clientY-o.y)>45||!e.cancelable)return;
+  e.preventDefault();const d=n.closest('a,button,label,summary,[role=button]')||n;if(!d.disabled)d.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window,detail:1}))},c)})();// ekran yönü (Efe Mert, 26.12.2026): 27.12.2026: bütün sayfalar telefonla birlikte döner. "Ekran dönmesi" tuşu olduğu yönde sabitler, seçim her sayfada hatırlanır (dk-tel-yon)
 const YON=(()=>{const o=screen.orientation,olur=!!(o&&o.lock)&&matchMedia('(pointer:coarse)').matches,app=matchMedia('(display-mode:fullscreen),(display-mode:standalone)').matches&&!document.fullscreenElement;
  let is='any';try{is=localStorage.getItem('dk-tel-yon')||'any'}catch(e){}
  const kur=async()=>{if(!olur)return false;try{await o.lock(is);return true}catch(e){return false}};
@@ -23,7 +37,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-56',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-59',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -56,7 +70,9 @@ const O=(()=>{
  const devam=()=>{if(!document.querySelector('canvas')){dur=false;return}dur=true;const s=document.createElement('div');s.id='say';let n=3;s.textContent=n;document.body.append(s);const z=setInterval(()=>{if(!s.isConnected)return clearInterval(z);S.cevir();if(--n)s.textContent=n;else{clearInterval(z);s.remove();dur=false}},600)};
  db.onclick=()=>{db.blur();durdur()};new MutationObserver(dg).observe(document.body,{childList:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)durdur()});
  addEventListener('keydown',e=>{const p=e.key=='Escape'||e.key=='p'||e.key=='P';if(dur){e.stopImmediatePropagation();if(p&&!e.repeat)document.querySelector('#perde.dur .tus button')?.click()}else if(p&&!e.repeat&&oynuyor())durdur()},true);
- const kart=(h,tuslar)=>{basladi=true;dur=false;el('say')?.remove();document.getElementById('perde')?.remove();const p=document.createElement('div');p.id='perde';p.innerHTML=`<div id="kart" role="dialog" aria-modal="true">${h}<div class="tus"></div></div>`;const t=p.querySelector('.tus');tuslar.forEach(([y,f],i)=>{const b=document.createElement(typeof f=='string'?'a':'button');b.textContent=y;b.className='dugme'+(i&&typeof f=='string'?' ikinci':'');if(typeof f=='string')b.href=f;else b.onclick=()=>{uyan();p.remove();f()};t.append(b)});document.body.append(p);t.firstChild.focus({preventScroll:true})};
+ // iPhone'un tarayıcısında tam ekran yok; ilk kartta yolu gösterilir
+ let iosNot=false;const iosTar=(/iPhone|iPod/.test(navigator.userAgent))&&!navigator.standalone&&!/FBAN|FBAV|Instagram/.test(navigator.userAgent);
+ const kart=(h,tuslar)=>{basladi=true;dur=false;el('say')?.remove();document.getElementById('perde')?.remove();const p=document.createElement('div');p.id='perde';p.innerHTML=`<div id="kart" role="dialog" aria-modal="true">${h}<div class="tus"></div></div>`;const t=p.querySelector('.tus');tuslar.forEach(([y,f],i)=>{const b=document.createElement(typeof f=='string'?'a':'button');b.textContent=y;b.className='dugme'+(i&&typeof f=='string'?' ikinci':'');if(typeof f=='string')b.href=f;else b.onclick=()=>{uyan();p.remove();f()};t.append(b)});if(!iosNot&&iosTar){iosNot=true;const n=document.createElement('a');n.className='iosTam';n.href='../#indir';n.textContent='Tam ekran için ana ekrana ekle';t.after(n)}document.body.append(p);t.firstChild.focus({preventScroll:true})};
  return{S,muzik(x,sr,k=.34){mzKes();MZ.o=0;if(MZ.x!==x)MZ.b=null;MZ.x=x;MZ.sr=sr;MZ.k=k;MZ.z=MZ.z||setInterval(mzBak,120);mzBak()},cal1(x,sr,k=.45){if(sessiz||!ac||ac.state!="running")return;const s=ac.createBufferSource(),v=ac.createGain();s.buffer=ses0(x,sr);v.gain.value=k;s.connect(v).connect(ac.destination);s.start()},mzDurum:()=>[!!MZ.s,!!MZ.x,ac&&ac.state],durdu:()=>dur,oku,yaz,can,kart,bilgi:h=>{bilgi.hidden=!h;if(bilgi.son!==h)bilgi.innerHTML=bilgi.son=h},
   // büyük olan iyi (az=false) ya da küçük olan iyi (az=true); yeni rekorsa rekor:true
   enIyi(k,v,az=false){const e=oku(k),n=e===null?null:+e,r=n===null||(az?v<n:v>n);if(r)yaz(k,v);return{rekor:r&&n!==null,ilk:n===null,en:r?v:n}},
@@ -77,7 +93,7 @@ const L=(()=>{
  const OY=[{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon',i:'yuz-efe'},{k:'usta',ad:'Burrito Ustası',b:'puan',y:'burrito-ustasi',i:'burrito'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi',i:'yuz-marti'},{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito',i:'ucan-tek'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru',i:'yuz-sofie'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie',i:'yuz-dobbie'},
   {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',i:'gizli-1',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak'],['gizli3','Fiesta']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',i:'kurukafa',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]},
   {k:'gustavo',ad:'Süper Gustavo',b:'puan',y:'super-gustavo',i:'yuz-gustavo'},
-  {k:'pc',ad:'Family Adventure Strateji (PC)',b:'puan',pc:1,i:'yuz-vali',alt:[['hikaye','Hikâye'],['dayanma','Dayanma']]}],PC=k=>k=='hikaye'||k=='dayanma';OY.forEach((o,i)=>o.no=i+1);
+  {k:'pc',ad:'De Kadas Adventure (PC)',b:'puan',pc:1,i:'yuz-vali',alt:[['hikaye','Hikâye'],['dayanma','Dayanma']]}],PC=k=>k=='hikaye'||k=='dayanma';OY.forEach((o,i)=>o.no=i+1);
  const ALAN=OY.filter(o=>!o.pc).flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k),
   // indirim yalnız zor bölümlerde (Efe Mert, 27.12.2026): Gizli Eşyalar'da Fiesta, Eşini Bul'da 28 kart; tek bölümlü oyunlar zaten gittikçe zorlaşır
   IND=k=>!/^(gizli[0-2]|esini(12|20)|dayanma)$/.test(k);
@@ -201,6 +217,8 @@ const L=(()=>{
   // adres değişmişse yenisini kaydeder
   async tazele(){if(ad()&&O.oku('bildirim')&&Notification.permission=='granted')await bkaydet(await abone(true))}};
  if(acik&&!DENEME&&O.oku('bildirim'))setTimeout(()=>bild.tazele().catch(()=>{}),4000);
+ // dönem kaydı (ve kod özeti) yalnız oyun bitince değil, herhangi bir oyun sayfası açılınca da gider; yeni bir şey yoksa istek yapmaz (28.12.2026)
+ if(acik&&!DENEME&&!location.pathname.includes('/lig/'))setTimeout(()=>{if(ad())gonder().catch(()=>{})},5000);
  // --- oyun sonu kartı: o oyunun sıralaması (hep 5 satır), oyuncu kendi yerinde renkli
  const kac=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const satirlar=(H,n=5)=>Array.from({length:n},(_,i)=>{const q=H[i];return q?`<li class="${q.s<4?'m'+q.s:''}${q.ben?' ben':''}${q.ara?' ara':''}"><i>${q.s}</i><span>${q.u?`<em role="img" aria-label="${kac(uad(q.u))}">${bayrak(q.u)}</em>`:''}${kac(q.ad)}</span><b>${q.d}</b></li>`:'<li class="bos"><i>·</i><span>Burası boş, kapan alır</span></li>'}).join('');
