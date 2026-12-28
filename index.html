@@ -96,7 +96,7 @@ main{max-width:620px}h2{line-height:1.16}
 <button type="button" class="cev yz" id="simgeAlt" hidden></button><button type="button" class="cev yz" id="yonBtn" hidden></button>
 <button type="button" class="cik yz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
 <a href="kurallar/" class="cev yz" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:50px;border-radius:14px;margin-top:10px">Kurallar ve gizlilik</a>
-<p id="surum" class="yz">Sürüm 55</p>
+<p id="surum" class="yz">Sürüm 56</p>
 </main>
 <div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2 id="vedaB" data-u3>Görüşürüz!</h2><p class="yz"></p><button type="button" class="yz">Ana ekrana dön</button><button type="button" class="geri yz">Oyunlara geri dön</button></div></div>
 <script>// 3D yazı (Efe Mert, 27.12.2026): "De Kadas Family" logosunun harfleriyle başlık kurar. Harf resmi: ciz-harf.js -> resim/harf.webp
@@ -124,7 +124,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-55',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-56',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
