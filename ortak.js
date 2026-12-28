@@ -23,7 +23,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // kendiliğinden güncelleme (Efe Mert, 26.12.2026): sayfa açılınca ve uygulama öne gelince surum.json'a bakar, yenisi varsa sayfayı tazeler. Oyunun ortasında tazelemez; menüye dönünce tazeler
-(()=>{const SURUM='dekadas-53',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
+(()=>{const SURUM='dekadas-54',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let dokundu=false,son=0;
  addEventListener('pointerdown',()=>dokundu=true,true);addEventListener('keydown',()=>dokundu=true,true);
  const bak=async()=>{if(Date.now()-son<4000)return;son=Date.now();try{const r=await fetch(kok+'surum.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const y=(await r.json()).s;if(!y||y==SURUM)return;
   const menu=!!document.getElementById('kolay');if(!menu&&dokundu)return;
@@ -80,7 +80,7 @@ const L=(()=>{
   {k:'pc',ad:'Family Adventure Strateji (PC)',b:'puan',pc:1,i:'yuz-vali',alt:[['hikaye','Hikâye'],['dayanma','Dayanma']]}],PC=k=>k=='hikaye'||k=='dayanma';OY.forEach((o,i)=>o.no=i+1);
  const ALAN=OY.filter(o=>!o.pc).flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k),
   // indirim yalnız zor bölümlerde (Efe Mert, 27.12.2026): Gizli Eşyalar'da Fiesta, Eşini Bul'da 28 kart; tek bölümlü oyunlar zaten gittikçe zorlaşır
-  IND=k=>!/^(gizli[0-2]|esini(12|20)|hikaye|dayanma)$/.test(k);
+  IND=k=>!/^(gizli[0-2]|esini(12|20)|dayanma)$/.test(k);
  // kabul edilen aralık; firestore.rules ile aynı olmalı
  const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],usta:[1,50000],macera:[1,20000],gustavo:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],gizli3:[12,7200],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
  const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
@@ -91,7 +91,7 @@ const L=(()=>{
  const kodlar=()=>{try{const j=JSON.parse(O.oku('lig-kod'))||{};if(!j[AR]&&j['2026-12'])j[AR]=j['2026-12'];return j}catch{return{}}},kodu=h=>{const j=kodlar();if(!j[h]){j[h]=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('');for(const q of Object.keys(j).sort().slice(0,-3))delete j[q];O.yaz('lig-kod',JSON.stringify(j))}return j[h]};
  const ozet=async(id,kd)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+kd)))].map(b=>b.toString(16).padStart(2,'0')).join('');
  // her oyunun kodu ayrıdır: 8 harf oyuncunun, son harf oyunun
- const HARF={ucan:'A',macera:'B',yagmur:'C',dobbie:'D',bilgi:'E',usta:'F',gizli3:'G',esini28:'H',gustavo:'J'},kodYaz=(kd,a)=>kd.slice(0,4)+'-'+kd.slice(4)+'-'+HARF[a];
+ const HARF={ucan:'A',macera:'B',yagmur:'C',dobbie:'D',bilgi:'E',usta:'F',gizli3:'G',esini28:'H',gustavo:'J',hikaye:'K'},kodYaz=(kd,a)=>kd.slice(0,4)+'-'+kd.slice(4)+'-'+HARF[a];
  // ilk dönem: o ana kadarki bütün rekorlar da Ocak 2027'ye sayılır
  const ARS=Date.UTC(2027,0,31,21),enk=(r,b)=>{for(const k in b)if(!r[k]||(YON(k)?b[k]<r[k]:b[k]>r[k]))r[k]=b[k];return r};
  const hkay=()=>{let j;try{j=JSON.parse(O.oku('ay')||'0')}catch{}const r={};if(j&&j.h==ay())for(const k of ALAN){const v=j.r[k],s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return ay()==AR?enk(r,kay()):r};
@@ -157,7 +157,10 @@ const L=(()=>{
   tek=async(h,id)=>{try{return{id,...al((await ist(FS+(h?yer(h)+'/oyuncu/':'/lig/')+id+'?key='+ANAHTAR)).fields)}}catch(e){if(e.kod==404)return null;throw e}},
   kisi3=async h=>{const b=ad()?await esler(ad()):[];if(uid&&!b.some(q=>q.id==uid)){const q=await tek(0,uid);if(q)b.push(q)}const w=await Promise.all(kay3(h).slice(1).map(async d=>(await Promise.all(b.map(q=>tek(d,q.id)))).filter(Boolean)));return birles([b,...w],h).find(q=>q.kim.some(x=>x.id==uid))||null};
  const pcListe=(a,n)=>bir20('p'+a+n,()=>gon(':runQuery',{structuredQuery:{from:[{collectionId:'pc'}],orderBy:[{field:{fieldPath:'r.'+a},direction:'DESCENDING'}],limit:n}}).then(q=>q.filter(x=>x.document).map(x=>({id:'pc-'+x.document.name.split('/').pop(),...al(x.document.fields)}))));
- const AY1={...NET,liste:async(a,n=50,o=0,h=0)=>{if(PC(a))return(await pcListe(a,o+n)).slice(o,o+n);if(tam(h))return(await ilk(a,o+n,h)).l.slice(o,o+n);const g=new Set;return(await NET.liste(a,n,o,h)).filter(q=>!g.has(kok(q.ad))&&g.add(kok(q.ad)))},
+ // PC Hikâye ödüllüdür (Efe Mert, 28.12.2026): dönem kaydı /pcay/{dönem}/oyuncu/{uid}, kod özeti (k) oradadır. İlk dönem sürerken genel liste de görünür; dönem bitince yalnız /pcay sayılır, oyunun verdiği kodla aynı sıra
+ const pcAy=(h,n)=>bir20('pa'+h+n,()=>gon('/pcay/'+h+':runQuery',{structuredQuery:{from:[{collectionId:'oyuncu'}],orderBy:[{field:{fieldPath:'r.hikaye'},direction:'DESCENDING'}],limit:n}}).then(q=>q.filter(x=>x.document).map(x=>({id:'pc-'+x.document.name.split('/').pop(),...al(x.document.fields)}))).catch(e=>{if(e.kod==403)return[];throw e})),
+  pcDonem=async(h,n)=>{const [a,g]=await Promise.all([pcAy(h,n),h==AR&&!biten(h)?pcListe('hikaye',n):[]]),m=new Map;for(const q of [...a,...g]){const e=m.get(q.id);if(e){e.k=e.k||q.k;enk(e.r,{hikaye:q.r.hikaye})}else m.set(q.id,{...q,r:{...q.r}})}return sirala('hikaye',[...m.values()]).slice(0,n)};
+ const AY1={...NET,liste:async(a,n=50,o=0,h=0)=>{if(PC(a))return(await(h&&a=='hikaye'?pcDonem(h,o+n):pcListe(a,o+n))).slice(o,o+n);if(tam(h))return(await ilk(a,o+n,h)).l.slice(o,o+n);const g=new Set;return(await NET.liste(a,n,o,h)).filter(q=>!g.has(kok(q.ad))&&g.add(kok(q.ad)))},
   komsu:async(k,v,ust,h=0)=>{const q=await NET.komsu(k,v,ust,tam(h)?0:h);return q&&q.id==uid?undefined:q},
   sira:async(k,v,h=0)=>{if(!tam(h))return NET.sira(k,v,h);const w=await ilk(k,5,h),d=w.l.filter(q=>YON(k)?q.r[k]<v:q.r[k]>v);if(w.bit||d.length<w.l.length)return d.filter(q=>!ad()||q.id!=uid).length+1;return Math.max(...await Promise.all(kay3(h).map(q=>NET.sira(k,v,q))))},
   kisi:async h=>tam(h)?kisi3(h):NET.kisi(h),
@@ -180,7 +183,7 @@ const L=(()=>{
  // dönemin birincileri (Efe Mert, 27.12.2026): kazandığı her oyun için ayrı kod, sonraki ay boyunca %10 indirim; kullanım sayısı sınırsız, en fazla 2 kişilik hesapta geçer (Efe Mert, 28.12.2026)
  const odul1=async()=>{const h=onceki(ay()),kd=kodlar()[h];if(!acik||!ad()||!kd||h<AR)return null;const q=await N.kisi(h);if(!q)return null;const s=await Promise.all(Object.keys(q.r).filter(IND).map(async k=>[k,await N.sira(k,q.r[k],h)])),b=s.filter(x=>x[1]==1).map(x=>x[0]);return b.length?{h,l:b.map(a=>({a,kod:kodYaz(kd,a)}))}:null};
  // kasada kontrol: kod kimin, hangi oyunun, süresi bitti mi
- const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a)return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g){if(!x.k)x.k=(await tek(h,x.id))?.k;if(x.k&&x.k==await ozet(x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i}}}}return null};
+ const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a)return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g){if(!x.k&&!PC(a))x.k=(await tek(h,x.id))?.k;if(x.k&&x.k==await ozet(PC(a)?x.id.slice(3):x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i}}}}return null};
  // kazanılan kodlar telefonda saklanır, Bildirimler sayfasında her zaman görünür
  const oduller=()=>{try{return(JSON.parse(O.oku('oduller'))||[]).filter(q=>q.l)}catch{return[]}},sonraki=h=>{const [y,m]=h.split('-').map(Number);return m<12?y+'-'+String(m+1).padStart(2,'0'):y+1+'-01'},gecerli=h=>{const a=sonraki(h),[y,m]=a.split('-').map(Number),[ad,yl]=ayAd(a).split(' ');return{ay:a,yazi:`1 ${ad} - ${new Date(Date.UTC(y,m,0)).getUTCDate()} ${ad} ${yl}`}};
  const odul=async()=>{const q=await odul1();if(q)O.yaz('oduller',JSON.stringify([q,...oduller().filter(x=>x.h!=q.h)].slice(0,3)));return q};
