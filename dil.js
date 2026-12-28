@@ -1205,7 +1205,7 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Oyunlar ücretsizdir. Katılmak için bir şey satın alman gerekmez, takma ad ve ülke seçmen yeter.","The games are free. You don\u0027t need to buy anything to join, just pick a nickname and a country."],
 ["Kazananı kura değil, puan belirler. Dönem sonunda oyununda birinci olan kazanır. Puanlar eşitse eşit olan birincilerin hepsi kazanır.","Winners are decided by score, not by a draw. Whoever is first in a game when the round ends wins. If first place is tied, everyone in the tie wins."],
 ["İlk dönem 31 Ocak 2027 gecesi 00.00’da biter. Aralık ve ocak puanlarının hepsi sayılır. Sonra her ay yeni lig başlar.","The first round ends at midnight on the night of 31 January 2027. All December and January scores count. After that, a new league starts every month."],
-["Gizli Eşyalar’da Fiesta bölümü, Eşini Bul’da 28 kart indirim kazandırır. Bilgisayar oyununda indirim yoktur.","In Hidden Objects only Fiesta wins the discount, in Find the Pair only 28 cards. The PC game has no discount."],
+["Gizli Eşyalar’da Fiesta bölümü, Eşini Bul’da 28 kart indirim kazandırır. Bilgisayar oyununun ödüllü ligi hazırlanıyor.","In Hidden Objects only Fiesta wins the discount, in Find the Pair only 28 cards. The prize league for the PC game is on its way."],
 ["Hileyle yapılan puan sayılmaz, listeden silinir.","Scores made by cheating don\u0027t count and are removed from the list."],
 ["İndirim nasıl kullanılır?","How do I use the discount?"],
 ["Birinci, Burritos de Kadas restoranında %10 indirim kodu kazanır. Kod, Bildirimler sayfasında görünür.","First place wins a 10% discount code for the Burritos de Kadas restaurant. The code appears on the Notifications page."],
@@ -1226,7 +1226,14 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Safari ile oyna","Play in Safari"],
 ["Puanların kaybolmasın, simgesi telefonuna gelsin.","Keep your scores and get the icon on your phone."],
 ["Chrome ile aç","Open in Chrome"],
-["Game Over!","Game Over!"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Game Over!","Game Over!"],
+["Birinci olursan indirim kodun bu sayfaya gelir ve sonraki ay boyunca geçer.","If you win, your discount code appears on this page and works for the whole following month."],
+["Bu ay istediğin kadar kullan.","Use it as often as you like this month."],
+["En fazla 2 kişilik hesapta geçer.","Valid on bills for up to 2 people."],
+["Kodunu o ay istediğin kadar kullanabilirsin.","You can use your code as often as you like that month."],
+["Kodunu o ay istediğin kadar kullanabilirsin. En fazla 2 kişilik hesapta geçer. Kasada kodunu telefonundan göstermen yeterli.","You can use your code as often as you like that month. It is valid on bills for up to 2 people. Just show it on your phone at the till."],
+["Oyunların kaç kez açıldığını kimin açtığını bilmeden sayarız.","We count how often the games are opened without knowing who opened them."],
+["Hesabı öderken bu ekranı garsona göster. Bu ay istediğin kadar kullan. En fazla 2 kişilik hesapta geçer.","Show this screen to the waiter when you pay. Use it as often as you like this month. Valid on bills for up to 2 people."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
