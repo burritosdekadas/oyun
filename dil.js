@@ -1295,7 +1295,10 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Kullanıcı adın, ülken, puanların, kaç oyun oynadığın ve kazandığın kupalar saklanır.","We keep your username, country, scores, how many games you\u0027ve played and the trophies you\u0027ve won."],
 ["Sonra yeniden oynamak istersen bir kullanıcı adı yazman gerekir.","If you want to play again later, you\u0027ll need to enter a username."],
 ["Oyun sayısı 28 Aralık 2026\u0027da tutulmaya başladı.","Games have been counted since 28 December 2026."],
-["kupa","trophy"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["kupa","trophy"],
+["Daha önce oynadın mı?","Have you played before?"],
+["Adın ve puanların kendi tarayıcında kayıtlı.","Your name and scores are saved in your own browser."],
+["Ekranın köşesindeki üç noktaya dokun, sonra Tarayıcıda aç seçeneğine bas.","Tap the three dots in the corner of the screen, then choose Open in browser."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
