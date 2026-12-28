@@ -1245,7 +1245,22 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Tam ekran oyna","Play full screen"],
 ["iPhone’da tam ekran yalnız ana ekrandaki simgeden açılır. Eklemek ücretsiz, birkaç saniye sürer.","On iPhone, full screen only works from the Home Screen icon. Adding it is free and takes a few seconds."],
 ["Ana ekrana ekle","Add to Home Screen"],
-["Tam ekran için ana ekrana ekle","Add to Home Screen for full screen"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Tam ekran için ana ekrana ekle","Add to Home Screen for full screen"],
+["Yeni sürüm hazır","New version ready"],
+["Bir önceki sürümü kullanıyorsunuz, lütfen güncelleyin.","You are using an older version, please update."],
+["Güncelle","Update"],
+["Güncelleniyor…","Updating…"],
+["Güncellenemedi.","Could not update."],
+["İnternetini kontrol edip yeniden dene.","Check your internet and try again."],
+["Lig güncellendi. Son puan:","League updated. Latest score:"],
+["Puanların henüz ligde değil, onları yalnız sen görüyorsun.","Your scores are not in the league yet, only you can see them."],
+["Katılınca hepsi hemen yazılır.","Join and they are all added right away."],
+["Puanın henüz ligde değil, onu yalnız sen görüyorsun.","Your score is not in the league yet, only you can see it."],
+["Lige katılırsan {}. olursun.","Join the league and you will be number {}."],
+["Kırmızı kutuya alttan kafa at","Hit the red box from below"],
+["Kırmızı kutulara alttan kafa at!","Hit the red boxes from below!"],
+["Yuvarlanan çalıya değme","Don\u0027t touch the tumbleweed"],
+["Rüzgârlı Çöl","Windy Desert"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
