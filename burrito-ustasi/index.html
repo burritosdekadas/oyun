@@ -103,7 +103,7 @@ const dongu=t=>{const dt=Math.min(.1,(t-son)/1000);son=t;requestAnimationFrame(d
 addEventListener('keydown',e=>{if(!e.repeat&&e.key==' '&&hal=='sar'){e.preventDefault();sar()}});
 function basla(){can=3;puan=no=yapilan=seri=0;tp=[];son1='';bek=0;sonra=null;$('tep').innerHTML='';document.querySelectorAll('#haz,#sarB,.uc').forEach(q=>q.remove());$('yar').hidden=false;yaz();yeni()}
 function bitir(){hal='';$('yar').hidden=true;O.S.bitti();O.bilgi('');const u=yapilan>=35?'Sen bir Burrito Ustasısın!':yapilan>=20?'Mutfağın yıldızısın!':yapilan>=10?'Eline sağlık!':'Mutfak biraz karıştı!',e=puan?O.enIyi('usta',puan):null;
- O.kart(`<div class="res"><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/yuz-nazli.webp" alt=""></div><h1>${u}</h1><div class="puan">${puan}</div><p>${yapilan} sipariş hazırladın. ${!e?'Bir daha dene!':e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en}</p>`,[['Yeniden oyna',basla],['Ana menüye dön','../']])}
+ O.kart(`<div class="res"><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/yuz-nazli.webp" alt=""></div><h1>Game Over!</h1><div class="puan">${puan}</div><p>${u}<br>${yapilan} sipariş hazırladın. ${!e?'Bir daha dene!':e.rekor?'Yeni rekorun bu!':'En iyin: '+e.en}</p>`,[['Yeniden oyna',basla],['Ana menüye dön','../']])}
 O.kart(`<div class="res"><img src="../resim/yuz-marti.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/yuz-nazli.webp" alt=""></div><h1>Burrito Ustası</h1><p>Siparişler menümüzden! Malzemelere sırayla dokun, sonra sar.</p><p>Liste kapanırsa sıra önemli değil, doğru malzemeleri koy. 3 müşteri kaçarsa mutfak kapanır!</p>`,[['Başla',basla],['Ana menüye dön','../']]);
 })();
 </script></body></html>
