@@ -1461,7 +1461,10 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Çiftçi","Farmer"],
 ["Kaptan","Captain"],
 ["Dansçı","Dancer"],
-["Kovboy","Cowboy"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Kovboy","Cowboy"],
+["Şirin soğan","Cute onion"],
+["Şirin biber","Cute pepper"],
+["Şirin fasulye","Cute bean"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
