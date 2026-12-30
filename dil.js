@@ -1492,7 +1492,7 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Ayın Yükseleni","Rising Star of the Month"],
 ["Ayın Yeni Yıldızı","Newcomer of the Month"],
 ["Kıl Payı","So Close"],
-["En çok oyun oynayan","Played the most games"],
+["En çok oyun bitiren","Finished the most games"],
 ["En çok farklı günde oynayan","Played on the most days"],
 ["Telefondaki 9 oyunun hepsini oynayan","Played all 9 phone games"],
 ["Kendi rekorunu en çok kıran","Broke their own record the most times"],
@@ -1515,8 +1515,8 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Özel çerçeveler nedir?","What are special frames?"],
 ["Dönem sonunda, kupa kazanamayan oyunculardan bazıları profil resmine özel bir çerçeve kazanır.","At the end of the season, some players who didn\u0027t win a trophy get a special frame for their profile picture."],
 ["Çerçeve bir ay takılı kalır, sonra profilde rozet olur.","The frame stays on for a month, then becomes a badge on the profile."],
-["En çok oyun oynayan, en çok farklı günde oynayan, telefondaki 9 oyunun hepsini oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan çerçeve alır.","Frames go to whoever plays the most games, plays on the most days, plays all 9 phone games, breaks their own record the most times, is the best new player, or comes second in the most games."],
-["Oyun sayısında günde en fazla 20 oyun sayılır.","At most 20 games a day are counted."],
+["En çok oyun bitiren, en çok farklı günde oynayan, telefondaki 9 oyunun hepsini oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan çerçeve alır.","Frames go to whoever plays the most games, plays on the most days, plays all 9 phone games, breaks their own record the most times, is the best new player, or comes second in the most games."],
+["Sonuna kadar oynadığın her oyun sayılır, yarıda bıraktığın sayılmaz.","Every game you play to the end counts, games you leave halfway do not."],
 ["Çerçeve indirim kazandırmaz.","Frames don\u0027t come with a discount."],
 ["Kullanıcı adın, ülken, seçtiğin profil resmi, puanların, kaç oyun ve kaç gün oynadığın, kazandığın kupalar ve çerçeveler saklanır.","We keep your username, country, profile picture, scores, how many games and days you played, and the trophies and frames you won."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
