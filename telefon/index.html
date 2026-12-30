@@ -404,9 +404,9 @@ const L=(()=>{
   // şu an birinci olunan ödüllü oyunlar; kupa = biten dönemlerin birincilikleri (değişmez, telefonda saklanır)
   zirve=()=>Promise.all(odulAlan.map(a=>bas(a,ay()))),
   kupalar=async()=>{const s=[];for(let h=onceki(ay());h>=AR;h=onceki(h)){let j;try{j=JSON.parse(O.oku('kupa-'+h)||'null')}catch{}if(!j){j=await Promise.all(odulAlan.map(a=>bas(a,h)));O.yaz('kupa-'+h,JSON.stringify(j))}s.push(...j)}return s};
- // ayın özel çerçeveleri (Efe Mert, 30.12.2026): kupa kazanamayanlara altı çerçeve; dönem bitince gelir, sonraki dönem boyunca resimde durur, sonra profilde rozet olur. İndirim kazandırmaz.
+ // ayın özel çerçeveleri (Efe Mert, 30.12.2026): kupa kazananlara taçlı şampiyon çerçevesi, kazanamayanlara altı çerçeve; dönem bitince gelir, sonraki dönem boyunca resimde durur, sonra profilde rozet olur. İndirim kazandırmaz.
  // Sayım dönem kaydının s alanında: n sonuna kadar oynanan oyun (sınır yok: Efe Mert, 30.12.2026), g farklı gün, d son sayılan gün, y kırılan rekor, m oynanan oyunlar (bit), c kaç çeşit, b lige katıldığı dönem. Sıra = birden çok kazananda hangisi takılır
- const CERCEVE={canavar:['🎮','Ayın Oyun Canavarı','En çok oyun bitiren'],sadik:['📅','Ayın Sadık Oyuncusu','En çok farklı günde oynayan'],yukselen:['🚀','Ayın Yükseleni','Kendi rekorunu en çok kıran'],yeni:['🌱','Ayın Yeni Yıldızı','Yeni gelenlerin en iyisi'],kilpayi:['🥈','Kıl Payı','En çok ikinci olan'],kasif:['🧭','Ayın Kâşifi','Telefondaki 9 oyunun hepsini oynayan']},
+ const CERCEVE={sampiyon:['👑','Ayın Şampiyonu','Bir oyunda birinci olup kupa kazanan'],canavar:['🎮','Ayın Oyun Canavarı','En çok oyun bitiren'],sadik:['📅','Ayın Sadık Oyuncusu','En çok farklı günde oynayan'],yukselen:['🚀','Ayın Yükseleni','Kendi rekorunu en çok kıran'],yeni:['🌱','Ayın Yeni Yıldızı','Yeni gelenlerin en iyisi'],kilpayi:['🥈','Kıl Payı','En çok ikinci olan'],kasif:['🧭','Ayın Kâşifi','Telefondaki 9 oyunun hepsini oynayan']},
   SO=['macera','usta','bilgi','ucan','yagmur','dobbie','gizli','esini','gustavo'],gun=()=>Math.floor((Date.now()+108e5)/864e5),say1=m=>{let n=0;for(;m;m&=m-1)n++;return n},
   // ilk dönemde 28 Aralık'tan beri tutulan oyun sayısıyla başlar; v: 68. sürümün günde 20 ile sınırlı sayısı bir kez düzeltildi
   sdur=()=>{let j;try{j=JSON.parse(O.oku('ay-say')||'0')}catch{}if(!j||j.h!=ay())j={h:ay(),n:0,g:0,d:0,y:0,m:0};if(j.h==AR&&!j.v){const o=oyn();j.v=1;j.n=Math.max(j.n,topla(o));SO.forEach((k,i)=>{if(o[k])j.m|=1<<i})}return j},
@@ -417,18 +417,18 @@ const L=(()=>{
   sgon=()=>{const j=sdur(),f=Object.fromEntries(Object.entries({n:Math.min(j.n,99999),g:Math.min(j.g,62),d:j.d,y:Math.min(j.y,99999),m:j.m,c:say1(j.m)}).map(([k,v])=>[k,{integerValue:''+v}]));return{mapValue:{fields:{...f,b:{stringValue:O.oku('lig-ilk')||AR}}}}},
   cerHesap=async h=>{const q=(f,n)=>gon(yer(h)+':runQuery',{structuredQuery:{from:kol(h),orderBy:[{field:{fieldPath:'s.'+f},direction:'DESCENDING'}],limit:n}}).then(l=>l.filter(x=>x.document).map(x=>({id:x.document.name.split('/').pop(),...al(x.document.fields)})));
    const [B,...S]=await Promise.all([Promise.all(odulAlan.map(async a=>[a,await N.liste(a,20,0,h)])),q('n',20),q('g',30),q('y',20),q('c',40)]),P=new Map,ki=x=>{const g=kok(x.ad);let e=P.get(g);if(!e)P.set(g,e={ad:x.ad,u:x.u,id:x.id,kim:new Set,n:0,g:0,y:0,m:0,iki:0,puan:0});e.p=e.p||x.p;for(const z of x.kim||[x])e.kim.add(z.id);if(h==AR||x.s?.b==h)e.yeni=1;return e};
-   for(const [a,l] of B){const D=[...new Set(l.map(x=>x.r[a]))];for(const x of l){const e=ki(x),v=x.r[a],s=l.findIndex(z=>z.r[a]==v);if(v==D[0])e.kupa=1;else if(v==D[1])e.iki++;if(s<10)e.puan+=10-s}}
+   for(const [a,l] of B){const D=[...new Set(l.map(x=>x.r[a]))];for(const x of l){const e=ki(x),v=x.r[a],s=l.findIndex(z=>z.r[a]==v);if(v==D[0])e.kupa=(e.kupa||0)+1;else if(v==D[1])e.iki++;if(s<10)e.puan+=10-s}}
    for(const x of new Map(S.flat().map(x=>[x.id,x])).values()){const e=ki(x);e.n+=x.s.n;e.y+=x.s.y;e.g=Math.max(e.g,x.s.g);e.m|=x.s.m}
    const T=[...P.values()].filter(e=>!e.kupa),sade=e=>({id:e.id,ad:e.ad,u:e.u,p:e.p,kim:[...e.kim]}),enc=(f,az,v=f)=>{const b=Math.max(0,...T.map(f)),l=b<az?[]:T.filter(e=>f(e)==b);return{v:l.length?v(l[0]):0,kim:l.map(sade)}};
-   return{h,canavar:enc(e=>e.n,5),sadik:enc(e=>e.g,3),yukselen:enc(e=>e.y,2),yeni:enc(e=>e.yeni?e.puan:0,1),kilpayi:enc(e=>e.iki?e.iki*1000+e.puan:0,1,e=>e.iki),kasif:{v:9,kim:T.filter(e=>say1(e.m)==9).map(sade)}}},
+   return{h,sampiyon:{v:0,kim:[...P.values()].filter(e=>e.kupa).sort((a,b)=>b.kupa-a.kupa||b.puan-a.puan).map(sade)},canavar:enc(e=>e.n,5),sadik:enc(e=>e.g,3),yukselen:enc(e=>e.y,2),yeni:enc(e=>e.yeni?e.puan:0,1),kilpayi:enc(e=>e.iki?e.iki*1000+e.puan:0,1,e=>e.iki),kasif:{v:9,kim:T.filter(e=>say1(e.m)==9).map(sade)}}},
   // biten dönem değişmez, telefonda saklanır
-  cerSak=h=>{const j=cerB.get(h);if(j)return j;try{const q=JSON.parse(O.oku('cerceve-'+h)||'null');if(q)cerB.set(h,q);return q}catch{return null}},cerB=new Map,
+  cerSak=h=>{const j=cerB.get(h);if(j)return j;try{const q=JSON.parse(O.oku('cerceve-'+h)||'null');if(!q?.sampiyon)return null;cerB.set(h,q);return q}catch{return null}},cerB=new Map,
   cer1=async h=>{let j=cerSak(h);if(!j){j=await cerHesap(h);cerB.set(h,j);O.yaz('cerceve-'+h,JSON.stringify(j))}return j},
   cerceveler=async()=>{const s=[];if(!DENEME)for(let h=onceki(ay());h>=AR;h=onceki(h))s.push(await cer1(h));return s},
   cerSimdi=()=>bir20('cer',()=>cerHesap(ay())),
   kimin=l=>{const h=onceki(ay()),j=h>=AR&&l.length&&cerSak(h);return j?Object.keys(CERCEVE).find(k=>j[k].kim.some(z=>z.kim.some(i=>l.includes(i))))||'':''};
  // sayfadaki resimler çizildikten sonra bilgi gelirse çerçeve yerinde takılır
- let cerY=0;const cerYukle=()=>{const h=onceki(ay());if(cerY||DENEME||h<AR||cerSak(h))return;cerY=1;cer1(h).then(()=>{for(const e of document.querySelectorAll('dk-r[data-i]')){const k=kimin(e.dataset.i.split(' '));if(k)e.classList.add('cr','cr-'+k)}}).catch(()=>{})};
+ let cerY=0,cerD=0;const cerYukle=()=>{const h=onceki(ay());if(cerY||DENEME||h<AR||cerSak(h))return;cerY=1;cer1(h).then(()=>{for(const e of document.querySelectorAll('dk-r[data-i]')){const k=kimin(e.dataset.i.split(' '));if(k)e.classList.add('cr','cr-'+k)}}).catch(()=>{if(cerD++<3)setTimeout(()=>{cerY=0;cerYukle()},4000*cerD)})};
  // bu ayın kaydı; telefonun saati yanlışsa kural reddeder, asıl lig bundan etkilenmez
  const hgonder=async()=>{const h=ay(),r=hkay(),i=JSON.stringify([ad(),ulke(),h,r,sgon(),...ekR()]);if(!Object.keys(r).length||O.oku('lig-giden-h')==i)return;/* yeni dönemin kodunu başka cihaz oluşturduysa o kullanılır */{const k=kur();if(k&&k.g!==undefined&&!kodlar()[h]){const d=await kurOku(k);if(d?.kd)O.yaz('lig-kod',JSON.stringify({...kodlar(),...d.kd}))}}try{await N.hyaz(ad(),r,ulke(),h)}catch(e){if(e.kod!=403)throw e;return}O.yaz('lig-giden-h',i);if(!aylar().includes(''+h))O.yaz('lig-aylar',[...aylar(),h].join())};
  // her telefondan tek kişi; oyuncu adını istediği zaman düzenler, puanları kendisiyle kalır (Efe Mert, 27.12.2026)
@@ -1783,7 +1783,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // güncelleme (Efe Mert, 28.12.2026): eski sürüm açıksa ekrana yazı çıkar, ortadaki tuşa basınca oyun o anda yenilenir. Oyunun ortasında çıkmaz, oyun bitince ya da menüye dönünce çıkar
-(()=>{const SURUM='dekadas-69',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
+(()=>{const SURUM='dekadas-70',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
  const gor=i=>{const e=document.getElementById(i);return!!e&&!e.hidden},oynuyor=()=>document.body.classList.contains('oyn')||!!document.getElementById('say')||gor('hud')&&!gor('end');
  const say=(a,ms)=>{const k=new AbortController(),q=setTimeout(()=>k.abort(),ms);return fetch(a,{cache:'reload',signal:k.signal}).then(async r=>{if(!r.ok)throw 0;await r.blob()}).finally(()=>clearTimeout(q))};
  const goster=()=>{if(!yeni||document.getElementById('guncel')||oynuyor())return;clearInterval(z);z=0;
