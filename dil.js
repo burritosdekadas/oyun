@@ -1525,7 +1525,22 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Bu altı çerçeveyi en çok oyun bitiren, en çok farklı günde oynayan, telefondaki 9 oyunun hepsini oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan alır.","These six go to whoever plays the most games, plays on the most days, plays all 9 phone games, breaks their own record the most times, is the best new player, or comes second in the most games."],
 ["Sonuna kadar oynadığın her oyun sayılır, yarıda bıraktığın sayılmaz.","Every game you play to the end counts, games you leave halfway do not."],
 ["Çerçeve indirim kazandırmaz.","Frames don\u0027t come with a discount."],
-["Kullanıcı adın, ülken, seçtiğin profil resmi, puanların, kaç oyun ve kaç gün oynadığın, kazandığın kupalar ve çerçeveler saklanır.","We keep your username, country, profile picture, scores, how many games and days you played, and the trophies and frames you won."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Kullanıcı adın, ülken, seçtiğin profil resmi, puanların, kaç oyun ve kaç gün oynadığın, kazandığın kupalar ve çerçeveler saklanır.","We keep your username, country, profile picture, scores, how many games and days you played, and the trophies and frames you won."],
+["Burrito Tırtılı","Burrito Caterpillar"],
+["Tırtılı kaydırarak yönet, burritoları ye, uzadıkça kuyruğuna çarpma.","Swipe to steer the caterpillar, eat the burritos and don\u0027t hit your own tail as you grow."],
+["Parmağını kaydırarak tırtıla yön ver. Her burritoda uzar ve hızlanır. Çite, kaktüse ve kendi kuyruğuna çarpma!","Swipe to steer the caterpillar. It gets longer and faster with every burrito. Don\u0027t hit the fence, a cactus or your own tail!"],
+["Parmağını kaydır, yön ver","Swipe to steer"],
+["Kaktüs çıktı!","A cactus!"],
+["{} burrito yedin.","You ate {} burritos."],
+["Burrito Tırtılı rekorum: {} puan!","My Burrito Caterpillar record: {} points!"],
+["On oyun tek simgede. İnternetin yokken de oynarsın.","Ten games in one icon. You can play offline too."],
+["Kısa molalar için dokuz küçük oyun","Nine little games for short breaks"],
+["Büyük macera, bilgisayarda fare ve klavyeyle oynanır. Şimdilik ödüllü ligde değil.","The big adventure, played on a computer with mouse and keyboard. Not in the prize league for now."],
+["De Kadas Adventure (PC) şimdilik ödüllü ligde değil.","De Kadas Adventure (PC) is not in the prize league for now."],
+["Gizli Eşyalar’da Fiesta bölümü, Eşini Bul’da 28 kart indirim kazandırır.","The discount is won in Fiesta in Hidden Objects and with 28 cards in Find the Pair."],
+["Bütün oyunları oynayan","Played all the games"],
+["{} / 10 oyun","{} / 10 games"],
+["Bu altı çerçeveyi en çok oyun bitiren, en çok farklı günde oynayan, bütün oyunları oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan alır.","These six go to whoever plays the most games, plays on the most days, plays all the games, breaks their own record the most times, is the best new player, or comes second in the most games."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];

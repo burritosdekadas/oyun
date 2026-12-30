@@ -38,7 +38,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // güncelleme (Efe Mert, 28.12.2026): eski sürüm açıksa ekrana yazı çıkar, ortadaki tuşa basınca oyun o anda yenilenir. Oyunun ortasında çıkmaz, oyun bitince ya da menüye dönünce çıkar
-(()=>{const SURUM='dekadas-71',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
+(()=>{const SURUM='dekadas-72',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
  const gor=i=>{const e=document.getElementById(i);return!!e&&!e.hidden},oynuyor=()=>document.body.classList.contains('oyn')||!!document.getElementById('say')||gor('hud')&&!gor('end');
  const say=(a,ms)=>{const k=new AbortController(),q=setTimeout(()=>k.abort(),ms);return fetch(a,{cache:'reload',signal:k.signal}).then(async r=>{if(!r.ok)throw 0;await r.blob()}).finally(()=>clearTimeout(q))};
  const goster=()=>{if(!yeni||document.getElementById('guncel')||oynuyor())return;clearInterval(z);z=0;
@@ -104,15 +104,16 @@ const CANLI=(()=>{const ist=async c=>{const r=await fetch('https://firestore.goo
 const L=(()=>{
  const PROJE='game-de-kadas',ANAHTAR='AIzaSyAe6c2fjTVy7f4jXItfHIMHcWFE3HY2HlY',DENEME=false;
  // sıra = oyunun numarası, ana sayfayla aynı (Efe Mert, 27.12.2026: 10 oyun, 10 lig). pc: bilgisayar oyunu kendi ligine yazar, burada yalnız okunur
- const OY=[{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon',i:'yuz-efe'},{k:'usta',ad:'Burrito Ustası',b:'puan',y:'burrito-ustasi',i:'burrito'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi',i:'yuz-marti'},{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito',i:'ucan-tek'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru',i:'yuz-sofie'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie',i:'yuz-dobbie'},
+ // PC oyunu şimdilik ödülsüz, yerine Burrito Tırtılı (Efe Mert, 31.12.2026). PCL=true olursa PC ligi geri gelir; kayıtları silinmedi
+ const PCL=false,OY=[{k:'macera',ad:'De Kadas Macerası',b:'puan',y:'telefon',i:'yuz-efe'},{k:'usta',ad:'Burrito Ustası',b:'puan',y:'burrito-ustasi',i:'burrito'},{k:'bilgi',ad:'Menü Ustası',b:'puan',y:'menu-ustasi',i:'yuz-marti'},{k:'ucan',ad:'Uçan Burrito',b:'puan',y:'ucan-burrito',i:'ucan-tek'},{k:'yagmur',ad:'Yakala Sofie',b:'puan',y:'burrito-yagmuru',i:'yuz-sofie'},{k:'dobbie',ad:'Koş Dobbie',b:'puan',y:'kos-dobbie',i:'yuz-dobbie'},
   {k:'gizli',ad:'Gizli Eşyalar',az:1,b:'süre',y:'gizli-esyalar',i:'gizli-kapak',alt:[['gizli0','Pazar'],['gizli1','Mutfak'],['gizli2','Sunak'],['gizli3','Fiesta']]},{k:'esini',ad:'Eşini Bul',az:1,b:'hamle',y:'esini-bul',i:'kurukafa',alt:[['esini12','12 kart'],['esini20','20 kart'],['esini28','28 kart']]},
-  {k:'gustavo',ad:'Süper Gustavo',b:'puan',y:'super-gustavo',i:'yuz-gustavo'},
-  {k:'pc',ad:'De Kadas Adventure (PC)',b:'puan',pc:1,i:'yuz-vali',alt:[['hikaye','Hikâye'],['dayanma','Dayanma']]}],PC=k=>k=='hikaye'||k=='dayanma';OY.forEach((o,i)=>o.no=i+1);
+  {k:'gustavo',ad:'Süper Gustavo',b:'puan',y:'super-gustavo',i:'yuz-gustavo'},{k:'tirtil',ad:'Burrito Tırtılı',b:'puan',y:'burrito-tirtili',i:'yuz-tirtil'},
+  {k:'pc',ad:'De Kadas Adventure (PC)',b:'puan',pc:1,i:'yuz-vali',alt:[['hikaye','Hikâye'],['dayanma','Dayanma']]}].filter(o=>PCL||!o.pc),PC=k=>k=='hikaye'||k=='dayanma';OY.forEach((o,i)=>o.no=i+1);
  const ALAN=OY.filter(o=>!o.pc).flatMap(o=>o.alt?o.alt.map(a=>a[0]):[o.k]),YON=k=>/^(gizli|esini)/.test(k),
   // indirim yalnız zor bölümlerde (Efe Mert, 27.12.2026): Gizli Eşyalar'da Fiesta, Eşini Bul'da 28 kart; tek bölümlü oyunlar zaten gittikçe zorlaşır
-  IND=k=>!/^(gizli[0-2]|esini(12|20)|dayanma)$/.test(k);
+  IND=k=>!/^(gizli[0-2]|esini(12|20)|dayanma)$/.test(k)&&(PCL||!PC(k));
  // kabul edilen aralık; firestore.rules ile aynı olmalı
- const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],usta:[1,50000],macera:[1,20000],gustavo:[1,20000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],gizli3:[12,7200],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
+ const SINIR={ucan:[1,2000],yagmur:[1,12000],dobbie:[1,20000],bilgi:[1,20000],usta:[1,50000],macera:[1,20000],gustavo:[1,20000],tirtil:[1,8000],gizli0:[4,3600],gizli1:[4,3600],gizli2:[4,3600],gizli3:[12,7200],esini12:[6,500],esini20:[10,500],esini28:[14,500]};
  const kay=()=>{const r={};for(const k of ALAN){const v=parseInt(O.oku(k),10),s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return r};
  // aylık lig (Efe Mert, 27.12.2026): ay Türkiye saatiyle değişir ('2026-12'); firestore.rules ile aynı hesap
  // indirim yılbaşından sonra başlar (Efe Mert, 27.12.2026): Aralık 2026 ile Ocak 2027 tek dönemdir, birinciler 31 Ocak gecesi açıklanır, kodlar şubatta geçer
@@ -121,7 +122,7 @@ const L=(()=>{
  const kodlar=()=>{try{const j=JSON.parse(O.oku('lig-kod'))||{};if(!j[AR]&&j['2026-12'])j[AR]=j['2026-12'];return j}catch{return{}}},kodu=h=>{const j=kodlar();if(!j[h]){j[h]=[...crypto.getRandomValues(new Uint8Array(8))].map(b=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b&31]).join('');for(const q of Object.keys(j).sort().slice(0,-3))delete j[q];O.yaz('lig-kod',JSON.stringify(j))}return j[h]};
  const ozet=async(id,kd)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id+':'+kd)))].map(b=>b.toString(16).padStart(2,'0')).join('');
  // her oyunun kodu ayrıdır: 8 harf oyuncunun, son harf oyunun
- const HARF={ucan:'A',macera:'B',yagmur:'C',dobbie:'D',bilgi:'E',usta:'F',gizli3:'G',esini28:'H',gustavo:'J',hikaye:'K'},kodYaz=(kd,a)=>kd.slice(0,4)+'-'+kd.slice(4)+'-'+HARF[a];
+ const HARF={ucan:'A',macera:'B',yagmur:'C',dobbie:'D',bilgi:'E',usta:'F',gizli3:'G',esini28:'H',gustavo:'J',hikaye:'K',tirtil:'L'},kodYaz=(kd,a)=>kd.slice(0,4)+'-'+kd.slice(4)+'-'+HARF[a];
  // ilk dönem: o ana kadarki bütün rekorlar da Ocak 2027'ye sayılır
  const ARS=Date.UTC(2027,0,31,21),enk=(r,b)=>{for(const k in b)if(!r[k]||(YON(k)?b[k]<r[k]:b[k]>r[k]))r[k]=b[k];return r};
  const hkay=()=>{let j;try{j=JSON.parse(O.oku('ay')||'0')}catch{}const r={};if(j&&j.h==ay())for(const k of ALAN){const v=j.r[k],s=SINIR[k];if(v>=s[0]&&v<=s[1])r[k]=v}return ay()==AR?enk(r,kay()):r};
@@ -254,8 +255,8 @@ const L=(()=>{
  // Sayım dönem kaydının s alanında: n sonuna kadar oynanan oyun (sınır yok: Efe Mert, 30.12.2026), g farklı gün, d son sayılan gün, y kırılan rekor, m oynanan oyunlar (bit), c kaç çeşit, b lige katıldığı dönem. Sıra = birden çok kazananda hangisi takılır
  // ilk çerçeveler 31 Aralık gecesi (Efe Mert, 30.12.2026), ocak sonuna kadar takılı kalır: lig dönemi (Aralık + Ocak) ve kupa değişmez. Aralık sayımı /ay/2026-12 kaydında donar; kural o kayda yeni yıldan sonra yazdırmaz. Ocak çerçevelerinde aralık sayıları düşülür
  const CI='2026-12',YB=Date.UTC(2026,11,31,21),cay=()=>new Date(Date.now()+108e5).toISOString().slice(0,7),con=h=>h==AR?CI:onceki(h),cbit=h=>{const [y,m]=h.split('-').map(Number);return Date.UTC(y,m,1)-108e5};
- const CERCEVE={sampiyon:['👑','Ayın Şampiyonu','Bir oyunda birinci olup kupa kazanan'],canavar:['🎮','Ayın Oyun Canavarı','En çok oyun bitiren'],sadik:['📅','Ayın Sadık Oyuncusu','En çok farklı günde oynayan'],yukselen:['🚀','Ayın Yükseleni','Kendi rekorunu en çok kıran'],yeni:['🌱','Ayın Yeni Yıldızı','Yeni gelenlerin en iyisi'],kilpayi:['🥈','Kıl Payı','En çok ikinci olan'],kasif:['🧭','Ayın Kâşifi','Telefondaki 9 oyunun hepsini oynayan']},
-  SO=['macera','usta','bilgi','ucan','yagmur','dobbie','gizli','esini','gustavo'],gun=()=>Math.floor((Date.now()+108e5)/864e5),say1=m=>{let n=0;for(;m;m&=m-1)n++;return n},
+ const CERCEVE={sampiyon:['👑','Ayın Şampiyonu','Bir oyunda birinci olup kupa kazanan'],canavar:['🎮','Ayın Oyun Canavarı','En çok oyun bitiren'],sadik:['📅','Ayın Sadık Oyuncusu','En çok farklı günde oynayan'],yukselen:['🚀','Ayın Yükseleni','Kendi rekorunu en çok kıran'],yeni:['🌱','Ayın Yeni Yıldızı','Yeni gelenlerin en iyisi'],kilpayi:['🥈','Kıl Payı','En çok ikinci olan'],kasif:['🧭','Ayın Kâşifi','Bütün oyunları oynayan']},
+  SO=['macera','usta','bilgi','ucan','yagmur','dobbie','gizli','esini','gustavo','tirtil'],gun=()=>Math.floor((Date.now()+108e5)/864e5),say1=m=>{let n=0;for(;m;m&=m-1)n++;return n},
   // ilk dönemde 28 Aralık'tan beri tutulan oyun sayısıyla başlar; v: 68. sürümün günde 20 ile sınırlı sayısı bir kez düzeltildi
   sdur=()=>{let j;try{j=JSON.parse(O.oku('ay-say')||'0')}catch{}if(!j||j.h!=ay())j={h:ay(),n:0,g:0,d:0,y:0,m:0};if(j.h==AR&&!j.v){const o=oyn();j.v=1;j.n=Math.max(j.n,topla(o));SO.forEach((k,i)=>{if(o[k])j.m|=1<<i})}return j},
   sayaz=j=>O.yaz('ay-say',JSON.stringify(j)),
@@ -273,8 +274,10 @@ const L=(()=>{
    const [B,...S]=await Promise.all([Promise.all(odulAlan.map(async a=>[a,await N.liste(a,20,0,h)])),q('n',az),q('g',az+10),q('y',az),q('c',40)]),P=new Map,ki=x=>{const g=kok(x.ad);let e=P.get(g);if(!e)P.set(g,e={ad:x.ad,u:x.u,id:x.id,kim:new Set,n:0,g:0,y:0,m:0,iki:0,puan:0});e.p=e.p||x.p;for(const z of x.kim||[x])e.kim.add(z.id);if(h==AR?!A[g]:x.s?.b==h)e.yeni=1;return e};
    for(const [a,l] of B){const D=[...new Set(l.map(x=>x.r[a]))];for(const x of l){const e=ki(x),v=x.r[a],s=l.findIndex(z=>z.r[a]==v);if(v==D[0])e.kupa=(e.kupa||0)+1;else if(v==D[1])e.iki++;if(s<10)e.puan+=10-s}}
    for(const x of new Map(S.flat().map(x=>[x.id,x])).values()){const e=ki(x);e.n+=x.s.n;e.y+=x.s.y;e.g=Math.max(e.g,x.s.g);e.m|=x.s.m}for(const [g,e] of P)if(A[g])['n','g','y'].forEach((k,i)=>e[k]=Math.max(0,e[k]-A[g][i]));return cerVer(h,P,3)},
+  // kâşif: aralıkta 9 oyun vardı, ocaktan sonra 10
+  kbit=(h,m)=>h==CI?m&511:m,
   cerVer=(h,P,gn)=>{const T=[...P.values()].filter(e=>h==CI||!e.kupa),sade=e=>({id:e.id,ad:e.ad,u:e.u,p:e.p,kim:[...e.kim]}),enc=(f,az,v=f)=>{const b=Math.max(0,...T.map(f)),l=b<az?[]:T.filter(e=>f(e)==b);return{v:l.length?v(l[0]):0,kim:l.map(sade)}};
-   const sam=[...P.values()].filter(e=>e.kupa).sort((a,b)=>b.kupa-a.kupa||b.puan-a.puan).map(sade);return{h,sampiyon:h==CI?{v:0,kim:[],on:sam}:{v:0,kim:sam},canavar:enc(e=>e.n,5),sadik:enc(e=>e.g,gn),yukselen:enc(e=>e.y,2),yeni:enc(e=>e.yeni?e.puan:0,1),kilpayi:enc(e=>e.iki?e.iki*1000+e.puan:0,1,e=>e.iki),kasif:{v:9,kim:T.filter(e=>say1(e.m)==9).map(sade)}}},
+   const sam=[...P.values()].filter(e=>e.kupa).sort((a,b)=>b.kupa-a.kupa||b.puan-a.puan).map(sade);return{h,sampiyon:h==CI?{v:0,kim:[],on:sam}:{v:0,kim:sam},canavar:enc(e=>e.n,5),sadik:enc(e=>e.g,gn),yukselen:enc(e=>e.y,2),yeni:enc(e=>e.yeni?e.puan:0,1),kilpayi:enc(e=>e.iki?e.iki*1000+e.puan:0,1,e=>e.iki),kasif:{v:h==CI?9:10,kim:T.filter(e=>say1(kbit(h,e.m))==(h==CI?9:10)).map(sade)}}},
   // biten dönem değişmez, telefonda saklanır
   cerSak=h=>{const j=cerB.get(h);if(j)return j;try{const q=JSON.parse(O.oku('cerceve-'+h)||'null');if(!q?.sampiyon)return null;cerB.set(h,q);return q}catch{return null}},cerB=new Map,
   cer1=async h=>{let j=cerSak(h);if(!j){j=await cerHesap(h);cerB.set(h,j);if(Date.now()-cbit(h)>6e5)O.yaz('cerceve-'+h,JSON.stringify(j))}return j},
@@ -292,7 +295,7 @@ const L=(()=>{
  // dönemin birincileri (Efe Mert, 27.12.2026): kazandığı her oyun için ayrı kod, sonraki ay boyunca %10 indirim; kullanım sayısı sınırsız, en fazla 2 kişilik hesapta geçer (Efe Mert, 28.12.2026)
  const odul1=async()=>{const h=onceki(ay()),kd=kodlar()[h];if(!acik||!ad()||!kd||h<AR)return null;const q=await N.kisi(h);if(!q)return null;const s=await Promise.all(Object.keys(q.r).filter(IND).map(async k=>[k,await N.sira(k,q.r[k],h)])),b=s.filter(x=>x[1]==1).map(x=>x[0]);return b.length?{h,l:b.map(a=>({a,kod:kodYaz(kd,a)}))}:null};
  // kasada kontrol: kod kimin, hangi oyunun, süresi bitti mi
- const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a)return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g){if(!x.k&&!PC(a))x.k=(await tek(h,x.id))?.k;if(x.k&&x.k==await ozet(PC(a)?x.id.slice(3):x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i}}}}return null};
+ const dogrula=async g=>{const kd=g.toUpperCase().replace(/[^A-Z0-9]/g,''),a=Object.keys(HARF).find(q=>HARF[q]==kd[8]);if(kd.length!=9||!a||!IND(a))return null;let h=onceki(ay());for(let i=0;i<2&&h>=AR;i++,h=onceki(h)){const l=await N.liste(a,20,0,h);for(const q of l)if(q.r[a]==l[0].r[a]){const g=q.kim||[q];for(const x of g){if(!x.k&&!PC(a))x.k=(await tek(h,x.id))?.k;if(x.k&&x.k==await ozet(PC(a)?x.id.slice(3):x.id,kd.slice(0,8)))return{ad:q.ad,h,a,bitti:!!i}}}}return null};
  // kazanılan kodlar telefonda saklanır, Bildirimler sayfasında her zaman görünür
  const oduller=()=>{try{return(JSON.parse(O.oku('oduller'))||[]).filter(q=>q.l)}catch{return[]}},sonraki=h=>{const [y,m]=h.split('-').map(Number);return m<12?y+'-'+String(m+1).padStart(2,'0'):y+1+'-01'},gecerli=h=>{const a=sonraki(h),[y,m]=a.split('-').map(Number),[ad,yl]=ayAd(a).split(' ');return{ay:a,yazi:`1 ${ad} - ${new Date(Date.UTC(y,m,0)).getUTCDate()} ${ad} ${yl}`}};
  const odul=async()=>{const q=await odul1();if(q)O.yaz('oduller',JSON.stringify([q,...oduller().filter(x=>x.h!=q.h)].slice(0,3)));return q};
@@ -331,7 +334,7 @@ const L=(()=>{
    // kart açıkken başkası derece yaparsa liste yenilenir
    const kes=CANLI.izle(()=>{if(!K.isConnected)return kes();sak.clear();getir()}),zk=setInterval(()=>{if(!K.isConnected){kes();clearInterval(zk)}},3000)}}
  {const o=OY.find(o=>o.y&&location.pathname.includes('/'+o.y+'/'));if(o)SAY(o.y)}
- return{acik,DENEME,RG,RENK,res,resim,resimSec,kendiR,OY,IND,PC,AR,son,sonSira,kay,lp,yol:k=>OY.find(o=>o.k==k).pc?'../':'../'+OY.find(o=>o.k==k).y+'/'+(DENEME?'index.html':''),top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,isim,bekle,say,oyuncular,oyuncu,zirve,kupalar,CERCEVE,cerceveler,cerSimdi,sayim:()=>{const j=sdur(),A=cay()==AR&&cerSak(CI)?.s?.[kok(ad())]||[0,0,0];return{canavar:Math.max(0,j.n-A[0]),sadik:Math.max(0,j.g-A[1]),yukselen:Math.max(0,j.y-A[2]),kasif:say1(j.m)}},benim,adHata,sHata,sifre,sifresiz:()=>!DENEME&&!!ad()&&!kur(),katil,ayril,gonder,RUT,rut,rutAra,ay,onceki,ayAd,kalan,odul,oduller,gecerli,bild,dogrula,hkay,hyaz,canli:f=>CANLI.izle((q,b)=>{sak.clear();f(q,b)}),liste:(a,n,o,h)=>N.liste(a,n,o,h),sira:(k,v,h)=>N.sira(k,v,h),ben:()=>uid}})();
+ return{acik,DENEME,RG,RENK,res,resim,resimSec,kendiR,OY,IND,PC,AR,son,sonSira,kay,lp,yol:k=>OY.find(o=>o.k==k).pc?'../':'../'+OY.find(o=>o.k==k).y+'/'+(DENEME?'index.html':''),top,goster,tamAd,ulke,ulkeler,uad,bayrak,ad,isim,bekle,say,oyuncular,oyuncu,zirve,kupalar,CERCEVE,cerceveler,cerSimdi,sayim:()=>{const j=sdur(),A=cay()==AR&&cerSak(CI)?.s?.[kok(ad())]||[0,0,0];return{canavar:Math.max(0,j.n-A[0]),sadik:Math.max(0,j.g-A[1]),yukselen:Math.max(0,j.y-A[2]),kasif:say1(kbit(cay(),j.m))}},benim,adHata,sHata,sifre,sifresiz:()=>!DENEME&&!!ad()&&!kur(),katil,ayril,gonder,RUT,rut,rutAra,ay,onceki,ayAd,kalan,odul,oduller,gecerli,bild,dogrula,hkay,hyaz,canli:f=>CANLI.izle((q,b)=>{sak.clear();f(q,b)}),liste:(a,n,o,h)=>N.liste(a,n,o,h),sira:(k,v,h)=>N.sira(k,v,h),ben:()=>uid}})();
 // kullanıcı adı zorunlu (Efe Mert, 28.12.2026): ana menü ve bütün oyunlar, ad yazılmadan açılmaz; oyuncu böylece lige de girer. İnternet yoksa ad telefonda bekler (lig-bekle), bağlanınca lige yazılır
 // şifre alanı (Efe Mert, 29.12.2026): adı unutan tarayıcılarda aynı ad ve şifreyle devam edilir; name/autocomplete sayesinde iPhone şifreyi kaydetmeyi önerir
 const SIFRE_ALAN=e=>`<label for="isimS">${e}</label><div class="sf"><input id="isimS" name="password" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="current-password" enterkeyhint="done" placeholder="4 rakam"><button type="button" class="gz" aria-pressed="false">Göster</button></div>`,
