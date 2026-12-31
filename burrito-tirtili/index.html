@@ -64,6 +64,6 @@ let bs=null;T.c.addEventListener('pointerdown',e=>{bs=[e.pointerId,e.clientX,e.c
 T.c.addEventListener('pointermove',e=>{if(!bs||e.pointerId!=bs[0])return;const a=e.clientX-bs[1],b=e.clientY-bs[2];if(Math.max(Math.abs(a),Math.abs(b))<18)return;don(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0);bs[1]=e.clientX;bs[2]=e.clientY});
 for(const q of['pointerup','pointercancel'])T.c.addEventListener(q,()=>{bs=null});
 addEventListener('keydown',e=>{const i=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key),j='wdsa'.indexOf(e.key.toLowerCase()),n=i>=0?i:e.key.length==1?j:-1;if(n>=0&&(D.durum=='bekle'||D.durum=='oyna')){e.preventDefault();if(!e.repeat)don(n)}});
-O.kart(`<div class="res"><img src="../resim/tirtil.webp" alt="" style="max-width:100%"></div><h1>Burrito Tırtılı</h1><p>Parmağını kaydırarak tırtıla yön ver. Her burritoda uzar ve hızlanır. Çite, kaktüse ve kendi kuyruğuna çarpma!</p>`,[['Başla',basla]]);
+O.kart(`<div class="res"><img src="../resim/tirtil.webp" alt="" style="max-width:100%"></div><h1>Burrito Tırtılı</h1><p>Parmağını kaydırarak tırtıla yön ver. Her burritoda uzar ve hızlanır. Çite, kaktüse ve kendi kuyruğuna çarpma!</p>`,[['Başla',basla],['Ana menüye dön','../']]);
 })();
 </script></body></html>
