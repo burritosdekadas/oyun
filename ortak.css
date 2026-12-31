@@ -38,6 +38,7 @@ button:active,.dugme:active{transform:translateY(2px)}
 .ligl .ben{background:#0f6f6b;border-radius:10px;outline:2px solid #ffd05a;outline-offset:-2px}.ligl .ben span{font-size:18px;font-weight:800;color:#ffd05a}.ligl .ben b{font-size:17px}.ligl .ara{box-shadow:0 -2px 0 #8d5a9a}.ligl .bos{color:#b995c4}
 #kart .iki{display:flex;gap:8px}#kart .iki>*{flex:1 1 auto;padding:0 8px;font-size:15px}
 @media(max-height:700px){#kart.bit .res{display:none}}
+@media(max-height:600px) and (orientation:portrait){#kart .res{height:70px;--yb:68px}}
 #kart .ikinci{background:#6b3a78;color:var(--bone)}
 @media(max-height:430px){#perde{padding:8px}#kart{width:min(620px,100%);padding:12px 18px}#kart .res{--yb:70px;height:70px;margin-bottom:4px}#kart h1{font-size:25px}#kart p{margin-bottom:8px;font-size:15px}#kart .puan{font-size:40px}#kart .tus{flex-direction:row}#kart .tus>*{flex:1;min-height:44px}}
 @media(max-height:430px) and (min-width:560px){#kart.bit{display:grid;grid-template-columns:1fr 1.25fr;column-gap:18px;align-items:center;width:min(680px,100%)}#kart.bit>*{grid-column:1}#kart.bit .ligl{grid-column:2;grid-row:1/6;margin:0}#kart.bit .tus{grid-column:1/-1;margin-top:10px}#kart.bit .iki{flex:2 1 auto}#kart.bit .tus>*{padding:0 8px;font-size:14px}#kart.bit .iki>*{font-size:14px;min-height:44px}}
