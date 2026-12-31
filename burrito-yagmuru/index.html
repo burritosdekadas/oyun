@@ -104,7 +104,7 @@ function bitir(kazandi){const son=D.fin;D.oyun=false;D.fin=0;D.l=[];D.sm=[];D.at
 // Sofie son dokunan parmağı izler; parmak tuşların üstüne ya da ekranın kenarına gitse de bırakmaz
 let pr=null;const it=e=>{if(D.oyun)D.x=e.clientX},brk=e=>{if(e.pointerId===pr)pr=null};T.c.addEventListener('pointerdown',e=>{pr=e.pointerId;it(e)});addEventListener('pointermove',e=>{if(e.pointerType=='mouse'?e.target==T.c||e.pointerId===pr:pr===null&&!e.target.closest?.('a,button')||e.pointerId===pr)it(e)});addEventListener('pointerup',brk);addEventListener('pointercancel',brk);
 addEventListener('keydown',e=>{tus[e.key]=1});addEventListener('keyup',e=>{tus[e.key]=0});addEventListener('blur',()=>{for(const k in tus)tus[k]=0});
-O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Biber yağmurundan ve yanan sombrerolardan kaç, Sofie'yi kaleye ulaştır!</p>`,[['Başla',basla]]);
+O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Biber yağmurundan ve yanan sombrerolardan kaç, Sofie'yi kaleye ulaştır!</p>`,[['Başla',basla],['Ana menüye dön','../']]);
 window.oyun.adim=adim;window.oyun.kur=v=>Object.assign(D,v);
 })();
 </script></body></html>
