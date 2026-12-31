@@ -1540,7 +1540,12 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Gizli Eşyalar’da Fiesta bölümü, Eşini Bul’da 28 kart indirim kazandırır.","The discount is won in Fiesta in Hidden Objects and with 28 cards in Find the Pair."],
 ["Bütün oyunları oynayan","Played all the games"],
 ["{} / 10 oyun","{} / 10 games"],
-["Bu altı çerçeveyi en çok oyun bitiren, en çok farklı günde oynayan, bütün oyunları oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan alır.","These six go to whoever plays the most games, plays on the most days, plays all the games, breaks their own record the most times, is the best new player, or comes second in the most games."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Bu altı çerçeveyi en çok oyun bitiren, en çok farklı günde oynayan, bütün oyunları oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan alır.","These six go to whoever plays the most games, plays on the most days, plays all the games, breaks their own record the most times, is the best new player, or comes second in the most games."],
+["Özel çerçeveler bu gece sahiplerini buluyor!","Tonight, the special frames find their owners!"],
+["Ayın Oyun Canavarı, Ayın Sadık Oyuncusu, Ayın Yükseleni, Ayın Yeni Yıldızı, Kıl Payı ve Ayın Kâşifi bu gece 00.00\u0027da belli oluyor. Kazananlar çerçevesini ocak sonuna kadar takar.","Gamer, Loyal Player, Rising Star, Newcomer and Explorer of the Month, plus So Close, are announced tonight at 00:00. Winners wear their frame until the end of January."],
+["3D taçlı şampiyon çerçevesi ise 31 Ocak gecesi kupayla geliyor.","The champion frame with the 3D crown arrives with the trophy on the night of January 31."],
+["Çerçeveleri gör","See the frames"],
+["Bildirimleri aç","Turn on notifications"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];

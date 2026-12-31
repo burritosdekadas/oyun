@@ -38,7 +38,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // güncelleme (Efe Mert, 28.12.2026): eski sürüm açıksa ekrana yazı çıkar, ortadaki tuşa basınca oyun o anda yenilenir. Oyunun ortasında çıkmaz, oyun bitince ya da menüye dönünce çıkar
-(()=>{const SURUM='dekadas-73',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
+(()=>{const SURUM='dekadas-74',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
  const gor=i=>{const e=document.getElementById(i);return!!e&&!e.hidden},oynuyor=()=>document.body.classList.contains('oyn')||!!document.getElementById('say')||gor('hud')&&!gor('end');
  const say=(a,ms)=>{const k=new AbortController(),q=setTimeout(()=>k.abort(),ms);return fetch(a,{cache:'reload',signal:k.signal}).then(async r=>{if(!r.ok)throw 0;await r.blob()}).finally(()=>clearTimeout(q))};
  const goster=()=>{if(!yeni||document.getElementById('guncel')||oynuyor())return;clearInterval(z);z=0;
