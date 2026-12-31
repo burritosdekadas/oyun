@@ -66,6 +66,14 @@ main{max-width:620px}h2{line-height:1.16}
 @media(max-width:350px){#kolay .res{min-height:140px}#kolay .yazi{padding:12px 10px}#kolay p{font-size:16px}}
 @media(max-height:430px){.no{font-size:42px}}
 @media(prefers-reduced-motion:reduce){.kos,#giris .kay,#logo *{animation:none!important}}
+/* tek günlük duyuru (duyuru.js) */
+#duyuru{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:16px;background:#1c0825f2;overflow:auto;text-align:center}
+#duyuru>div{width:min(430px,100%);background:#4a1f5a;border-radius:24px;padding:20px 18px 16px;color:#fff3dc}
+#duyuru .cs{display:grid;grid-template-columns:repeat(6,1fr);justify-items:center;margin:2px 0 14px}#duyuru dk-r{width:min(40px,10.4vw);height:min(40px,10.4vw);margin:0}
+#duyuru h2{margin:0 0 10px;font:800 27px/1.12 'Baloo 2',Nunito,sans-serif;color:#ffd05a;text-wrap:balance}#duyuru p{margin:0 0 12px;font-size:17px;line-height:1.38;font-weight:700;text-wrap:pretty}
+#duyuru a,#duyuru button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:10px;border:0;border-radius:16px;background:#7a4a89;color:#fff;font:800 20px/1.1 'Baloo 2',Nunito,sans-serif;text-decoration:none}
+#duyuru .ana{background:#ff9d1c;color:#33113d;box-shadow:0 4px 0 #b3560a}#duyuru button{background:none;min-height:46px;margin-top:6px}
+@media(max-height:480px){#duyuru>div{width:min(680px,100%);padding:14px 18px 10px}#duyuru h2{font-size:23px}#duyuru p{font-size:15px;margin-bottom:6px}}
 </style></head><body>
 
 <header id="giris"><div class="kay kn"></div><div class="kay ky"></div><div class="kum"></div><img class="bay" src="resim/bayrak.webp" alt="">
@@ -97,7 +105,7 @@ main{max-width:620px}h2{line-height:1.16}
 <button type="button" class="cev yz" id="simgeAlt" hidden></button><button type="button" class="cev yz" id="yonBtn" hidden></button>
 <button type="button" class="cik yz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
 <a href="kurallar/" class="cev yz" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:50px;border-radius:14px;margin-top:10px">Kurallar ve gizlilik</a>
-<p id="surum" class="yz">Sürüm 73</p>
+<p id="surum" class="yz">Sürüm 74</p>
 </main>
 <div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2 id="vedaB" data-u3>Görüşürüz!</h2><p class="yz"></p><button type="button" class="yz">Ana ekrana dön</button><button type="button" class="geri yz">Oyunlara geri dön</button></div></div>
 <script>// 3D yazı (Efe Mert, 27.12.2026): "De Kadas Family" logosunun harfleriyle başlık kurar. Harf resmi: ciz-harf.js -> resim/harf.webp
@@ -140,7 +148,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // güncelleme (Efe Mert, 28.12.2026): eski sürüm açıksa ekrana yazı çıkar, ortadaki tuşa basınca oyun o anda yenilenir. Oyunun ortasında çıkmaz, oyun bitince ya da menüye dönünce çıkar
-(()=>{const SURUM='dekadas-73',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
+(()=>{const SURUM='dekadas-74',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
  const gor=i=>{const e=document.getElementById(i);return!!e&&!e.hidden},oynuyor=()=>document.body.classList.contains('oyn')||!!document.getElementById('say')||gor('hud')&&!gor('end');
  const say=(a,ms)=>{const k=new AbortController(),q=setTimeout(()=>k.abort(),ms);return fetch(a,{cache:'reload',signal:k.signal}).then(async r=>{if(!r.ok)throw 0;await r.blob()}).finally(()=>clearTimeout(q))};
  const goster=()=>{if(!yeni||document.getElementById('guncel')||oynuyor())return;clearInterval(z);z=0;
@@ -441,6 +449,15 @@ document.querySelectorAll('.cik').forEach(b=>b.onclick=()=>{son=b;cik.hidden=ios
 cik.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen()}catch{}window.close();setTimeout(()=>{if(document.hidden)return;const n=window.navigation?.currentEntry?.index||0;if(uyg()&&!ios&&n>0){try{sessionStorage.setItem('dk-cik','1')}catch{}history.go(-n);setTimeout(anlat,900)}else anlat()},500)};
 const anlat=()=>{try{sessionStorage.removeItem('dk-cik')}catch{}cik.hidden=true;yazi.textContent=yol();ac(true);geri.focus({preventScroll:true})},sardi=()=>{try{return sessionStorage.getItem('dk-cik')}catch{}};if(sardi())anlat();const don=()=>{ac(false);son?.focus({preventScroll:true})};geri.onclick=don;addEventListener('keydown',e=>{if(e.key=='Escape'&&!v.hidden)don()});addEventListener('pageshow',e=>{if(e.persisted)sardi()?anlat():ac(false)})}</script>
 <script>{const b=document.getElementById('yonBtn'),yaz=()=>b.textContent=YON.doner()?'Ekran dönmesi: açık':'Ekran dönmesi: kapalı';if(YON.app){b.hidden=false;yaz();b.onclick=()=>{const p=YON.sec(YON.doner()?innerHeight>innerWidth?'portrait':'landscape':'any');yaz();p.then(yaz)}}}</script>
+<script>// tek günlük duyuru (Efe Mert, 31.12.2026): saat 13.00'ten gece 00.00'a kadar ana menüde her telefonda bir kez çıkar. Ad penceresi, güncelleme ve çıkış ekranı varken bekler. Sonraki duyuruda BAS, BIT, AD ve yazı değişir
+{const BAS=Date.UTC(2026,11,31,10),BIT=Date.UTC(2026,11,31,21),AD='cerceve-1231',D=document,gordu=()=>{try{return localStorage.getItem('dk-duyuru')==AD}catch{return true}};let d,z,son;
+const kapat=()=>{d?.remove();d=0;clearInterval(z);D.documentElement.style.overflow='';D.querySelectorAll('header,main').forEach(e=>e.inert=false);son?.focus?.({preventScroll:true})};
+const bak=()=>{const t=Date.now();if(t>=BIT||!d&&gordu())return kapat();if(d){d.style.visibility=D.getElementById('guncel')?'hidden':'';return}if(t<BAS||D.hidden||!LIG.L.ad()&&!LIG.L.bekle()||D.getElementById('isim')||D.getElementById('guncel')||!D.getElementById('veda').hidden)return;
+ d=D.createElement('div');d.id='duyuru';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','duyB');
+ d.innerHTML=`<div><div class="cs" aria-hidden="true">${[['canavar','gustavo.4'],['sadik','dobbie.8'],['yukselen','yagmur.2'],['yeni','sofie.6'],['kilpayi','nazli.a'],['kasif','yigit.c']].map(([c,r])=>LIG.L.res(r,'',c)).join('')}</div><h2 id="duyB">Özel çerçeveler bu gece sahiplerini buluyor!</h2><p>Ayın Oyun Canavarı, Ayın Sadık Oyuncusu, Ayın Yükseleni, Ayın Yeni Yıldızı, Kıl Payı ve Ayın Kâşifi bu gece 00.00’da belli oluyor. Kazananlar çerçevesini ocak sonuna kadar takar.</p><p>3D taçlı şampiyon çerçevesi ise 31 Ocak gecesi kupayla geliyor.</p><a class="ana" href="profil/#cer">Çerçeveleri gör</a><a href="bildirimler/">Bildirimleri aç</a><button type="button">Kapat</button></div>`;
+ son=D.activeElement;D.body.append(d);D.documentElement.style.overflow='hidden';D.querySelectorAll('header,main').forEach(e=>e.inert=true);
+ const g=()=>{try{localStorage.setItem('dk-duyuru',AD)}catch{}};d.querySelectorAll('a').forEach(a=>a.addEventListener('click',g));d.querySelector('button').onclick=()=>{g();kapat()};d.querySelector('.ana').focus({preventScroll:true})};
+D.addEventListener('keydown',e=>{if(e.key=='Escape'&&d)d.querySelector('button').click()});addEventListener('pageshow',e=>{if(e.persisted&&d&&gordu())kapat()});if(Date.now()<BIT&&!gordu()){z=setInterval(bak,1000);setTimeout(bak,300)}}</script>
 <script>// ana ekrana simge: Android'de tek dokunuş, iPhone'da resimli tarif (Apple sayfanın kendiliğinden eklemesine izin vermez). Simgeden açılınca düğme çıkmaz
 (()=>{const b=document.getElementById('simgeBtn'),kutu=document.getElementById('indir');if(!b)return;const kurulu=matchMedia('(display-mode: fullscreen)').matches&&!document.fullscreenElement||matchMedia('(display-mode: standalone)').matches||navigator.standalone,ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,ic=/FBAN|FBAV|Instagram|; wv\)/.test(navigator.userAgent);let sor=null;
  if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
