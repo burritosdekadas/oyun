@@ -3,7 +3,7 @@
 <script>
 (async()=>{
 const R=await O.resimler(['dobbie','kaktus-1','kaktus-2','kaktus-3','taco','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon','kurukafa','yuz-dobbie']);
-const yeni=()=>({oyun:false,yol:0,hiz:290,p:[],pat:0,y:0,vy:0,zip:0,can:3,kor:0,taco:0,en:[],ta:[],son:760,dev:1,toz:[],kare:0,var:0,ek:0});let D=yeni(),s=1,VW=520,VH=400,yer=320;window.oyun=()=>D;
+const yeni=()=>({oyun:false,yol:0,hiz:290,p:[],pat:0,y:0,vy:0,zip:0,can:3,kor:0,taco:0,en:[],ta:[],son:760,dev:1,toz:[],kare:0,var:0,ek:0});let D=yeni(),s=1,VW=520,VH=400,yer=320;
 // kaleye koşu (Efe Mert, 27.12.2026): her 500 metrede yeni bir zorluk, 3000 metrede kale
 const KALE=3000,SON=KALE*50,DUYURU={500:'Çalılar yuvarlanıyor!',1000:'Büyük kaktüsler! İki kez zıpla!',1500:'Kurukafalar! Altlarından koş!',2000:'Büyük kaktüsler! İki kez zıpla!',2500:'Kale göründü, dayan!',2750:'Az kaldı!'};
 const CALI=(()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=192;x.translate(96,96);x.lineCap='round';x.fillStyle='#8a4a1e';x.beginPath();x.arc(0,0,74,0,7);x.fill();for(const[r,w,n]of[['#4a2410',9,13],['#b06a2c',6,17],['#e8a856',3.5,15]]){x.strokeStyle=r;x.lineWidth=w;for(let i=0;i<n;i++){const a=i*2.4+w,R=26+(i*37%50);x.beginPath();x.ellipse(Math.cos(a)*(82-R)*.8,Math.sin(a)*(82-R)*.8,R,R*(.45+(i%4)*.15),a*1.7,i,i+4.4);x.stroke()}}x.strokeStyle='#4a2410';x.lineWidth=5;for(let i=0;i<18;i++){const a=i*.349+.1;x.beginPath();x.moveTo(Math.cos(a)*72,Math.sin(a)*72);x.lineTo(Math.cos(a+.16)*92,Math.sin(a+.16)*92);x.stroke()}return c})();
