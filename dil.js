@@ -1525,7 +1525,7 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Bu altı çerçeveyi en çok oyun bitiren, en çok farklı günde oynayan, telefondaki 9 oyunun hepsini oynayan, kendi rekorunu en çok kıran, yeni gelenlerin en iyisi ve en çok ikinci olan alır.","These six go to whoever plays the most games, plays on the most days, plays all 9 phone games, breaks their own record the most times, is the best new player, or comes second in the most games."],
 ["Sonuna kadar oynadığın her oyun sayılır, yarıda bıraktığın sayılmaz.","Every game you play to the end counts, games you leave halfway do not."],
 ["Çerçeve indirim kazandırmaz.","Frames don\u0027t come with a discount."],
-["Kullanıcı adın, ülken, seçtiğin profil resmi, puanların, kaç oyun ve kaç gün oynadığın, kazandığın kupalar ve çerçeveler saklanır.","We keep your username, country, profile picture, scores, how many games and days you played, and the trophies and frames you won."],
+["Kullanıcı adın, ülken, seçtiğin profil resmi, puanların, son oyunlarının başlama ve bitiş saati, kaç oyun ve kaç gün oynadığın, kazandığın kupalar ve çerçeveler saklanır.","We keep your username, country, profile picture, scores, the start and end times of your latest games, how many games and days you played, and the trophies and frames you won."],
 ["Burrito Tırtılı","Burrito Caterpillar"],
 ["Tırtılı kaydırarak yönet, burritoları ye, uzadıkça kuyruğuna çarpma.","Swipe to steer the caterpillar, eat the burritos and don\u0027t hit your own tail as you grow."],
 ["Parmağını kaydırarak tırtıla yön ver. Her burritoda uzar ve hızlanır. Çite, kaktüse ve kendi kuyruğuna çarpma!","Swipe to steer the caterpillar. It gets longer and faster with every burrito. Don\u0027t hit the fence, a cactus or your own tail!"],
@@ -1545,7 +1545,12 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 ["Ayın Oyun Canavarı, Ayın Sadık Oyuncusu, Ayın Yükseleni, Ayın Yeni Yıldızı, Kıl Payı ve Ayın Kâşifi bu gece 00.00\u0027da belli oluyor. Kazananlar çerçevesini ocak sonuna kadar takar.","Gamer, Loyal Player, Rising Star, Newcomer and Explorer of the Month, plus So Close, are announced tonight at 00:00. Winners wear their frame until the end of January."],
 ["3D taçlı şampiyon çerçevesi ise 31 Ocak gecesi kupayla geliyor.","The champion frame with the 3D crown arrives with the trophy on the night of January 31."],
 ["Çerçeveleri gör","See the frames"],
-["Bildirimleri aç","Turn on notifications"]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Bildirimleri aç","Turn on notifications"],
+["Bu puan lige girmedi. Oynarken internetin açık olsun.","This score did not enter the league. Stay online while you play."],
+[" Bu puan lige girmedi. Oynarken internetin açık olsun."," This score did not enter the league. Stay online while you play."],
+["Lige bağlanılamadı. İnternetsiz oynanan oyunun puanı lige girmez, rekorun telefonunda kalır.","Couldn\u0027t reach the league. Offline scores do not enter the league, your record stays on your phone."],
+["Eski puanların yalnız bu telefonda görünür. Katılınca bundan sonraki puanların lige yazılır.","Your old scores are only visible on this phone. Once you join, your new scores go into the league."],
+["Puanının lige girmesi için oynarken internetin açık olmalı. İnternetsiz de oynarsın ama o puan yalnız telefonunda kalır.","You must be online while playing for your score to enter the league. You can play offline, but that score stays only on your phone."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
