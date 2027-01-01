@@ -7,7 +7,7 @@ const IY=['domates','avokado','misir','peynir','marul'],FINAL=90,SALDIRI=20,HIZL
 const R=await O.resimler([...IY,'biber','burrito','sombrero','sepet','sofie','col','bayrak','kale','koy','kanyon','agave','kadife','tas','balon']);
 // kalenin resmindeki kaba gri gölge silinir (büyük çizilince görünüyor)
 {const c=document.createElement('canvas'),i=R.kale;c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);const I=x.getImageData(0,0,c.width,c.height),d=I.data,w=c.width;for(let p=0;p<d.length;p+=4){const X=(p>>2)%w/w,Y=((p>>2)/w|0)/c.height;if(X>.7&&Y>.72&&(Y-.72)>(.93-X)*.9-.02&&Math.max(d[p],d[p+1],d[p+2])-Math.min(d[p],d[p+1],d[p+2])<24)d[p+3]=0}x.putImageData(I,0,0);R.kale=c}
-const yeni=(oyun,x)=>({oyun,x,hx:x,yon:1,kos:0,l:[],p:[],gec:0,fin:0,ft:0,kor:0,bos:.5,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0,kon:[],sm:[],at:[],sy:-1,sn:0});let D=yeni(false,0);window.oyun=()=>D;
+const yeni=(oyun,x)=>({oyun,x,hx:x,yon:1,kos:0,l:[],p:[],gec:0,fin:0,ft:0,kor:0,bos:.5,puan:0,can:3,seri:0,son:.4,bon:9,sars:0,tut:0,kon:[],sm:[],at:[],sy:-1,sn:0});let D=yeni(false,0);
 const tus={};let A=0,sol=0,s=1;
 // manzara ve parlak malzemeler ekran boyuna göre bir kez hazırlanır
 let Z=null;const hazir=(w,h,ciz)=>{const o=T.c.width/T.W,c=document.createElement('canvas');c.width=Math.max(1,Math.round(w*o));c.height=Math.max(1,Math.round(h*o));const x=c.getContext('2d');x.imageSmoothingQuality='high';x.scale(c.width/w,c.height/h);ciz(x,w,h);return c};
@@ -105,6 +105,6 @@ function bitir(kazandi){const son=D.fin;D.oyun=false;D.fin=0;D.l=[];D.sm=[];D.at
 let pr=null;const it=e=>{if(D.oyun)D.x=e.clientX},brk=e=>{if(e.pointerId===pr)pr=null};T.c.addEventListener('pointerdown',e=>{pr=e.pointerId;it(e)});addEventListener('pointermove',e=>{if(e.pointerType=='mouse'?e.target==T.c||e.pointerId===pr:pr===null&&!e.target.closest?.('a,button')||e.pointerId===pr)it(e)});addEventListener('pointerup',brk);addEventListener('pointercancel',brk);
 addEventListener('keydown',e=>{tus[e.key]=1});addEventListener('keyup',e=>{tus[e.key]=0});addEventListener('blur',()=>{for(const k in tus)tus[k]=0});
 O.kart(`<div class="res"><img src="../resim/domates.webp" alt=""><img src="../resim/burrito.webp" alt=""><img src="../resim/avokado.webp" alt=""></div><h1>Yakala Sofie</h1><p>Parmağını kaydır, Sofie malzemeleri tortillayla yakalasın. Oyun gittikçe hızlanır. Biber yağmurundan ve yanan sombrerolardan kaç, Sofie'yi kaleye ulaştır!</p>`,[['Başla',basla],['Ana menüye dön','../']]);
-window.oyun.adim=adim;window.oyun.kur=v=>Object.assign(D,v);
+
 })();
 </script></body></html>
