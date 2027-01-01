@@ -32,7 +32,7 @@ await O.resimler(['kurukafa','gizli-esya',...K.slice(0,14).map(k=>k[0])]);
 const m=document.getElementById('masa');let n=12,acik=[],hamle=0,bulunan=0,kilit=false,son=0;
 function yerles(){m.classList.toggle('sik',n>20);const W=m.clientWidth-12,H=m.clientHeight-4;let en={w:0};for(let c=2;c<=n/2;c++){const r=Math.ceil(n/c);if(n%c&&(n<28||c*r-n>c/2))continue;const w=Math.min((W-(c-1)*8)/c,(H-(r-1)*8)/r/1.16,170);if(w>en.w)en={w,c}}m.style.setProperty('--w',en.w+'px');m.style.setProperty('--h',en.w*1.16+'px');m.style.gridTemplateColumns=`repeat(${en.c},var(--w))`}
 const yaz=()=>O.bilgi(`<span><b>${bulunan}</b>/${n/2} eş</span><span>${hamle} hamle</span>`);
-function kur(adet){n=adet;acik=[];hamle=bulunan=0;kilit=false;const d=kar(secK(n/2).flatMap(i=>[i,i]));
+function kur(adet){n=adet;O.bas('esini'+n);acik=[];hamle=bulunan=0;kilit=false;const d=kar(secK(n/2).flatMap(i=>[i,i]));
  m.innerHTML='';d.forEach((k,i)=>{const b=document.createElement('button');b.type='button';b.className='k';b.dataset.k=k;b.setAttribute('aria-label','Kapalı kart '+(i+1));b.innerHTML=`<span><i class="arka"></i><i class="on">${yuz(k)}<em>${K[k][1]}</em></i></span>`;b.onclick=()=>sec(b,i);m.append(b)});yerles();yaz()}
 function sec(b,i){if(b.classList.contains('buldu')||acik.includes(b))return;if(kilit){kapat()}O.S.cevir();b.classList.add('ac');b.setAttribute('aria-label',K[b.dataset.k][1]);acik.push(b);if(acik.length<2)return;hamle++;
  if(acik[0].dataset.k==acik[1].dataset.k){const a=acik;acik=[];bulunan++;setTimeout(()=>{a.forEach(q=>q.classList.add('buldu'));O.S.al(bulunan)},260);if(bulunan==n/2)setTimeout(bitir,1100)}else{kilit=true;son=setTimeout(kapat,850)}yaz()}
