@@ -107,7 +107,7 @@ main{max-width:620px}h2{line-height:1.16}
 <button type="button" class="cev yz" id="simgeAlt" hidden></button><button type="button" class="cev yz" id="yonBtn" hidden></button>
 <button type="button" class="cik yz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6a1 1 0 00-1 1v14a1 1 0 001 1h8M11 12h9M16.500 8l4 4-4 4"/></svg>Çıkış</button>
 <a href="kurallar/" class="cev yz" style="display:flex;align-items:center;justify-content:center;text-decoration:none;min-height:50px;border-radius:14px;margin-top:10px">Kurallar ve gizlilik</a>
-<p id="surum" class="yz">Sürüm 75</p>
+<p id="surum" class="yz">Sürüm 76</p>
 </main>
 <div id="veda" role="dialog" aria-modal="true" aria-labelledby="vedaB" hidden><div><img src="resim/logo-bdk.webp" alt="Burritos de Kadas" width="860" height="385"><h2 id="vedaB" data-u3>Görüşürüz!</h2><p class="yz"></p><button type="button" class="yz">Ana ekrana dön</button><button type="button" class="geri yz">Oyunlara geri dön</button></div></div>
 <script>// 3D yazı (Efe Mert, 27.12.2026): "De Kadas Family" logosunun harfleriyle başlık kurar. Harf resmi: ciz-harf.js -> resim/harf.webp
@@ -150,7 +150,7 @@ window.GIT=u=>{location.href=u};
  addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||a.target||a.hasAttribute('download')||!a.href.startsWith(kok)||a.getAttribute('href')[0]=='#')return;e.preventDefault();GIT(a.href)});
  if(location.pathname.replace(/index\.html$/,'')!=new URL(kok).pathname)try{new CloseWatcher().onclose=()=>GIT(kok)}catch(x){}})();
 // güncelleme (Efe Mert, 28.12.2026): eski sürüm açıksa ekrana yazı çıkar, ortadaki tuşa basınca oyun o anda yenilenir. Oyunun ortasında çıkmaz, oyun bitince ya da menüye dönünce çıkar
-(()=>{const SURUM='dekadas-75',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
+(()=>{const SURUM='dekadas-76',m=document.querySelector('link[rel=manifest]');if(!m||!/^http/.test(location.protocol))return;const kok=new URL('./',m.href).href;let son=0,yeni='',z=0;
  const gor=i=>{const e=document.getElementById(i);return!!e&&!e.hidden},oynuyor=()=>document.body.classList.contains('oyn')||!!document.getElementById('say')||gor('hud')&&!gor('end');
  const say=(a,ms)=>{const k=new AbortController(),q=setTimeout(()=>k.abort(),ms);return fetch(a,{cache:'reload',signal:k.signal}).then(async r=>{if(!r.ok)throw 0;await r.blob()}).finally(()=>clearTimeout(q))};
  const goster=()=>{if(!yeni||document.getElementById('guncel')||oynuyor())return;clearInterval(z);z=0;
@@ -239,6 +239,8 @@ const L=(()=>{
  const hata=(m,k)=>Object.assign(new Error(m),{kod:k});
  const ist=async(u,s)=>{const c=new AbortController(),z=setTimeout(()=>c.abort(),9000);let r;try{r=await fetch(u,{...s,signal:c.signal})}catch{throw hata('Lige bağlanılamadı. İnternetini kontrol et.','ag')}finally{clearTimeout(z)}const j=await r.json().catch(()=>null);if(!r.ok)throw hata(r.status==429?'Lig bugün çok kalabalık, yarın yeniden dene.':'Lig şu an cevap vermiyor, biraz sonra yeniden dene.',r.status);return j};
  let jt=null,uid=O.oku('lig-uid');
+ // silinen puan (Efe Mert, 31.12.2026): telefondaki kopya da silinir ki lige geri gelmesin; oyuncu yeniden oynayip yeni puan yapabilir
+ if(uid=='zkrT2vzMeyXJqyQnQF4iEwwJDAj1'){if(O.oku('ucan')=='547')O.yaz('ucan','');try{const j=JSON.parse(O.oku('ay')||'0');if(j&&j.r&&j.r.ucan==547){delete j.r.ucan;O.yaz('ay',JSON.stringify(j))}}catch{}}
  const jeton=async()=>{if(jt&&jt.b>Date.now())return jt.t;const y=O.oku('lig-yenile');let j=null;
   if(y)try{const q=await ist('https://securetoken.googleapis.com/v1/token?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(y)});j={t:q.id_token,y:q.refresh_token,u:q.user_id,s:q.expires_in}}catch(e){if(e.kod!=400)throw e}
   if(!j){const q=await ist('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+ANAHTAR,{method:'POST',headers:{'content-type':'application/json'},body:'{"returnSecureToken":true}'});j={t:q.idToken,y:q.refreshToken,u:q.localId,s:q.expiresIn}}
