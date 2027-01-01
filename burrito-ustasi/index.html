@@ -59,7 +59,7 @@ const KIM=[['yuz-efe','Efe Mert'],['yuz-yagmur','Yağmur'],['yuz-gustavo','Gusta
 const $=i=>document.getElementById(i),sec=l=>l[Math.random()*l.length|0];
 await O.resimler([...ANA.map(rs),...KIM.map(k=>k[0]),VALI[0],'burrito','taco','u-tortilla']);
 let can=0,puan=0,no=0,yapilan=0,seri=0,tp=[],ok=[],hal='',s=null,i=0,sabir=0,top=1,gizle=0,hatali=0,bek=0,sonra=null,kim=-1,son=performance.now();
-window.oyun=()=>({can,puan,no,yapilan,seri,hal,i,sirada:s&&s.l[s.g?ok.indexOf(false):i],l:s&&s.l,ad:s&&s.ad,g:s&&s.g,tur:s&&s.tur,gizle,sabir,top,acik:tp.length,tp:[...tp]});
+
 const yaz=()=>O.bilgi(`${O.can(can)}<span><b>${puan}</b> puan</span>`);
 // kısa bekleyişler oyun saatiyle: duraklatınca onlar da durur
 const bekle=(t,f)=>{bek=t;sonra=f};
