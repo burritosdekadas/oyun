@@ -58,7 +58,7 @@ function carp(v){D.yon=v;D.durum='dus';D.bek=1.15;D.sars=.35;D.t=D.sure;O.S.aci(
 function don(i){if(O.durdu()||D.durum!='oyna'&&D.durum!='bekle')return;const[a,b]=YV[i],v=dik?[a,b]:[b,a],s=D.sira.length?D.sira[D.sira.length-1]:D.yon;if(D.durum=='bekle'){D.durum='oyna';D.t=0}if(v[0]*s[0]+v[1]*s[1]||D.sira.length>1)return;D.sira.push(v);O.S.cevir()}
 function basla(){D=yeni();D.durum='bekle';yaz()}
 function bitir(kazandi){D.durum='bitti';O.S.bitti();O.bilgi('');const p=D.puan,e=O.enIyi('tirtil',p);O.kart(`<div class="res"><img src="../resim/yuz-tirtil.webp" alt="" style="background:none;border-radius:0"></div><h1>Game Over!</h1><div class="puan">${p}</div><p>${D.yen} burrito yedin.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
-window.oyun=()=>D;Object.assign(oyun,{adim,don,basla,carpar,alan:()=>A,dik:()=>dik});
+
 // parmak kalkmadan art arda dönülebilir
 let bs=null;T.c.addEventListener('pointerdown',e=>{bs=[e.pointerId,e.clientX,e.clientY];try{T.c.setPointerCapture(e.pointerId)}catch{}});
 T.c.addEventListener('pointermove',e=>{if(!bs||e.pointerId!=bs[0])return;const a=e.clientX-bs[1],b=e.clientY-bs[2];if(Math.max(Math.abs(a),Math.abs(b))<18)return;don(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0);bs[1]=e.clientX;bs[2]=e.clientY});
