@@ -32,7 +32,7 @@ const V=[[{"b":[[72.3,841.9,756.6,841.9,95.8,95.8,2.05,-1.1440000000000001,[[255
 document.body.dataset.dur='Süre işlemeye devam ediyor!';
 const $=q=>document.querySelector(q),oda=$('#oda'),ic=$('#ic'),li=$('#liste'),ip=$('#ipucu');
 let no=0,ara=[],kalan=0,sure=0,ipu=3,oynuyor=false,k=1,x=0,y=0,enk=1,once=0;
-window.oyun=()=>({no,ara:ara.map(a=>({ad:a.ad,tm:a.tm,g:!!a.e,x:a.x,y:a.y})),kalan,sure,oynuyor,ipu,k,x,y});
+
 const simge=a=>{const i=AD.findIndex(q=>q[0]==a);return`background-position:${i%10/.09}% ${(i/10|0)*100/(SAT-1)}%`},adi=a=>AD.find(q=>q[0]==a)[1];
 const sn=t=>`${t/60|0}:${String((t|0)%60).padStart(2,'0')}`;
 function koy(){const w=oda.clientWidth,h=oda.clientHeight;k=Math.min(Math.max(k,enk),enk*3.5);x=Math.min(0,Math.max(w-W*k,x));y=Math.min(60,Math.max(h-H*k-66,y));/* üst çubuk ve ipucu tuşu eşyayı örtmesin */ic.style.transform=`translate(${x}px,${y}px) scale(${k})`}
