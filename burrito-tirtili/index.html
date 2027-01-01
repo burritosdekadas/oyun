@@ -56,7 +56,7 @@ function adim(dt){if(D.taco&&(D.taco.k-=dt/8)<=0)D.taco=null;D.t+=dt;if(D.t<D.su
 function carp(v){D.yon=v;D.durum='dus';D.bek=1.15;D.sars=.35;D.t=D.sure;O.S.aci();sac(D.yl[0],['#ffd05a','#fff']);try{navigator.vibrate&&navigator.vibrate(80)}catch{}}
 // ekran yönü (0 yukarı, 1 sağ, 2 aşağı, 3 sol): iki dönüş sıraya girebilir, geri dönülmez
 function don(i){if(O.durdu()||D.durum!='oyna'&&D.durum!='bekle')return;const[a,b]=YV[i],v=dik?[a,b]:[b,a],s=D.sira.length?D.sira[D.sira.length-1]:D.yon;if(D.durum=='bekle'){D.durum='oyna';D.t=0}if(v[0]*s[0]+v[1]*s[1]||D.sira.length>1)return;D.sira.push(v);O.S.cevir()}
-function basla(){D=yeni();D.durum='bekle';yaz()}
+function basla(){O.bas('tirtil');D=yeni();D.durum='bekle';yaz()}
 function bitir(kazandi){D.durum='bitti';O.S.bitti();O.bilgi('');const p=D.puan,e=O.enIyi('tirtil',p);O.kart(`<div class="res"><img src="../resim/yuz-tirtil.webp" alt="" style="background:none;border-radius:0"></div><h1>Game Over!</h1><div class="puan">${p}</div><p>${D.yen} burrito yedin.<br>${e.rekor?'Yeni rekorun bu!':'En iyi puanın: '+e.en}</p>`,[['Tekrar oyna',basla],['Ana menüye dön','../']])}
 
 // parmak kalkmadan art arda dönülebilir
