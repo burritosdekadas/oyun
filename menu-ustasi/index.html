@@ -99,7 +99,7 @@ E.forEach(([z,s,d,y,bil],i)=>S.push({z,id:'e'+i,s,bil,kur:()=>[d,...y]}));
 const $=i=>document.getElementById(i),SF=[['yuz-marti','Martı Şef'],['yuz-nazli','Nazlı Şef'],['yuz-yigit','Garson Yiğit']],IYI=['Aynen öyle!','Süpersin!','Menüyü ezberlemişsin!','Doğru bildin!','Helal olsun!'];
 await O.resimler([...SF.map(q=>q[0]),'burrito','taco']);
 let can=0,puan=0,dogru=0,n=0,kul=new Set(),q=null,sik=[],sure=0,top=0,hal='',bek=0,seri=0,son=performance.now();
-window.oyun=()=>({can,puan,dogru,n,hal,sure,top,id:q?.id,dog:sik.findIndex(x=>x.d),toplam:S.length});window.sorular=S;
+
 const yaz=()=>O.bilgi(`${O.can(can)}<span><b>${puan}</b> puan</span>`);
 function sonraki(){n++;const zor=n<=5?[1]:n<=12?[1,2]:n<=20?[2]:[2,3];let l=S.filter(x=>zor.includes(x.z)&&!kul.has(x.id));if(!l.length)l=S.filter(x=>!kul.has(x.id));if(!l.length){kul=new Set(q?[q.id]:[]);l=S.filter(x=>!kul.has(x.id))}
  // elle yazılanlar da tarif soruları kadar gelsin
