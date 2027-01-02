@@ -1550,7 +1550,28 @@ const DIL=(()=>{const KUTU=new URL('dil',document.currentScript.src).href;let d=
 [" Bu puan lige girmedi. Oynarken internetin açık olsun."," This score did not enter the league. Stay online while you play."],
 ["Lige bağlanılamadı. İnternetsiz oynanan oyunun puanı lige girmez, rekorun telefonunda kalır.","Couldn\u0027t reach the league. Offline scores do not enter the league, your record stays on your phone."],
 ["Eski puanların yalnız bu telefonda görünür. Katılınca bundan sonraki puanların lige yazılır.","Your old scores are only visible on this phone. Once you join, your new scores go into the league."],
-["Puanının lige girmesi için oynarken internetin açık olmalı. İnternetsiz de oynarsın ama o puan yalnız telefonunda kalır.","You must be online while playing for your score to enter the league. You can play offline, but that score stays only on your phone."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+["Puanının lige girmesi için oynarken internetin açık olmalı. İnternetsiz de oynarsın ama o puan yalnız telefonunda kalır.","You must be online while playing for your score to enter the league. You can play offline, but that score stays only on your phone."],
+["İndirim en fazla üçüncüye kadar iner.","The discount goes down to third place at most."],
+["İlk üçün hepsi başka oyunda kazandıysa o oyunda indirim verilmez.","If the top three have all won in other games, no discount is given in that game."],
+["Öbür oyunlarda en fazla üçüncüye kadar iner.","In the other games it passes down to third place at most."],
+["Bir oyunun indirimini kazanan","Won the discount in a game"],
+["Bir oyuncu en fazla bir oyunun indirimini kazanır.","A player can win the discount in one game at most."],
+["Birkaç oyunda birinciysen, ana sayfada numarası en küçük olan oyunun indirimi senindir.","If you are first in several games, you get the discount for the one with the lowest number on the home page."],
+["Öbür oyunlarda indirim ve taçlı çerçeve sıradaki oyuncuya geçer, kupalar sende kalır.","In the other games the discount and the crown frame pass to the next player, and you keep the trophies."],
+["Dönem sonunda indirim kazanan herkesin profil resmine taçlı şampiyon çerçevesi takılır.","At the end of the season, everyone who wins a discount gets the champion frame with a crown on their profile picture."],
+["İndirim kazanamayanlara da altı özel çerçeve var.","There are six more special frames for players who didn\u0027t win a discount."],
+["Taçlı çerçeve indirim kazananlarındır.","The frame with the crown is for discount winners."],
+["Bir oyuncu en fazla bir oyunun indirimini alır, öbürlerinde sıra arkasındakine geçer.","A player can get the discount in one game at most; in the others it passes to the next player."],
+["Öteki çerçeveler indirim kazanamayan en iyilere verilir.","The other frames are for the best players who didn\u0027t win a discount."],
+["İndirim kazananlar","Discount winners"],
+["Bir oyuncu en fazla bir indirim alır.","One discount per player at most."],
+["Öbür oyunlarda sıra arkasındakine geçer.","In the other games it passes to the next player."],
+["Tebrikler, indirim kazandın!","Congratulations, you won a discount!"],
+["Kodun bildirimlerde.","Your code is in your notifications."],
+["Tebrikler, {} indirimini kazandın!","Congratulations, you won the {} discount!"],
+["{} ödülü","{} prize"],
+["{} ödülü:","{} prize:"],
+["İndirim kazanırsan kodun bu sayfaya gelir ve sonraki ay boyunca geçer.","If you win a discount, your code appears on this page and works for the whole following month."]],duz=s=>s.replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim(),S=new Map,K=[],kac=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
  for(const [a,b] of HAM){const k=duz(a);if(k.includes('{}'))K.push([new RegExp('^'+k.split('{}').map(kac).join('((?:(?![.!?] ).)+?)')+'$'),b,k.length]);else S.set(k,b)}K.sort((a,b)=>b[2]-a[2]);
  const AY='Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' '),MO='January February March April May June July August September October November December'.split(' '),ay=a=>MO[AY.indexOf(a)],AR=AY.join('|');
  const OZ=[[new RegExp(`^(${AR}) (\\d{4})$`),(_,a,y)=>ay(a)+' '+y],[new RegExp(`^1 (${AR}) - (\\d+) (${AR}) (\\d{4})$`),(_,a,g,b,y)=>`1 - ${g} ${ay(a)} ${y}`],[/^(\d+) dk (\d+) sn$/,'$1 min $2 s'],[/^(\+?\d+) sn$/,'$1 s'],[/^(\d+) ve sonrası$/,'$1 and below'],[/^(\d+),(\d)$/,'$1.$2']];
